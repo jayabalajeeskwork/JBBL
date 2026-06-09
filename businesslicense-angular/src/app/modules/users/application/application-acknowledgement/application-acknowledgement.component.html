@@ -1,0 +1,55 @@
+<div class="tab-pane" id="pills-Uploads" role="tabpanel" aria-labelledby="pills-Uploads-tab">
+
+
+  <section class="">
+    <div class="box-engrining-2">
+
+      <div class="applicant-details">
+        <div class="job-location-Hd">
+          <h3>
+            Acknowledgement </h3>
+        </div>
+
+        <div class="app-details" *ngFor="let item of settingConfig?.acknowledgement?.acknowledgementRules; let i=index">
+          <div class="container p-0">
+            <div class="row">
+              <div class="col-12">
+                <div class="acknowledgementInspactionTxt">
+                  <div class="add_more-spacial">
+                    <p *ngIf="i==0 || i==4" class="checkbox_main_content">{{item?.main_content}}</p>
+                    <label class="container-curb mt-2"> {{item?.key}}
+                      <input type="checkbox" (click)="selectAcknowlegdementTerms($event, item?.value)"
+                        [checked]="acknowledgement?.terms[item?.value] == 1">
+                      <span class="checkmark-replacement"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+        <span *ngIf="isSubmit && (acknowledgement?.terms['acknowledge_1'] != 1 || acknowledgement?.terms['acknowledge_2'] != 1 || acknowledgement?.terms['acknowledge_3'] != 1)" style="color: red;"> plaese select all checkbox</span>
+
+        <!-- <div *ngIf="isSubmit && (acknowledgement?.terms['terms_1'] == 0 || acknowledgement?.terms['terms_2'] == 0)" class="form-error">
+                Please select all the acknowledgement terms
+              </div> -->
+          </div>
+          <div class="btn-pre">
+            <!-- *ngIf="(acknowledgement?.terms['acknowledge_1'] == 1 && acknowledgement?.terms['acknowledge_2'] == 1 && acknowledgement?.terms['acknowledge_3'] == 1)" -->
+            <button (click)="goToPrevious()" >Previous</button>
+            <button  class="continue" (click)="onClickContinue(2)">Continue</button>
+          </div>
+      </div>
+  </section>
+
+</div>
+
+
+
+
+
+
+

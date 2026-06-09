@@ -1,0 +1,77 @@
+.view-Btn {
+  color: #282D5B;
+  border: 1px solid #D4D5DE;
+  border-radius: 2px;
+  background: none;
+  font-size: 12px;
+  padding: 0px 10px;
+  line-height: 22px;
+}
+.view-Btn1{
+  color: #282D5B;
+  border: 1px solid #D4D5DE;
+  border-radius: 2px;
+  background: none;
+  font-size: 12px;
+  padding: 0px 10px;
+  line-height: 22px;
+}
+
+
+.action-dropdown {
+  background: #01893E 0% 0% no-repeat padding-box;
+  border-radius: 7px;
+  color: #fff;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.action-dropdown-content {
+  display: none;
+  position: absolute;
+  min-width: 133px;
+  left: -51px;
+  top: 43px;
+  z-index: 1;
+  border-radius: 9px;
+  background: #FFFFFF 0% 0% no-repeat padding-box;
+  box-shadow: 0px 2px 9px #00000017;
+  border: 0.5px solid #00000014;
+}
+.action-dropdown-content a {
+  color: #282D5BCC;
+  padding: 8px 11px;
+  font-size: 12px;
+  line-height: 18px;
+  font-family: 'Poppins-Regular';
+  text-decoration: none;
+  display: block;
+  border-bottom: 0px solid #F6F7F8;
+  cursor: pointer;
+}
+.action-dropdwon-parent {
+  position: relative;
+}
+.action-dropdwon-parent:hover .action-dropdown-content {
+  display: block;
+}
+::-webkit-scrollbar {
+  width: 15px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 5px grey; 
+  border-radius: 10px;
+}
+ 
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #01893E; 
+  border-radius: 10px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #01893E; 
+}

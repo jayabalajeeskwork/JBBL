@@ -1,0 +1,141 @@
+<div class="card">
+    <div id="headingTwo-review">
+      <h2 class="mb-0">
+        <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#Submissionseven" aria-expanded="false"
+        aria-controls="Submissionseven">
+          Police
+          <span><i class="fa fa-chevron-down" aria-hidden="true"></i></span>
+        </button>
+      </h2>
+    </div>
+    <div id="Submissionseven" class="collapse " aria-labelledby="headingTwo-review"
+      data-parent="#accordionExample">
+      <div class="card-body">
+        <div class="decisions_box-collepse">
+          <ng-container *ngIf="sortDataDecission == 1 || sortDataDecission == 7">
+          <form [formGroup]="policeForm" autocomplete="off">
+          <div class="text-decision-bx">
+            <div class="row">
+              <div class="col-4">
+                <h3>Police Details </h3>
+                <div class="form-group">
+                  <label>Application Status</label>
+                  <select formControlName="decision">
+                    <option value="" selected hidden>Select</option>
+                    <option [value]="item?.value" *ngFor="let item of permitStatus">{{item?.key}}</option>
+                  </select>
+                  <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                </div>
+                <div *ngIf="policeForm['controls'].decision.dirty || policeForm['controls'].decision.touched ||(policeForm['controls'].decision.invalid && isSubmit)" class="form-error">
+                  <span *ngIf="policeForm['controls'].decision.errors?.required">
+                  Please select application status
+                  </span>
+                  </div>
+              </div>
+            </div>
+          </div>
+          <div class="decision-here form-group">
+            <label class="permit-condition-label">Permit Conditions</label>
+            <textarea formControlName="description" placeholder="None" (click)="permitConditionsClick()"></textarea>
+          </div>
+            <!-- <div *ngIf="policeForm.controls.decision.value == 5" class="expiration-date-box">
+              <div class="row">
+                <div class="col-4">
+                  <div class="app-status-slect">
+                    <div class="form-group">
+                      <label>Expiration Day</label>
+                      <select formControlName="expiration_days" (change)="onDayChange($event)">
+                        <option value="" selected hidden>Select</option>
+                        <option [value]="item?.value" *ngFor="let item of expiration_days">{{item?.key}}</option>
+                      </select>
+                      <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="app-status-slect">
+                    <div class="form-group">
+                      <label>Expiration Date</label>
+                      <input style="background: none;" type="text" formControlName="expiration_date" [minDate]="minDate" [maxDate]="maxDate"
+                        (bsValueChange)="handleDateRange($event)" bsDatepicker #dp="bsDatepicker" id="exp1"
+                        class="form-control" readonly placeholder="mm-dd-yyyy" value="{{policeForm['controls'].expiration_date.value | date : 'MM-dd-yyyy'}}" [bsConfig]="{ dateInputFormat: 'MM-DD-YYYY' }">
+                      <span><i class="fa fa-calendar" aria-hidden="true" (click)="dp.show()"></i></span>
+                    </div>
+                    <div *ngIf="policeForm['controls'].expiration_date.dirty || policeForm['controls'].expiration_date.touched || (policeForm['controls'].expiration_date.invalid && isSubmit)" class="form-error">
+                        <span *ngIf="policeForm['controls'].expiration_date.errors?.required">
+                          Please enter expiration date
+                        </span>
+                      </div>
+                  </div>
+                </div>
+              </div>
+            </div> -->
+          </form>
+          <div class="dicision-submit_btn col-1 p-0"  [ngClass]="{'not-allowed' :  submission_decision?.status == 1 || submission_decision?.decision == 2 || submission_reviews?.length == 0  }">
+            <button (click)="approvalPlice()"  [disabled]=" submission_decision?.status == 1 || submission_decision?.decision == 2 || submission_reviews?.length == 0 "  [ngClass]="{'pointer-events-none' : submission_decision?.status == 1 || submission_decision?.decision == 2 || submission_reviews?.length == 0 }">Submit</button>
+          </div>
+          </ng-container>
+          <!-- <div class="dicision-submit_btn col-1 p-0" ><button (click)="approvalPlice()">Submit</button></div> -->
+          <!-- [ngClass]="{'not-allowed' : (currentApplication?.status != 1 && currentApplication?.status != 3 && currentApplication?.status != 5) || currentUser?.role == 4, 'cursor': (currentApplication?.status == 1 || currentApplication?.status == 3 || currentApplication?.status == 5) && currentUser?.role != 4}"><button (click)="submitDecision()" [disabled]="(currentApplication?.status != 1 && currentApplication?.status != 3 && currentApplication?.status != 5) || currentUser?.role == 4" [ngClass]="{'pointer-events-none' : (currentApplication?.status != 1 && currentApplication?.status != 3 && currentApplication?.status != 5) || currentUser?.role == 4}" -->
+          <!-- <div class="dicision-submit_btn col-1 p-0" [ngClass]="{'not-allowed' : (currentApplication?.status != 1 && currentApplication?.status != 3 && currentApplication?.status != 5) || currentUser?.role == 4, 'cursor': (currentApplication?.status == 1 || currentApplication?.status == 3 || currentApplication?.status == 5) && currentUser?.role != 4}"><button (click)="submitDecision()" [disabled]="(currentApplication?.status != 1 && currentApplication?.status != 3 && currentApplication?.status != 5) || currentUser?.role == 4" [ngClass]="{'pointer-events-none' : (currentApplication?.status != 1 && currentApplication?.status != 3 && currentApplication?.status != 5) || currentUser?.role == 4}">Submit</button></div> -->
+          <ng-container *ngFor="let item of isShow;let i =index">
+            <div class="text-right cursor">
+            <button class="app-Btn" *ngIf="!item?.final_review_date && item?.decision != 6 && currentUser?.role != 9 && i == 0 && item.status !== 1" (click)="finalAprovalPolice(item.id)">Approve</button>
+          </div>
+          </ng-container>
+
+          <div class="plan-examiner-box" id="action">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Final Review By</th>
+                  <th>Final Review Date</th>
+                  <!-- <th>Expiration Date</th> -->
+                  <!-- <th>License Number</th> -->
+                  <th>Approved Date</th>
+                  <th>Approved By</th>
+                  <th>Action Taken</th>
+                  <th *ngIf="currentUser?.role == 9 || currentUser?.role == 10 || currentUser?.role == 1 || currentUser?.role == 2">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+               <tr *ngFor="let police of policeData">
+                 <td *ngIf="police?.action_taken == 3">{{police?.finalReview_by?.first_name || '_'}} {{police?.finalReview_by?.last_name}}</td>
+                 <td *ngIf="police?.action_taken == 3">{{(police.final_review_date | date : 'MM-dd-yyyy') || "_"}}</td>
+                 <!-- <td *ngIf="police?.action_taken == 3">{{police.id}}</td> -->
+                 <!-- <td *ngIf="police?.action_taken == 3">{{police.license_number || '_'}}</td> -->
+                 <td *ngIf="police?.action_taken == 3">{{police.issue_date | date : 'MM-dd-yyyy' }}</td>
+                 <td *ngIf="police?.action_taken == 3">{{police?.issued_by?.first_name || '_'}} {{police?.issued_by?.last_name || '_'}} </td>
+                 <td *ngIf="police?.action_taken == 3"> {{police?.decision==5? 'Approved':police?.decision==7?'Final Approved' : 'Denied'}} <span *ngIf="police?.status == 1" style="color: red;">(V)</span></td>
+                 <td *ngIf="police?.action_taken == 3">
+                   <!-- <div class="issue_s" >
+                     <button  id="i_certificate" *ngIf="!police.final_review_date" (click)="finalAprovalPolice(police.id)">Issue Certificate</button>
+                     <button  id="i_certificate"  *ngIf="police.final_review_date" >Approved</button>
+                    </div> -->
+                    <div class="dropdown_act">
+                      <!-- [ngClass]="{'cursor': currentUser?.role != 3, 'not-allowed': currentUser?.role == 3}" -->
+                      <!-- [ngClass]="{'pointer-events-none': currentUser?.role == 3}" -->
+                    <div *ngIf="(currentUser?.role == 9 || currentUser?.role == 10 || currentUser?.role == 1 || currentUser?.role == 2)">
+                      <h6><i class="fa fa-angle-down" aria-hidden="true"></i></h6>
+                      <div class="dropdown-content-void"  style="left: 0;" *ngIf="police?.status != 1">
+                        <a (click)="voidApproval(police?.id)" >Void </a>
+
+                        <!-- <ng-container *ngIf="currentUser?.role != 9"> 
+                          old change Approve button
+                          <ng-container *ngIf="police?.decision != 6"> -->
+                            <!-- <a   *ngIf="!police.final_review_date" (click)="finalAprovalPolice(police.id)">Issue Certificate</a> -->
+                          <!-- </ng-container>
+                          </ng-container> -->
+
+                      </div>
+                    </div>
+                  </div>
+                </td>
+               </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

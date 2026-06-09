@@ -1,0 +1,288 @@
+
+<section class="indexpermit_summary topClass">
+  <div class="container-fluid">
+    <div class="back-txt m-0">
+      <div class="row">
+        <div class="col-2">
+          <h3 (click)="goToDasboard()" class="ml-0"><span><img src="assets/images/left-arrow.svg" alt=""></span> Back</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="phta" style="display: flex; justify-content: space-between;">
+
+      <h3>Payments Summary <span>|</span>
+        <span class="total-amount pl-2">Total Amount :$ {{totalAmount}}</span>
+      </h3>
+      <!-- <div class="exportBtn">
+<div class="New-Project">
+      <button (click)="export()">
+        <span><img src="assets/images/upload-index.svg" alt=""></span>
+        Export
+      </button>
+    </div>
+  </div> -->
+    </div>
+
+
+    <div class="phta" style="display: flex; justify-content: space-between;">
+
+      <div class="filter-search" style=" width: 100%;   max-width: 433px;">
+        <div class="header-input tbl-search-box">
+          <input type="text" placeholder="Search Receipt Number And Reference Number"
+            (keyup)="keyup($event.target.value)">
+          <span><i class="fa fa-search" aria-hidden="true"></i></span>
+        </div>
+      </div>
+
+      <div class="exportBtn">
+<div class="New-Project">
+  <button id="close-Btn" (click)="resetSearch()">
+    Clear
+  </button>
+      <button (click)="export()">
+        <span><img src="assets/images/upload-index.svg" alt=""></span>
+        Export
+      </button>
+
+
+    </div>
+
+  </div>
+
+    </div>
+
+
+
+
+
+
+
+
+<!--
+<div class="row">
+  <div class="col-4">
+    <div class="filter-search" style="margin-top: 20px;">
+      <div class="header-input tbl-search-box">
+        <input type="text" placeholder="Search Receipt Number And Reference Number"
+          (keyup)="keyup($event.target.value)">
+        <span><i class="fa fa-search" aria-hidden="true"></i></span>
+      </div>
+    </div>
+  </div>
+</div> -->
+  </div>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12">
+        <div class="table-Box ">
+          <div class="permit-index">
+            <div class="row">
+              <!-- <div class="col-2">
+                <div class="filter-search">
+                  <div class="header-input tbl-search-box">
+                    <input type="text" placeholder="Search Receipt Number And Reference Number"
+                      (keyup)="keyup($event.target.value)">
+                    <span><i class="fa fa-search" aria-hidden="true"></i></span>
+                  </div>
+                </div>
+              </div> -->
+
+              <div class="col-12 exportBtn">
+                <div class="flex-ZipCode row pl-3">
+<!--
+                  <div class="dropdown" style="width: auto !important; margin-right: 26px; margin-top: 4px;">
+                    <a aria-expanded="false" aria-haspopup="true" class="dropdown-toggle active_online"
+                      data-toggle="dropdown" href="#" id="dropdownMenuLink" role="button">
+                    Type
+                    </a>
+
+                    <div aria-labelledby="dropdownMenuLink" class="dropdown-menu allAplleaction"
+                      style="border-radius: 4px; position: absolute; transform: translate3d(0px, 31px, 0px); top: 0px; left: 0px; will-change: transform;"
+                      >
+                      <a class="dropdown-item a-cursor">895 airport</a>
+                      <a class="dropdown-item a-cursor">Applications</a>
+                          </div>
+                  </div>
+
+                  <div class="dropdown" style="width: auto !important; margin-right: 26px; margin-top: 4px;">
+                    <a aria-expanded="false" aria-haspopup="true" class="dropdown-toggle active_online"
+                      data-toggle="dropdown" href="#" id="dropdownMenuLink" role="button">
+                    Sub Type
+                    </a>
+
+                    <div aria-labelledby="dropdownMenuLink" class="dropdown-menu allAplleaction"
+                      style="border-radius: 4px; position: absolute; transform: translate3d(0px, 31px, 0px); top: 0px; left: 0px; will-change: transform;"
+                      >
+                      <a class="dropdown-item a-cursor"> 895 airport</a>
+                      <a class="dropdown-item a-cursor"> Applications</a>
+                          </div>
+                  </div> -->
+
+                  <div class="type-select">
+               <select (change)="selectZipCode($event.target.value)" #selectZipCodes>
+                 <option value="" selected hidden>Select ZipCode</option>
+                 <option value="null">All</option>
+                <ng-container  *ngFor="let val of zipCodeList" >
+                  <option [value]="val.zipcode">{{val.zipcode}}</option>
+                </ng-container>
+
+               </select>
+               <span><i  aria-hidden="true" class="fa fa-angle-down"></i></span>
+                  </div>
+                  <div class="type-select">
+                    <select (change)="selectType($event.target.value)" #selectTypes>
+                      <option value="" selected hidden>Select Type</option>
+                      <option value="null">All</option>
+                     <ng-container  *ngFor="let val of typeList" >
+                       <option [value]="val.id">{{val.name}}</option>
+                     </ng-container>
+
+                    </select>
+                    <span><i  aria-hidden="true" class="fa fa-angle-down"></i></span>
+                       </div>
+                  <div class="type-select" >
+                    <select (change)="selectSubTypeType($event.target.value)" [attr.disabled]="SUbTypeList.length == 0?true:null" #selectSubType >
+                      <option value="" selected hidden>Select SubType</option>
+                      <option value="null">All</option>
+                      <ng-container  *ngFor="let val of SUbTypeList" >
+                        <option [value]="val.id">{{val.name}}</option>
+                      </ng-container>
+                    </select>
+
+
+                     <span><i  aria-hidden="true" class="fa fa-angle-down"></i></span>
+                  </div>
+
+                  <div class="dropdown" style="width: auto !important;">
+
+                    <a aria-expanded="false" aria-haspopup="true" class="dropdown-toggle active_online"
+                      data-toggle="dropdown" href="#" id="dropdownMenuLink" role="button">
+                      {{filterType == 1 ? 'All Applications' :
+                      filterType == 2 ? 'Paid Applications' : filterType == 3 ? 'Unpaid Applications' : ''}}
+                    </a>
+
+                    <div aria-labelledby="dropdownMenuLink" class="dropdown-menu allAplleaction"
+                      style="border-radius: 4px; position: absolute; transform: translate3d(0px, 31px, 0px); top: 0px; left: 0px; will-change: transform;"
+                      x-placement="bottom-start">
+                      <a class="dropdown-item a-cursor" (click)="getDetail('1')">
+                        All Applications
+                      </a>
+                      <a (click)="getDetail('2')"
+                        class="dropdown-item a-cursor">
+                        Paid Applications
+                      </a>
+                      <a
+                        (click)="getDetail('3')" class="dropdown-item a-cursor" data-target="#inspectorModel"
+                        data-toggle="modal">
+                        Unpaid Applications
+                      </a>
+                      </div>
+                  </div>
+
+
+                  <div style="margin-left: 20px;">
+                    <button class=" position-relative border-0 " style="background: none;">
+
+                      <input id="dateSummary" type="text" placeholder="Datepicker" class="form-control" bsDaterangepicker
+                        (bsValueChange)="handleDateRange($event)"  [(ngModel)]="bsRangeValue"
+                        [bsConfig]="{ isAnimated: true, dateInputFormat: 'YYYY-MM-DD' }">
+                      <span id="date-id"><i class="fa fa-calendar" aria-hidden="true"></i></span>
+                    </button>
+                    <!-- <button (click)="export()">
+                      <span><img src="assets/images/upload-index.svg" alt=""></span>
+                      Export
+                    </button> -->
+                  </div>
+
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-12 filter_tbl">
+              <div class="table-permit mt-4">
+                <table class="table table-bordered ">
+                  <thead>
+                    <tr>
+                      <th>Location</th>
+                      <th>Receipt Number</th>
+                      <th>Applicant Name</th>
+                      <th> Amount</th>
+                      <th> Date</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let payment of paymentDetail  | paginate
+                    : {
+                        itemsPerPage:
+                          pagination.limit,
+                        currentPage:
+                          pagination.page,
+                        totalItems:
+                          pagination.totalDocuments
+                      }">
+                      <td>{{payment?.application?.address ? payment?.application?.address:
+                        payment?.application?.google_address ? payment?.application?.google_address :
+                        payment?.application?.airtport_address  ? payment?.application?.airtport_address
+                        : '_'
+
+                      }}
+                      </td>
+                      <td>
+                        <a *ngIf="payment.status == 3" [ngClass]="{'b_line':payment.riciept_url}" (click)="openRecept(payment.riciept_url)">
+                          {{payment.receipt_no }}
+                        </a>
+                        <a>{{payment.status == 4 ?'Waived off' :
+                             payment.status == 5 ? 'Void' :
+                             payment.status == 2 ? 'Failed' :
+                             payment.status == null ? 'Not-Paid' :
+                             payment.status == 0 ? 'Not-Paid' :
+                             payment.status == 1 ? 'Pending' : '_'}}
+                          </a>
+                      </td>
+                      <td>{{payment.application?.user_detail?.first_name}}
+                        {{payment.application?.user_detail?.last_name || '-'}}</td>
+                      <td *ngIf="payment?.license_fee != null? true:false">
+                        ${{payment?.license_fee}}</td>
+                      <td *ngIf="payment?.license_fee == null && payment?.amount != null? true:false">
+                        ${{payment?.amount}}</td>
+                      <td *ngIf="payment?.license_fee == null && payment?.amount == null? true:false"> {{'-'}}</td>
+                      <td>{{payment?.createdAt | date :'M/d/yy' || '-'}}</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="row">
+                  <div *ngIf="paymentDetail?.length == 0" class="col-6">
+                    <p class="tblShowing">Showing 0 entries</p>
+                  </div>
+                  <div *ngIf="paymentDetail?.length > 0" class="col-6">
+                    <p class="tblShowing">
+                      Showing
+                      {{
+                      pagination.page == 1
+                      ? pagination.page
+                      : (pagination.page - 1) *
+                      pagination.limit +
+                      1
+                      }}
+                      to
+                      {{
+                      pagination.page *
+                      pagination.limit <= pagination.totalDocuments ? pagination.page * pagination.limit :
+                        pagination.totalDocuments }} of {{ pagination.totalDocuments }} entries </p>
+                  </div>
+                  <div class="col-6 text-right">
+                    <pagination-controls (pageChange)="paginate($event)"></pagination-controls>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

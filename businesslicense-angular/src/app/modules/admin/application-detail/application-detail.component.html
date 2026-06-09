@@ -1,0 +1,46 @@
+<section class="bg-dashbord mt-5">
+  <div class="dash-back-two mt-3 ">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-12">
+          <div class="back-txt m-0">
+            <div class="row">
+              <div class="col-2">
+                <h3 (click)="goToIndex()" class="ml-0"><span><img src="assets/images/left-arrow.svg" alt=""></span> Back</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="updateprofile pt-0">
+<div class="container-fluid">
+<div class="row">
+  <div class="col-md-12">
+    <div class="box-engrining-admin">
+      <div class="schedule_admin">
+        <app-basic-detail (count)='count'></app-basic-detail>
+        <div class="submision-review-box">
+          <div class="accordion" id="accordionExample">
+            <app-submission-review [role]="currentUser?.role"></app-submission-review>
+            <app-zoning  *ngIf="currentUser?.role == 1  || currentUser?.role == 2 || currentUser?.role == 7"></app-zoning>
+            <app-payroll *ngIf="currentUser?.role == 1 || currentUser?.role == 2 || currentUser?.role == 8"></app-payroll>
+            <app-police  *ngIf="currentUser?.role == 1 || currentUser?.role == 2 || currentUser?.role == 9 || currentUser?.role == 10 "></app-police>
+            <app-decisions *ngIf="currentUser?.role == 1  || currentUser?.role == 2 || currentUser?.role == 11  || currentUser?.role == 12 || currentUser?.role == 13 " [role]="currentUser?.role"></app-decisions>
+            <app-fee-and-payment></app-fee-and-payment>
+            <app-email-and-notes></app-email-and-notes>
+            <app-time-line [application_id]="application_id"></app-time-line>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+  </div>
+</div>
+</div>
+
+</section>

@@ -1,0 +1,320 @@
+<div class="card">
+  <div id="contractors-nine">
+    <h2 class="mb-0">
+      <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#con-nine" aria-expanded="false"
+      aria-controls="con-seven">
+        Email & Notes
+        <span><i class="fa fa-chevron-down" aria-hidden="true"></i></span>
+      </button>
+    </h2>
+  </div>
+  <div id="con-nine" class="collapse" aria-labelledby="contractors-nine" data-parent="#accordionExample">
+    <div class="card-body">
+      <div class="decisions_box-collepse">
+        <div class="emailsnote">
+          <ul class="nav nav-pills" id="pills-tab" role="tablist">
+            <li (click)="selectCurrentTab(1)" class="nav-item" role="presentation">
+              <a class=" active" id="pills-home-tab" data-toggle="pill" href="#pills-home" role="tab"
+                aria-controls="pills-home" aria-selected="true">Email</a>
+            </li>&nbsp;&nbsp;&nbsp;&nbsp;
+            <li (click)="selectCurrentTab(2)" class="nav-item" role="presentation">
+              <a id="pills-profile-tab" data-toggle="pill" href="#pills-profile" role="tab"
+                aria-controls="pills-profile" aria-selected="false">Notes</a>
+            </li>
+
+          </ul>
+
+          <div *ngIf="currentApplication?.is_additional_form_submit != 2" style="position: absolute;
+          right: 30px;
+          top: 70px;">
+            <!-- <button class="btn btn-sm cursor" style="border-radius: 35px !important; width: 295px !important;
+            height: 0px;
+            margin-top: 0px;" (click)="sendAddedQuestionsLink(currentApplication)"><span style="
+    margin-top: -9px;
+">Request Added Questions</span></button> -->
+            </div>
+
+          <div class="tab-content" id="pills-tabContent">
+            <div class="tab-pane fade show active" id="pills-home" role="tabpanel"
+              aria-labelledby="pills-home-tab">
+
+              <div class="expiration-date-box expiration-date-email">
+                <div class="row">
+
+                  <!-- <div class="col-12 massege-stander-select">
+                    <div class="app-status-slect ">
+                      <div class="form-group">
+                        <label>Standard Message</label>
+                        <select>
+                          <option>Select</option>
+                          <option> Lorem ipsum dolor sit amet, consetetur sadipscing</option>
+                          <option> Lorem ipsum dolor sit amet,</option>
+                          <option>Lorem ipsum dolor sit amet,</option>
+
+                        </select>
+                        <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                      </div>
+                    </div>
+                  </div> -->
+
+                </div>
+                <form [formGroup]="emailForm" autocomplete="off">
+                  <div class="expiration-date-box mt-0">
+                    <div class="bdp_email  mt-0">
+                      <div class="row">
+                        <div class="col-6">
+                          <div class="form-group">
+                            <p class="toCC pb-2">To</p>
+                            <input style="background: none;" type="text" id="emailnotas1" class="form-control" formControlName="to" readonly>
+
+                          </div>
+                          <div *ngIf="emailForm['controls'].to.dirty || emailForm['controls'].to.touched || (emailForm['controls'].to.invalid && isSubmit)" class="form-error">
+                            <span *ngIf="emailForm['controls'].to.errors?.required">
+                              Please enter To email
+                            </span>
+                            <span *ngIf="emailForm['controls'].to.errors?.email">
+                              Please enter valid email
+                            </span>
+                          </div>
+                        </div>
+                        <div class="col-6">
+                          <div class="form-group">
+                            <p class="toCC pb-2">CC</p>
+                            <input type="text" id="emailnotas2" class="form-control" formControlName="cc">
+
+                          </div>
+                          <div *ngIf="emailForm['controls'].cc.dirty || emailForm['controls'].cc.touched || (emailForm['controls'].cc.invalid && isSubmit)" class="form-error">
+                            <!-- <span *ngIf="emailForm['controls'].cc.errors?.required">
+                              Please enter CC email
+                            </span> -->
+                            <span *ngIf="emailForm['controls'].cc.errors?.email">
+                              Please enter valid email
+                            </span>
+                          </div>
+                        </div>
+                        <!-- <div class="col-6">
+                          <div class="app-status-slect email-angle">
+                            <div class="form-group">
+
+                              <select>
+                                <option>Select</option>
+                                <option>2</option>
+                                <option>3</option>
+                                <option>4</option>
+                                <option>5</option>
+                              </select>
+                              <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                            </div>
+                          </div>
+                        </div> -->
+                      </div>
+
+
+                      <div class="popup-busnise">
+                        <div class="row">
+                          <div class="col-12">
+                            <div class="form-group">
+                              <input type="text" id="aucd3" class="form-control" required="" formControlName="subject">
+                              <label class="form-control-placeholder" for="aucd3">Subject</label>
+                            </div>
+                            <div *ngIf="emailForm['controls'].subject.dirty || emailForm['controls'].subject.touched || (emailForm['controls'].subject.invalid && isSubmit)" class="form-error">
+                              <span *ngIf="emailForm['controls'].subject.errors?.required">
+                                Please enter email subject
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- <div class="popup-busnise">
+                        <div class="row">
+                          <div class="col-6">
+                            <div class="form-group">
+                              <input type="text" id="aucd3" class="form-control" required="">
+                              <label class="form-control-placeholder" for="aucd3">Name of Establishment</label>
+                            </div>
+                          </div>
+                          <div class="col-6">
+                            <div class="app-status-slect email-angle">
+                              <div class="form-group">
+
+                                <select>
+                                  <option>Select</option>
+                                  <option>2</option>
+                                  <option>3</option>
+                                  <option>4</option>
+                                  <option>5</option>
+                                </select>
+                                <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div> -->
+
+                    </div>
+
+
+
+                  </div>
+                  <!-- <div class="expiration-date-box">
+                    <div class="bdp_email up-add">
+                      <div class="row">
+                        <div class="col-6">
+                          <div class="form-group">
+                            <input type="text" id="emailnotas1" class="form-control" required="">
+                            <label class="form-control-placeholder" for="emailnotas1">CC</label>
+                          </div>
+                        </div>
+                        <div class="col-6">
+                          <div class="app-status-slect email-angle">
+                            <div class="form-group">
+
+                              <select>
+                                <option>Select</option>
+                                <option>2</option>
+                                <option>3</option>
+                                <option>4</option>
+                                <option>5</option>
+                              </select>
+                              <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="popup-busnise">
+                        <div class="row">
+                          <div class="col-12">
+                            <div class="form-group">
+                              <input type="text" id="aucd3" class="form-control" required="">
+                              <label class="form-control-placeholder" for="aucd3">Subject</label>
+                            </div>
+                          </div>
+
+                        </div>
+                      </div>
+
+                    </div>
+
+
+
+                  </div> -->
+                  <div class="comment-box-submision">
+                    <div class="form-group">
+                      <label id="ddHd">Detailed Description</label>
+                      <textarea placeholder="Type something here..." formControlName="description"></textarea>
+                    </div>
+                    <div *ngIf="emailForm['controls'].description.dirty || emailForm['controls'].description.touched || (emailForm['controls'].description.invalid && isSubmit)" class="form-error">
+                      <span *ngIf="emailForm['controls'].description.errors?.required">
+                        Please enter description
+                      </span>
+                    </div>
+                  </div>
+                </form>
+                <div class="dicision-submit_btn"><button (click)="submitEmail()">Submit</button></div>
+<div class="emailTbl" id="sentBy">
+                <div class="plan-examiner-box ">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>To</th>
+                        <th>CC</th>
+                        <th>Subject</th>
+                        <th>Date</th>
+                        <th>Sent By</th>
+
+
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item of emailList">
+                        <td *ngIf="item.type == 1">{{item?.to}}</td>
+                        <!-- <td>{{item?.cc ? item?.cc : '-'}}</td> -->
+                        <td *ngIf="item.type == 1">
+                          <p *ngFor="let cc of item?.cc; let i = index">
+                            {{cc}}{{ i != item?.cc?.length - 1 ? ',' : ''}}
+                          </p>
+                        </td>
+                        <td *ngIf="item.type == 1">{{item?.subject}}</td>
+                        <td *ngIf="item.type == 1">{{item?.createdAt | date}}</td>
+                        <td style="display: flex; width: max-content;    position: relative;
+                        top: -1px;"  *ngIf="item.type == 1">{{item?.updateBy?.first_name + ' ' + item?.updateBy?.last_name}}</td>
+
+                      </tr>
+
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+            </div>
+
+            </div>
+            <div class="tab-pane fade" id="pills-profile" role="tabpanel"
+              aria-labelledby="pills-profile-tab">
+
+              <div class="expiration-date-box expiration-date-email">
+
+
+
+                <div class="comment-box-submision">
+                  <div class="form-group">
+                    <label id="ddHd">Detailed Description</label>
+                    <textarea placeholder="Type something here..." [(ngModel)]="description"></textarea>
+                  </div>
+                </div>
+                <!-- <div *ngIf="emailForm['controls'].description.dirty || emailForm['controls'].description.touched || (emailForm['controls'].description.invalid && isSubmit)" class="form-error"> -->
+                      <span *ngIf="!description && isTrue" style="color:red;">
+                        Please enter description
+                      </span>
+                <!-- </div> -->
+                <div class="dicision-submit_btn"><button (click)="submitNote()">Submit</button></div>
+                <div class="plan-examiner-box ">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Notes</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item of emailList">
+                        <td *ngIf="item?.type == 2">
+                          <div style="    display: -webkit-box;
+                          -webkit-line-clamp: 3;
+                          -webkit-box-orient: vertical;
+                          overflow: hidden;    max-width: 339px;">
+                            {{item?.description}}
+                          </div>
+                        </td>
+                        <td *ngIf="item?.type == 2">{{item?.createdAt | date}}</td>
+                        <td *ngIf="item?.type == 2" class="dropdown_act">
+                          <h6><i class="fa fa-angle-down" aria-hidden="true"></i></h6>
+                          <div class="dropdown-content-void cursor" style="left: 20px;    width: 43px;">
+                            <a (click)="deleteNote(item?.id)">Delete </a>
+                            <!-- <div class="triangle-left" style="left: 20px;
+                            top: -11px;">
+                            </div> -->
+                          </div>
+                        </td>
+                      </tr>
+
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+
+            </div>
+          </div>
+        </div>
+
+
+
+
+      </div>
+    </div>
+  </div>
+</div>

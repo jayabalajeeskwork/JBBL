@@ -1,0 +1,22 @@
+@import "../../../users/application/application-premises/application-premises.component.css";
+
+.form-control-placeholder {
+  top: 11px;
+}
+
+.view-Btn1 {
+  color: #282D5B;
+  border: 1px solid #D4D5DE;
+  border-radius: 2px;
+  background: none;
+  font-size: 12px;
+  padding: 0px 10px;
+  line-height: 22px;
+}
+
+.input-height-owner {
+  height: 43px !important;
+}
+.highlight{
+  background-color: #045a0438;
+}

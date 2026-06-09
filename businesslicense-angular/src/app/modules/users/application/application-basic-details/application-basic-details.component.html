@@ -1,0 +1,1803 @@
+<section class="bg-dashbord" style="margin-top: -40px;">
+  <div class="dash-back-two" >
+    <div class="container-fluid p-0">
+      <div class="row">
+        <div class="col-12">
+          <div class="back-txt m-0">
+            <div class="row">
+              <div class="col-2" (click)="navigateToIndexPage()">
+                <h3 class="ml-0"><span><img src="assets/images/left-arrow.svg" alt=""></span> Back</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="updateprofile pt-0">
+  <div class="box-engrining-admin" >
+    <div class="schedule_admin">
+
+      <!-- <div class="heading-permit">
+          <h2>Permit Update</h2>
+          <h3>
+            <button class="change_typeBtn" data-toggle="modal" data-target="#relatedpermits-modaltwo"> Change Type
+              <span><img src="assets/images/editB.svg" alt=""></span></button>
+            <button data-toggle="modal" data-target="#confirmpasswordmodal">Schedule inspection</button>
+          </h3>
+        </div> -->
+
+
+      <div class="adminjob-details-box">
+        <div class="tabs-admin-update">
+          <nav>
+            <div class="nav nav-tabs" id="nav-tab" role="tablist">
+              <a class="nav-item  active" id="nav-adminapdate-one-tab" data-toggle="tab" href="#nav-adminapdate-one"
+                role="tab" aria-controls="nav-adminapdate-one" aria-selected="true">Type/Location</a>
+
+              <a class="nav-item " id="nav-adminapdate-two-tab" data-toggle="tab" href="#nav-adminapdate-two" role="tab"
+                aria-controls="nav-adminapdate-two" aria-selected="false">Application</a>
+
+              <a class="nav-item " id="nav-adminapdate-three-tab" data-toggle="tab" href="#nav-adminapdate-three"
+                role="tab" aria-controls="nav-adminapdate-three" aria-selected="false" (click)="getAssociateList()">Business Descriptions</a>
+
+                <a class="nav-item " id="nav-adminapdate-four-tab" data-toggle="tab" href="#nav-adminapdate-four"
+                role="tab" aria-controls="nav-adminapdate-four" aria-selected="false" (click)="permitList()">Approvals</a>
+
+              <a class="nav-item " id="nav-adminapdate-five-tab" data-toggle="tab" href="#nav-adminapdate-five"
+                role="tab" aria-controls="nav-adminapdate-five" aria-selected="false">Ownership/Premises</a>
+
+              <!-- <a class="nav-item " id="nav-adminapdate-six-tab" data-toggle="tab" href="#nav-adminapdate-six" role="tab"
+                aria-controls="nav-adminapdate-six" aria-selected="false">Premises</a> -->
+
+              <a class="nav-item " id="nav-adminapdate-seven-tab" data-toggle="tab" href="#nav-adminapdate-seven"
+                role="tab" aria-controls="nav-adminapdate-seven" aria-selected="false">Acknowledgement</a>
+
+              <a class="nav-item " id="nav-adminapdate-eight-tab" data-toggle="tab" href="#nav-adminapdate-eight"
+                role="tab" aria-controls="nav-adminapdate-eight" aria-selected="false">Document</a>
+            </div>
+          </nav>
+          <div class="tab-content" id="nav-tabContent">
+            <div class="tab-pane fade show active" id="nav-adminapdate-one" role="tabpanel"
+              aria-labelledby="nav-adminapdate-one-tab">
+              <div class="jobdetails-txt">
+                <div class="jobdetails-txt">
+                  <div class="boldFont-Hd">What</div>
+                  <div class="col-12 p-0">
+                    <div class="row">
+                      <div class="col-6">
+                        <div class="no-ref-txt">
+                          <h5>Type of Application</h5>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="no-ref-txt">
+                          <h6>{{currentApplication?.bl_type?.name}}</h6>
+                        </div>
+                     </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-6">
+                        <div class="no-ref-txt">
+                          <h5>Sub Type</h5>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="no-ref-txt ">
+                          <div class="flex-adys">
+                          <ng-container *ngFor="let item of currentApplication?.bl_sub_type;let lastIndex = last;">
+                              <h6>  {{item?.sub_type?.name}}{{!lastIndex?',':'.'}} <span *ngIf="item?.calculated_unit">(Unit:{{item?.calculated_unit}})</span></h6>
+                          </ng-container>
+                        </div>
+                        </div>
+                     </div>
+                    </div>
+
+
+                    <div class="row">
+                      <div class="col-md-12">
+                        <div class="boldFont-Hd">Type</div>
+                        <div class="row">
+                          <div class="col-6">
+                            <div class="no-ref-txt">
+                              <h5>Type</h5>
+                            </div>
+                          </div>
+                          <div class="col-6">
+                            <div class="no-ref-txt">
+                              <h6>{{currentApplication?.type == 1 ? 'New' : 'Renewal' }}</h6>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="row" *ngIf="currentApplication?.type == 1">
+                          <div class="col-6">
+                            <div class="no-ref-txt">
+                              <h5>Date business was established </h5>
+                            </div>
+                          </div>
+                          <div class="col-6">
+                            <div class="no-ref-txt">
+                              <h6>{{currentApplication?.license_no | date: 'MM-dd-yyyy' }}</h6>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="row" *ngIf="currentApplication?.type == 2">
+                          <div class="col-6">
+                            <div class="no-ref-txt">
+                              <h5>Permit Number</h5>
+                            </div>
+                          </div>
+                          <div class="col-6">
+                            <div class="no-ref-txt">
+                              <h6>{{currentApplication?.permit_number || '_'}}</h6>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="boldFont-Hd">Location</div>
+                      </div>
+
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-12">
+                        <div class="row">
+                          <div class="col-6">
+                            <div class="no-ref-txt">
+                              <h5>Is the business located at the Airport</h5>
+                            </div>
+                          </div>
+                          <div class="col-6">
+                            <div class="no-ref-txt">
+                              <h6>{{settingConfig?.getKeysByName('location', 'locationType', currentApplication?.location_type)}}</h6>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="row" *ngIf="currentApplication?.business_zip_code && currentApplication?.location_type == 2">
+                          <div class="col-6">
+                            <div class="no-ref-txt">
+                              <h5>ZipCode of Business</h5>
+                            </div>
+                          </div>
+                          <div class="col-6" >
+                            <div class="no-ref-txt">
+                              <h6>{{currentApplication?.business_zip_code}}</h6>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="row"  *ngIf="currentApplication?.address   && currentApplication?.location_type == 2"  >
+                          <div class="col-6">
+                            <div class="no-ref-txt">
+                              <h5>Address</h5>
+                            </div>
+                          </div>
+                          <div class="col-6" >
+                            <div class="no-ref-txt">
+                              <h6>{{currentApplication?.address}}</h6>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="row"  *ngIf="currentApplication?.google_address  && currentApplication?.location_type == 2"  >
+                          <div class="col-6">
+                            <div class="no-ref-txt">
+                              <h5>Google Address</h5>
+                            </div>
+                          </div>
+                          <div class="col-6" >
+                            <div class="no-ref-txt">
+                              <h6>{{currentApplication?.google_address}}</h6>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="row" *ngIf="currentApplication?.postal_address && currentApplication?.location_type == 2"  >
+                          <div class="col-6">
+                            <div class="no-ref-txt">
+                              <h5>Postal Address</h5>
+                            </div>
+                          </div>
+                          <div class="col-6" >
+                            <div class="no-ref-txt">
+                              <h6>{{currentApplication?.postal_address}}</h6>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="row"  *ngIf="currentApplication?.terminal && currentApplication?.location_type == 1"  >
+                          <div class="col-6">
+                            <div class="no-ref-txt">
+                              <h5>If Airport replace Zipcode for</h5>
+                            </div>
+                          </div>
+                          <div class="col-6" >
+                            <div class="no-ref-txt">
+                              <h6>{{settingConfig?.getKeysByName('location', 'terminal', currentApplication?.terminal)}}</h6>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="row" *ngIf="currentApplication?.location_type == 1"  >
+                          <div class="col-6">
+                            <div class="no-ref-txt">
+                              <h5>Gate</h5>
+                            </div>
+                          </div>
+                          <div class="col-6" >
+                            <div class="no-ref-txt">
+                              <h6>{{currentApplication?.gate}}</h6>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="row"*ngIf="currentApplication?.location_type == 1 && currentApplication?.airtport_address != 'null'"  >
+                          <div class="col-6">
+                            <div class="no-ref-txt">
+                              <h5>Airport Address</h5>
+                            </div>
+                          </div>
+                          <div class="col-6" >
+                            <div class="no-ref-txt">
+                              <h6>{{currentApplication?.airtport_address}}</h6>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+            <div class="tab-pane fade" id="nav-adminapdate-two" role="tabpanel"
+              aria-labelledby="nav-adminapdate-two-tab">
+              <div class="jobdetails-txt">
+
+                <div aria-labelledby="nav-adminapdate-two-tab" class="tab-pane fade active show"
+                  id="nav-adminapdate-two" role="tabpanel">
+                  <div class="jobdetails-txt">
+                    <div class="col-12 p-0">
+                      <div class="row">
+
+
+                        <div class="col-md-6">
+                          <div class="row">
+                            <div class="col-6">
+                              <div class="no-ref-txt">
+                                <h5>Who is making this application</h5>
+                              </div>
+                            </div>
+                            <div class="col-6">
+                              <div class="no-ref-txt">
+                                <h6>{{settingConfig?.getKeysByName('applicant', 'type', currentApplication?.bl_applicant_data?.who_is)}}</h6>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row ">
+                            <div class="col-6">
+                              <div class="no-ref-txt">
+                                <h5>Last Name</h5>
+                              </div>
+                            </div>
+                            <div class="col-6">
+                              <div class="no-ref-txt" style="word-break: break-all;">
+                                <h6>{{currentApplication?.bl_applicant_data?.last_name}}</h6>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-6">
+                              <div class="no-ref-txt">
+                                <h5>Legal Structure</h5>
+                              </div>
+                            </div>
+                            <div class="col-6">
+                              <div class="no-ref-txt">
+                                <h6>{{settingConfig?.getKeysByName('applicant', 'businessType', currentApplication?.bl_applicant_data?.legal_structure)}}</h6>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                          <div class="row">
+                            <div class="col-6">
+                              <div class="no-ref-txt">
+                                <h5>First Name</h5>
+                              </div>
+                            </div>
+                            <div class="col-6">
+                              <div class="no-ref-txt" style="word-break: break-all;">
+                                <h6>{{currentApplication?.bl_applicant_data?.first_name}}</h6>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="row">
+                            <div class="col-6">
+                              <div class="no-ref-txt">
+                                <h5>Business Email</h5>
+                              </div>
+                            </div>
+                            <div class="col-6">
+                              <div class="no-ref-txt">
+                                <h6>{{currentApplication?.bl_applicant_data?.email}}</h6>
+                              </div>
+                            </div>
+                          </div>
+
+
+                          <div class="row">
+                            <div class="col-6">
+                              <div class="no-ref-txt">
+                                <h5>Mobile</h5>
+                              </div>
+                            </div>
+                            <div class="col-6">
+                              <div class="no-ref-txt" style="word-break: break-all;">
+                                <h6>{{currentApplication?.bl_applicant_data?.phone}}</h6>
+                              </div>
+                            </div>
+                          </div>
+
+
+                        </div>
+
+
+
+
+                      </div>
+                      <div class="boldFont-Hd">Primary point of contact   </div>
+                          <div class="row ">
+                            <div class="col-6">
+                              <div class="no-ref-txt">
+                                <h5>First Name</h5>
+                              </div>
+                            </div>
+                            <div class="col-6">
+                              <div class="no-ref-txt" style="word-break: break-all;">
+                                <h6>{{currentApplication?.bl_applicant_data?.primary_first_name}}</h6>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-6">
+                              <div class="no-ref-txt">
+                                <h5>Last Name</h5>
+                              </div>
+                            </div>
+                            <div class="col-6">
+                              <div class="no-ref-txt" style="word-break: break-all;">
+                                <h6>{{currentApplication?.bl_applicant_data?.primary_last_name}}</h6>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row ">
+                            <div class="col-6">
+                              <div class="no-ref-txt">
+                                <h5>Email </h5>
+                              </div>
+                            </div>
+                            <div class="col-6">
+                              <div class="no-ref-txt" style="word-break: break-all;">
+                                <h6>{{currentApplication?.bl_applicant_data?.primary_email}}</h6>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-6">
+                              <div class="no-ref-txt">
+                                <h5>Phone Number</h5>
+                              </div>
+                            </div>
+                            <div class="col-6">
+                              <div class="no-ref-txt" style="word-break: break-all;">
+                                <h6>{{currentApplication?.bl_applicant_data?.primary_phone}}</h6>
+                              </div>
+                            </div>
+                          </div>
+                        <div class="boldFont-Hd">Emergency point of contact</div>
+                        <div class="row ">
+                          <div class="col-6">
+                            <div class="no-ref-txt">
+                              <h5>First Name</h5>
+                            </div>
+                          </div>
+                          <div class="col-6">
+                            <div class="no-ref-txt" style="word-break: break-all;">
+                              <h6>{{currentApplication?.bl_applicant_data?.emergency_first_name || "_"}}</h6>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col-6">
+                            <div class="no-ref-txt">
+                              <h5>Last Name</h5>
+                            </div>
+                          </div>
+                          <div class="col-6">
+                            <div class="no-ref-txt" style="word-break: break-all;">
+                              <h6>{{currentApplication?.bl_applicant_data?.emergency_last_name || "_"}}</h6>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col-6">
+                            <div class="no-ref-txt">
+                              <h5>Email </h5>
+                            </div>
+                          </div>
+                          <div class="col-6">
+                            <div class="no-ref-txt" style="word-break: break-all;">
+                              <h6>{{currentApplication?.bl_applicant_data?.emergency_email || "_"}}</h6>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col-6">
+                            <div class="no-ref-txt">
+                              <h5>Phone Number</h5>
+                            </div>
+                          </div>
+                          <div class="col-6">
+                            <div class="no-ref-txt" style="word-break: break-all;">
+                              <h6>{{currentApplication?.bl_applicant_data?.emergency_phone || "_"}}</h6>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+            <div class="tab-pane fade" id="nav-adminapdate-three" role="tabpanel"
+              aria-labelledby="nav-adminapdate-three-tab">
+
+              <div class="jobdetails-txt">
+                <div class="col-12 p-0">
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="row">
+                        <div class="col-6">
+                          <div class="no-ref-txt">
+                            <h5>Do you have New Jersey Business Registration Certificate (NJBRC) ? </h5>
+                          </div>
+                        </div>
+                        <div class="col-6">
+                          <div class="no-ref-txt">
+                            <h6>{{settingConfig?.getKeysByName('business', 'haveU', currentApplication?.bl_business_description?.njbrc)}} </h6>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-6">
+                      <div class="row">
+                        <div class="col-6">
+                          <div class="no-ref-txt">
+                            <h5>EIN</h5>
+                          </div>
+                        </div>
+                        <div class="col-6">
+                          <div class="no-ref-txt">
+                            <h6>{{currentApplication?.bl_business_description?.ein}}</h6>
+                          </div>
+                        </div>
+                      </div>
+                  </div>
+                </div>
+
+
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="row ">
+      <div class="col-6">
+        <div class="no-ref-txt">
+          <h5>NJBRC number</h5>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="no-ref-txt" style="word-break: break-all;">
+          <h6>{{currentApplication?.bl_business_description?.njbrc_number}}</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="row ">
+      <div class="col-6">
+        <div class="no-ref-txt">
+          <h5>Business Website</h5>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="no-ref-txt" style="word-break: break-all;">
+          <h6>{{currentApplication?.bl_business_description?.business_website}}</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<div class="row">
+  <div class="col-md-6">
+       <div class="row mt-3">
+    <div class="col-6">
+      <div class="no-ref-txt">
+        <h5>Doing Business as</h5>
+      </div>
+    </div>
+    <div class="col-6">
+      <div class="no-ref-txt" style="word-break: break-all;">
+        <h6>{{currentApplication?.bl_business_description?.business_as}}</h6>
+      </div>
+    </div>
+  </div></div>
+  <div class="col-md-6">
+    <div class="row mt-3">
+      <div class="col-6">
+        <div class="no-ref-txt">
+          <h5>Business Cycle</h5>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="no-ref-txt" style="word-break: break-all;">
+          <h6>{{settingConfig?.getKeysByName('business', 'Business_cycle', currentApplication?.bl_business_description?.business_cycle)}}</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="row mt-3">
+      <div class="col-6">
+        <div class="no-ref-txt">
+          <h5>Name of Business</h5>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="no-ref-txt" style="word-break: break-all;">
+          <h6>{{currentApplication?.bl_business_description?.business_name}}</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+
+  <div class="row mt-3">
+    <div class="col-6">
+      <div class="no-ref-txt">
+        <h5>Number of the full time employees</h5>
+      </div>
+    </div>
+    <div class="col-6">
+      <div class="no-ref-txt" style="word-break: break-all;">
+        <h6>{{currentApplication?.bl_business_description?.full_time_employee}}</h6>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="row mt-3">
+      <div class="col-6">
+        <div class="no-ref-txt">
+          <h5>Business phone Number</h5>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="no-ref-txt" style="word-break: break-all;">
+          <h6>{{currentApplication?.bl_business_description?.business_phone}}</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+
+  <div class="row mt-3">
+    <div class="col-6">
+      <div class="no-ref-txt">
+        <h5>Number of the part time employees</h5>
+      </div>
+    </div>
+    <div class="col-6">
+      <div class="no-ref-txt" style="word-break: break-all;">
+        <h6>{{currentApplication?.bl_business_description?.part_time_employee}}</h6>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+
+<div class="row">
+  <div class="col-md-6">
+
+    <div class="row mt-3">
+      <div class="col-6">
+        <div class="no-ref-txt">
+          <h5>Have you registered for payroll taxes</h5>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="no-ref-txt" style="word-break: break-all;">
+          <h6>{{settingConfig?.getKeysByName('business', 'haveU', currentApplication?.bl_business_description?.payroll_taxes                                                            )}}</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="row ">
+      <div class="col-6">
+        <div class="no-ref-txt">
+          <h5>Days of operation</h5>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="no-ref-txt" style="word-break: break-all;">
+          <h6 > <span class="p-0" *ngFor="let item of days_of_operation;let last = last"> {{item.key}}{{last?".":","}}</span></h6>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<div class="row">
+  <div class="col-md-6">
+    <div class="row mt-3">
+      <div class="col-6">
+        <div class="no-ref-txt">
+          <h5>Sumarry of the products or services </h5>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="no-ref-txt" style="word-break: break-all;">
+          <h6 id="product-service"> {{currentApplication?.bl_business_description?.summary_of_product}}</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+
+
+
+              </div>
+
+
+            </div>
+
+
+            <div class="tab-pane fade " id="nav-adminapdate-four" role="tabpanel"
+              aria-labelledby="nav-adminapdate-four-tab">
+
+              <div class="jobdetails-txt">
+
+
+                <div aria-labelledby="nav-adminapdate-four-tab" class="tab-pane fade officerList active show"
+                  id="nav-adminapdate-four" role="tabpanel">
+                  <div class="ld-txt">
+                    <h3 class="mt-2">Approvals</h3>
+                    <h4 class="email-link mt-5"></h4>
+                  </div>
+                  <div class="documentFileType">
+                    <div class="plan-examiner-box">
+                      <table class="table">
+                        <thead>
+                          <tr>
+                            <!-- <th>Role</th> -->
+                            <th>Name</th>
+                            <th>Date submitted</th>
+                            <th>Status</th>
+                            <th>Review By</th>
+                            <!-- <th>Photo ID</th>
+                            <th>Action</th> -->
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let item of filterApproval_details">
+                            <td>{{item.action_taken == 1 ? 'Zonning':
+                                  item.action_taken == 2 ? 'Payroll':
+                                  item.action_taken == 3 ? 'Police': '_'}}</td>
+                            <td>{{item.issue_date | date :'MM-dd-yyyy' }}</td>
+                            <td>{{item?.decision==5? 'Approved': 'Denied'}}</td>
+                            <td>{{item?.issued_by?.first_name}} {{item?.issued_by?.last_name}}</td>
+                            <!-- <td>{{ownerOfficer['email']}}</td> -->
+
+                            <!-- <td>
+                              <button (click)="openDocument(ownerOfficer['document'].document)" class="view-Btn1"> <span><i class="fa fa-eye" aria-hidden="true"></i></span> View
+                              </button>
+                            </td> -->
+                            <!-- <td class="action-dropdwon-parent">
+                              <span class="action-dropdown"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                              <div class="action-dropdown-content">
+                                <div>
+                                  <a (click)="onClickActionEdit(ownerOfficer)" data-toggle="modal" data-target="#edit-owner"> <span>
+                                    <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+                                  </span> Edit</a>
+                                </div>
+                                <div>
+                                  <a (click)="onClickActionDelete(ownerOfficer)"> <span> <img src="assets/images/d3.svg"> </span> Delete</a>
+                                </div>
+                                <div class="triangle-left"></div>
+                              </div>
+                            </td> -->
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="ld-txt">
+                      <h3 class="mt-2 ml-3">Permit</h3>
+                      <h4 class="email-link mt-5"></h4>
+                    </div>
+                    <div class="col-12">
+                      <p class="mb-3">Associate Permit</p>
+                        <div class="table-permit">
+                            <table class="table table-bordered ">
+                                <thead>
+                                    <tr>
+                                        <th>Permit type</th>
+                                        <th>Permit number</th>
+                                        <th>Expiration date</th>
+                                        <!-- <th>Action</th> -->
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let item of allPermits; let i = index" >
+                                        <td>{{item?.permit_type == 1 ?'Alarm Permit':
+                                              item?.permit_type == 2 ?'Cannabis License Permit':
+                                              item?.permit_type == 3 ?'TradeWaste Permit':
+                                              item?.permit_type == 4 ?'Fire Permit':
+                                              item?.permit_type == 5 ?'Health Permit':'_'}}</td>
+                                        <td>{{item?.permit_number || "_"}}</td>
+                                        <td>{{(item?.expiration_date | date : 'MM-dd-yyyy') || "_" }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-12">
+                      <div class="table-permit">          
+                        <div class="actBtn">
+                          <div class="row">
+                            <div class="col-12">
+                                <p class="mb-3">Uploaded Permit</p>
+                              <div class="table-permit">
+                                <table class="table table-bordered">
+                                  <thead>
+                                    <tr>
+                                      <th>Permit type</th>
+                                      <th>Permit number</th>
+                                      <th>Expiration date</th>
+                                      <th>Action</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    <tr *ngIf="firePermitNumber?.length > 0">
+                                      <td >Fire Permit</td>
+                                      <td >
+                                        <span *ngFor="let item of firePermitNumber;let i = index;">
+                                         <span *ngIf="i == 0 && item.title && item.title != 'null'"> {{item.title}}
+                                        </span><span *ngIf="i == 0 && ( item.title == 'null' || item.title == null)">N/A</span></span>
+                                        <span *ngIf="firePermitNumber?.length == 0">N/A</span>
+                                      </td>
+                                        <td >
+                                          <span *ngFor="let item of firePermitNumber;let i = index;">
+                                           <span *ngIf="i == 0 && item.expiration_date"> {{item.expiration_date | date :'MM-dd-yyyy'}}
+                                           </span>
+                                           <span *ngIf="i == 0 && (item.expiration_date == 'null' || item.expiration_date == null)">N/A</span>
+                                          </span><span *ngIf="firePermitNumber?.length == 0 ">N/A</span>
+                                        </td>
+                                        <td class="deleteview" >
+                                          <ng-container *ngFor="let doc  of einDocumentLists;let i = index;">
+                                              <span class="viewClose" *ngIf="doc.type == 1">
+                                                <a>
+                                                  <span (click)="openDocument(doc.document)" >View</span>
+                                                </a>
+                                              </span>
+                                          </ng-container>
+                                        </td>
+                                    </tr>
+                                    <tr *ngIf="tradeWatePermitNumber?.length > 0">
+                                      <td>TradeWaste Permit</td>
+                                      <td >  <span *ngFor="let item of tradeWatePermitNumber;let i = index;">
+                                        <span *ngIf="i == 0"> {{item.title}}</span>
+                                        <span *ngIf="i == 0 && ( item.title == 'null' || item.title == null)">N/A</span>
+                                       </span><span *ngIf="tradeWatePermitNumber?.length == 0">N/A</span></td>
+                                       <td >
+                                        <span *ngFor="let item of tradeWatePermitNumber;let i = index;">
+                                         <span *ngIf="i == 0 && item.expiration_date"> {{item.expiration_date | date :'MM-dd-yyyy'}}
+                                         </span>
+                                         <span *ngIf="i == 0 && (item.expiration_date == 'null' || item.expiration_date == null)">N/A</span>
+                                        </span><span *ngIf="tradeWatePermitNumber?.length == 0 ">N/A</span>
+                                      </td>
+                                      <td class="deleteview" >
+                                        <ng-container *ngFor="let doc  of einDocumentLists;let i = index;">
+                                            <span class="viewClose" *ngIf="doc.type == 2">
+                                              <a>
+                                                <span (click)="openDocument(doc.document)" >View</span>
+                                              </a>
+                                            </span>
+                                        </ng-container>
+                                      </td>
+                                    </tr>
+                                    <tr *ngIf="healthPermitNumber?.length > 0">
+                                      <td>Health Permit</td>
+                                      <td >  <span *ngFor="let item of healthPermitNumber;let i = index;">
+                                        <span *ngIf="i == 0"> {{item.title}}
+                                       </span>
+                                       <span *ngIf="i == 0 && (item.title == 'null' || item.title == null)">N/A</span>
+                                      </span><span *ngIf="healthPermitNumber?.length == 0">N/A</span></td>
+                                       <td >
+                                        <span *ngFor="let item of healthPermitNumber;let i = index;">
+                                         <span *ngIf="i == 0 && item.expiration_date"> {{item.expiration_date | date :'MM-dd-yyyy'}}
+                                         </span>
+                                         <span *ngIf="i == 0 && (item.expiration_date == 'null' || item.expiration_date == null)">N/A</span>
+                                        </span><span *ngIf="healthPermitNumber?.length == 0 ">N/A</span>
+                                      </td>
+                                      <td class="deleteview" >
+                                        <ng-container *ngFor="let doc  of einDocumentLists;let i = index;">
+                                            <span class="viewClose" *ngIf="doc.type == 3">
+                                              <a>
+                                                <span (click)="openDocument(doc.document)" >View</span>
+                                              </a>
+                                            </span>
+                                        </ng-container>
+                                      </td>
+                                    </tr>
+                                    <tr *ngIf="alaramPermitNumber?.length > 0">
+                                      <td>Alarm Permit</td>
+                                      <td > <span *ngFor="let item of alaramPermitNumber;let i = index;">
+                                        <span *ngIf="i == 0"> {{item.title}}</span>
+                                        <span *ngIf="i == 0 && (item.expiration_date == 'null' || item.expiration_date == null)">N/A</span>
+                                       </span><span *ngIf="alaramPermitNumber?.length == 0">N/A</span></td>
+                                       <td >
+                                        <span *ngFor="let item of alaramPermitNumber;let i = index;">
+                                         <span *ngIf="i == 0 && item.expiration_date"> {{item.expiration_date | date :'MM-dd-yyyy'}}
+                                         </span>
+                                         <span *ngIf="i == 0 && (item.expiration_date == 'null' || item.expiration_date == null)">N/A</span>
+                                        </span><span *ngIf="alaramPermitNumber?.length == 0 ">N/A</span>
+                                      </td>
+                                      <td class="deleteview" >
+                                        <ng-container *ngFor="let doc  of einDocumentLists;let i = index;">
+                                            <span class="viewClose" *ngIf="doc.type == 4">
+                                              <a>
+                                                <span (click)="openDocument(doc.document)" >View</span>
+                                              </a>
+                                            </span>
+                                        </ng-container>
+                                      </td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="nav-adminapdate-five" role="tabpanel"
+              aria-labelledby="nav-adminapdate-five-tab">
+              <div class="jobdetails-txt">
+                <div class="owners-tbl">
+                  <div class="officerList">
+                    <div aria-labelledby="nav-adminapdate-five-tab" class="tab-pane fade officerList active show"
+                      id="nav-adminapdate-five" role="tabpanel">
+                      <div class="ld-txt">
+                        <h3 class="mt-2">Owners</h3>
+                        <h4 class="email-link mt-5"></h4>
+                      </div>
+                      <div class="documentFileType">
+                        <div class="plan-examiner-box">
+                          <table class="table">
+                            <thead>
+                              <tr>
+                                <th>Name</th>
+                                <th>Role</th>
+                                <th>Date of birth</th>
+                                <th>SSN</th>
+                                <th>Email</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr *ngFor="let ownerOfficer of currentApplication?.bl_owner">
+                                <td *ngIf="ownerOfficer?.owner_type == null || ownerOfficer?.owner_type == 1"  style="white-space: nowrap;">{{ownerOfficer?.first_name}} {{ownerOfficer?.last_name}}</td>
+                                <td *ngIf="ownerOfficer?.owner_type == null || ownerOfficer?.owner_type == 1">{{settingConfig.getKeysByName('ownership', 'role', ownerOfficer['role'])}}</td>
+                                <td *ngIf="ownerOfficer?.owner_type == null || ownerOfficer?.owner_type == 1"  style="white-space: nowrap;">{{ownerOfficer?.date_of_birth | date :'MM-dd-yyyy'}}</td>
+                                <td *ngIf="ownerOfficer?.owner_type == null || ownerOfficer?.owner_type == 1">{{ownerOfficer?.sbi_cn}}</td>
+                                <td *ngIf="ownerOfficer?.owner_type == null || ownerOfficer?.owner_type == 1">{{ownerOfficer?.email}}</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+
+                      <div class="ld-txt">
+                        <h3 class="mt-2">Licensed staff</h3>
+                        <h4 class="email-link mt-5"></h4>
+                      </div>
+                      <div class="documentFileType">
+                        <div class="plan-examiner-box">
+                          <table class="table">
+                            <thead>
+                              <tr>
+                                <th>Name</th>
+                                <th>Phone Number</th>
+                                <th>License Type</th>
+                                <th>License Number</th>
+                                <th>Address</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr *ngFor="let ownerOfficer of currentApplication?.response?.bl_owner">
+                                <td *ngIf="ownerOfficer?.owner_type == 2"  style="white-space: nowrap;">{{ownerOfficer?.first_name || '_'}}</td>
+                                <td *ngIf="ownerOfficer?.owner_type == 2">{{ownerOfficer?.phone || '_'}}</td>
+                                <td *ngIf="ownerOfficer?.owner_type == 2">{{settingConfig.getKeysByName('licensedStaff', 'licensedStaffList', ownerOfficer?.license_type) || '_'}}</td>
+                                <td *ngIf="ownerOfficer?.owner_type == 2">{{ownerOfficer?.license_number || '_'}}</td>
+                                <td *ngIf="ownerOfficer?.owner_type == 2"  style="white-space: nowrap;">{{ownerOfficer?.license_address || '_'}}</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+
+                      <div class="jobdetails-txt">
+                        <div class="ld-txt">
+                          <h3 class="mt-2">Premises</h3>
+                        </div>
+                        <div class="col-12 p-0">
+                          <div class="row">
+                            <div class="col-md-6">
+                              <!-- <div class="row">
+                                <div class="col-6">
+                                  <div class="no-ref-txt">
+                                    <h5>Is the applicant the same as the property owner?</h5>
+                                  </div>
+                                </div>
+                                <div class="col-6">
+                                  <div class="no-ref-txt">
+                                    <h6>{{settingConfig?.getKeysByName('premises', 'samePropertyOwner', currentApplication?.bl_premises_data?.is_property_owner)}}</h6>
+                                  </div>
+                                </div>
+                              </div> -->
+                              <div class="row">
+                                <div class="col-4">
+                                  <div class="no-ref-txt">
+                                    <h5>Property Owner</h5>
+                                  </div>
+                                </div>
+                                <div class="col-8">
+                                  <div class="no-ref-txt">
+                                    <h6>{{currentApplication?.bl_premises_data?.property_owner}}</h6>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="row">
+                                <div class="col-4">
+                                  <div class="no-ref-txt">
+                                    <h5>Full Address</h5>
+                                  </div>
+                                </div>
+                                <div class="col-8">
+                                  <div class="no-ref-txt" style="word-break: break-all;">
+                                    <h6>{{currentApplication?.bl_premises_data?.full_address}}</h6>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="col-md-6">
+
+                              <div class="row">
+                                <div class="col-4">
+                                  <div class="no-ref-txt">
+                                    <h5>Email</h5>
+                                  </div>
+                                </div>
+                                <div class="col-8">
+                                  <div class="no-ref-txt" style="word-break: break-all;">
+                                    <h6>{{currentApplication?.bl_premises_data?.email}}</h6>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="row">
+                                <div class="col-4">
+                                  <div class="no-ref-txt">
+                                    <h5>Phone Number</h5>
+                                  </div>
+                                </div>
+                                <div class="col-8">
+                                  <div class="no-ref-txt">
+                                    <h6>{{currentApplication?.bl_premises_data?.phone}}</h6>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <!-- <div class="col-md-6">
+                              <div class="row mt-3">
+                                <div class="col-6">
+                                  <div class="no-ref-txt">
+                                    <h5>Lease/Lease Contract/Property Deed</h5>
+                                  </div>
+                                </div>
+                                <div class="col-6">
+                                  <div class="no-ref-txt" style="word-break: break-all;">
+                                    <ng-container *ngFor="let item of currentApplication?.application_document">
+                                      <h6 class="doc-class-p doc-curser" *ngIf="item?.document_type == 5" (click)="openDocument(item?.document)">{{item?.document}}&nbsp;&nbsp;<a class="view1">View</a></h6>
+                                  </ng-container>
+                                  </div>
+                                </div>
+                              </div>
+                            </div> -->
+                            <!-- <div class="col-md-6">
+                              <div class="row mt-3">
+                                <div class="col-6">
+                                  <div class="no-ref-txt">
+                                    <h5>Certificate Of Occupancy  </h5>
+                                  </div>
+                                </div>
+                                <div class="col-6">
+                                  <div class="no-ref-txt" style="word-break: break-all;">
+                                    <ng-container *ngFor="let item of currentApplication?.application_document">
+                                      <h6 class="doc-class-p doc-curser" *ngIf="item?.document_type == 6" (click)="openDocument(item?.document)">{{item?.document}}&nbsp;&nbsp;<a class="view1">View</a></h6>
+                                  </ng-container>
+                                  </div>
+                                </div>
+                              </div>
+                            </div> -->
+                          </div>
+                        </div>
+                      </div>
+
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <!-- <div class="tab-pane fade" id="nav-adminapdate-six" role="tabpanel"
+              aria-labelledby="nav-adminapdate-six-tab">
+              <div class="jobdetails-txt">
+                <div class="col-12 p-0">
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="row">
+                        <div class="col-6">
+                          <div class="no-ref-txt">
+                            <h5>Is the applicant the same as the property owner?</h5>
+                          </div>
+                        </div>
+                        <div class="col-6">
+                          <div class="no-ref-txt">
+                            <h6>{{settingConfig?.getKeysByName('premises', 'samePropertyOwner', currentApplication?.bl_premises_data?.is_property_owner)}}</h6>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-6">
+                          <div class="no-ref-txt">
+                            <h5>Property Owner</h5>
+                          </div>
+                        </div>
+                        <div class="col-6">
+                          <div class="no-ref-txt">
+                            <h6>{{currentApplication?.bl_premises_data?.property_owner}}</h6>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-6">
+                          <div class="no-ref-txt">
+                            <h5>Full Address</h5>
+                          </div>
+                        </div>
+                        <div class="col-6">
+                          <div class="no-ref-txt" style="word-break: break-all;">
+                            <h6>{{currentApplication?.bl_premises_data?.full_address}}</h6>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+
+                      <div class="row">
+                        <div class="col-6">
+                          <div class="no-ref-txt">
+                            <h5>Email</h5>
+                          </div>
+                        </div>
+                        <div class="col-6">
+                          <div class="no-ref-txt" style="word-break: break-all;">
+                            <h6>{{currentApplication?.bl_premises_data?.email}}</h6>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-6">
+                          <div class="no-ref-txt">
+                            <h5>Phone Number</h5>
+                          </div>
+                        </div>
+                        <div class="col-6">
+                          <div class="no-ref-txt">
+                            <h6>{{currentApplication?.bl_premises_data?.phone}}</h6>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="row mt-3">
+                        <div class="col-6">
+                          <div class="no-ref-txt">
+                            <h5>Lease/Lease Contract/Property Deed</h5>
+                          </div>
+                        </div>
+                        <div class="col-6">
+                          <div class="no-ref-txt" style="word-break: break-all;">
+                            <ng-container *ngFor="let item of currentApplication?.application_document">
+                              <h6 class="doc-class-p doc-curser" *ngIf="item?.document_type == 5" (click)="openDocument(item?.document)">{{item?.document}}&nbsp;&nbsp;<a class="view1">View</a></h6>
+                          </ng-container>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="row mt-3">
+                        <div class="col-6">
+                          <div class="no-ref-txt">
+                            <h5>Certificate Of Occupancy  </h5>
+                          </div>
+                        </div>
+                        <div class="col-6">
+                          <div class="no-ref-txt" style="word-break: break-all;">
+                            <ng-container *ngFor="let item of currentApplication?.application_document">
+                              <h6 class="doc-class-p doc-curser" *ngIf="item?.document_type == 6" (click)="openDocument(item?.document)">{{item?.document}}&nbsp;&nbsp;<a class="view1">View</a></h6>
+                          </ng-container>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div> -->
+
+
+            <div class="tab-pane fade" id="nav-adminapdate-seven" role="tabpanel"
+              aria-labelledby="nav-adminapdate-seven-tab">
+              <div class="jobdetails-txt">
+
+              </div>
+              <div class="app-details"
+                *ngFor="let item of settingConfig?.acknowledgement?.acknowledgementRules; let i=index;"
+                style="margin-top: 10px;">
+                <div class="container p-0">
+                  <div class="row">
+                    <div class="col-12">
+                      <div class="acknowledgementInspactionTxt">
+                        <p *ngIf="i==0 || i==4" class="checkbox_main_content">{{item?.main_content}}</p>
+                        <div class="add_more-spacial">
+                          <label class="container-curb mt-2"> {{item?.key}}
+                            <input type="checkbox" checked disabled>
+                            <span class="checkmark-replacement"></span>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="nav-adminapdate-eight" role="tabpanel"
+              aria-labelledby="nav-adminapdate-eight-tab">
+              <div class="jobdetails-txt">
+                <div  class="submision-btn text-right" data-toggle="modal" data-target="#exampleModal-2"><button  style="border: 0;"><i class="fa fa-plus" aria-hidden="true"></i>  Upload a new Document</button></div>
+                <div class="upload-new-doc-tbl">
+                <div class="plan-examiner-box submissionvoid">
+                  <table class="table">
+                    <thead >
+                      <tr >
+                        <th >File</th>
+                        <th >Date Uploaded</th>
+                        <th >Uploaded By </th>
+                        <th >Action</th>
+                      </tr>
+                    </thead>
+                    <tbody >
+                      <tr *ngFor="let item of currentApplication?.application_document">
+                        <td>{{item?.title?item.title:settingConfig?.getKeysByName('document', 'document_type', item?.document_type)}}
+                        <td>{{item?.createdAt | date : 'MM-dd-yyyy'}}</td>
+                        <td>{{item?.updateBy?item.updateBy.first_name:currentApplication?.user_detail?.first_name}}
+                          {{item?.updateBy?item.updateBy.last_name:currentApplication?.user_detail?.last_name}}</td>
+                            <td>
+                              <div class="dropdown_act">
+                                <div >
+                                  <h6 ><i aria-hidden="true"
+                                      class="fa fa-angle-down"></i></h6>
+                                      <div  class="dropdown-content-void" style="right: auto !important;">
+                                        <a (click)="openDocument(item?.document)" target="_blank"><i class="fa fa-eye" aria-hidden="true" ></i>  View </a>
+                                        <a (click)="deleteDocument(item?.id)"><i class="fa fa-trash-o" aria-hidden="true"></i> Delete </a>
+                                      </div>
+                                </div>
+                              </div>
+                            </td>
+
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            </div>
+
+
+
+          </div>
+        </div>
+
+      </div>
+
+
+      <div class="submision-review-box">
+        <div class="accordion" id="accordionExample">
+
+          <div class="card">
+            <div id="headingOne-review">
+              <h2 class="mb-0">
+                <button class="btn btn-link btn-block text-left" type="button" data-toggle="collapse"
+                  data-target="#Submissionone" aria-expanded="true" aria-controls="Submissionone">
+                  Submission Review
+                  <span><i class="fa fa-chevron-down" aria-hidden="true"></i></span>
+                </button>
+              </h2>
+            </div>
+
+            <div id="Submissionone" class="collapse " aria-labelledby="headingOne-review"
+              data-parent="#accordionExample">
+              <div class="card-body">
+                <div class="app-status-txt">
+<div class="upload-new-doc-tbl">
+
+                  <div class="plan-examiner-box submissionvoid">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th>Application Status</th>
+                          <th>Description</th>
+                          <th>Date</th>
+
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let item of currentApplication?.submission_reviews">
+
+                          <!-- <td>{{settingConfig?.getKeysByName('submission', 'status', item?.decision)}}
+                            <span *ngIf="item?.status==1" style="color: red;">(V)</span>
+                            <span *ngIf="item?.status==2" style="color: red;">(Re-Submit)</span>
+                          </td> -->
+                          <td>{{settingConfig?.getKeysByName('submission', 'status', item?.decision) == 'Accept'?'Accepted':
+                          settingConfig?.getKeysByName('submission', 'status', item?.decision)}}
+                          <span *ngIf="item?.status==1" style="color: red;">(V)</span>
+                          <span *ngIf="item?.status==2" style="color: red;">(Re-Submit)</span>
+                        </td>
+                          <td>{{item?.description ? item?.description : '-'}}</td>
+                          <td>{{item?.updatedAt | date :'MM-dd-yyyy'}}</td>
+                          <!-- <td>
+                              <div class="dropdown_act">
+                                <h6><i class="fa fa-angle-down" aria-hidden="true"></i></h6>
+                                <div class="dropdown-content-void">
+                                  <a href="#">Void </a>
+                                </div>
+                              </div>
+                            </td> -->
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div id="headingTwo-review">
+              <h2 class="mb-0">
+                <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse"
+                  data-target="#SubmissionTwo" aria-expanded="false" aria-controls="SubmissionTwo">
+                  Decisions
+                  <span><i class="fa fa-chevron-down" aria-hidden="true"></i></span>
+                </button>
+              </h2>
+            </div>
+            <div id="SubmissionTwo" class="collapse  decisionTbl-p" aria-labelledby="headingTwo-review"
+              data-parent="#accordionExample">
+
+              <div class="card-body owners-tbl">
+                <div class="decisions_box-collepse officerList">
+                  <div class="plan-examiner-box">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th>Action Taken</th>
+                          <th>Final Review By </th>
+                          <th>Final Review Date</th>
+                          <th>Expiration Date</th>
+                          <th>License Number</th>
+                          <th>Issued Date</th>
+                          <th>Issued By</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let item of currentApplication?.bl_decision_details">
+                          <td> {{item?.decision==5? 'Approved': 'Denied'}} <span *ngIf="item?.status == 1" style="color: red;">(V)</span></td>
+                          <td>{{item?.finalDecision_by?.first_name || '_'}} {{item?.finalDecision_by?.last_name}}</td>
+                          <td>{{item.final_decision_date | date : 'MM-dd-yyyy'}}</td>
+                          <td>{{item.expiry_date | date : 'MM-dd-yyyy'}}</td>
+                          <td>{{item.permit_number || '_'}}</td>
+                          <td>{{item.issue_date | date : 'MM-dd-yyyy' }}</td>
+                          <td>{{item?.issued_by?.first_name || '_'}} {{item?.issued_by?.last_name || '_'}} </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+          </div>
+          </div>
+          <div class="card">
+            <div id="FeeThree">
+              <h2 class="mb-0">
+                <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse"
+                  data-target="#PaymentThree" aria-expanded="false" aria-controls="PaymentThree">
+                  Fee & Payment
+                  <span><i class="fa fa-chevron-down" aria-hidden="true"></i></span>
+                </button>
+              </h2>
+            </div>
+            <div id="PaymentThree" class="collapse" aria-labelledby="FeeThree" data-parent="#accordionExample">
+              <div class="card-body">
+                <div class="decisions_box-collepse">
+                  <div class="plan-examiner-box">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th>Payment Type</th>
+                          <th>Amount</th>
+                          <th>Receipt</th>
+                          <th>Payment Date</th>
+                          <th style="white-space: pre;">Payment Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let item of currentApplication?.application_payment_data">
+                          <td>{{settingConfig.getKeysByName('feeAndPayment', 'paymentType', item?.fee_type)}}
+                            <span *ngIf="item?.status == 5 && item?.fee_type != 0"
+                                  style="color: red;">(V)
+                            </span>
+                            <span *ngIf="item?.status == 3 && item?.fee_type == 0"
+                                  style="color: blue;">(I)
+                            </span>
+                          </td>
+                          <td >{{'$' + item?.amount}}</td>
+                          <td (click)="downloadReceipt(item?.riciept_url);"><a style="color: blue;
+                           border-bottom: 1px solid blue; cursor: pointer;">{{item?.reference_no}}</a></td>
+                          <td>{{item?.updatedAt | date : 'MM-dd-yyyy'}}</td>
+                          <td >{{settingConfig?.getKeysByName('payment', 'status', item?.status)}}</td>
+                          <td *ngIf="item.fee_type != 0">
+                            <!-- {{settingConfig.getKeysByName('feeAndPayment', 'feeType', item?.fee_type)}}</td>
+                          <td *ngIf="item.fee_type == 0">{{item?.license_fee ? ('$' + item?.license_fee) : '_'}}</td>
+                          <td *ngIf="item.fee_type != 0">{{'$' + item?.amount}}</td>
+                          <td>{{settingConfig?.getKeysByName('payment', 'status', item?.status)}}</td> -->
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div id="TimeLine">
+              <h2 class="mb-0">
+                <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse"
+                  data-target="#TimeLineOne" aria-expanded="false" aria-controls="TimeLineOne" (click)="timeLine()" #timelineProperty>
+                  Time Line
+                  <span><i class="fa fa-chevron-down" aria-hidden="true"></i></span>
+                </button>
+              </h2>
+            </div>
+            <div id="TimeLineOne" class="collapse  y-scroll" aria-labelledby="TimeLine" data-parent="#accordionExample">
+             <div class="card-body" >
+        <div class="main-wrap" >
+            <div class="appliction_Box_mid">
+                <div class="date_collepse timeline ">
+                    <div id="accordion" class="status-line">
+                        <div [class]="(data?.application_status == 4 || data?.application_status == 9 || data?.application_status == 16 ||  data?.application_status == 17 || data?.application_status == 18  || data?.application_status == 24 || data?.application_status == 29 ) ? 'parent-2 red':data?.application_status == 12?'parent-2 yellow':'parent-2 green' " *ngFor="let data of applicationData; let i = index">
+                            <div class="card">
+                                <div class="ins_assignt_Hd">
+                                    <div class="time_date_Hd">
+                                        <h6>{{data?.applicationKey}}
+                                            <span style="color: #F72C5D;" *ngIf="data?.application_status == 39 || data?.application_status == 40 || data?.application_status == 41 || data?.application_status == 42  || data?.application_status == 43">(V)
+                                            </span>
+                                        </h6>
+                                        <h5>{{data?.createdAt | date:'MMMM d y  h:mm:ss a'}}</h5>
+                                    </div>
+                                    <div class="down_btn" *ngIf="data?.applicationdetailLength != 0" data-toggle="collapse" [attr.data-target]="'#collapseOne' + i">
+                                        <i class="fa fa-angle-down" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                                <div id="collapseOne{{i}}" class="collapse " data-parent="#accordion">
+                                    <div class="coll_table" *ngIf="data?.application_status == 10 || data?.application_status == 10 || data?.application_status == 11 || data?.application_status == 12 || data?.application_status == 14">
+                                        <table>
+                                            <tbody>
+                                                <tr *ngIf="data?.application_details?.inspection_date">
+                                                    <td>Inspection Date</td>
+                                                    <td>{{data?.application_details?.inspection_date ? (data?.application_details?.inspection_date | date:'medium') : (data?.createdAt | date:'medium') }}</td>
+                                                </tr>
+                                                 <tr *ngIf="data?.application_details?.address">
+                                                    <td>Address</td>
+                                                    <td>{{data?.application_details?.address || '_'}}</td>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.inspection_type">
+                                                    <td>Inspection Type</td>
+                                                    <td>{{data?.application_details?.inspection_type == 1?'Initial':data?.application_details?.inspection_type == 2?'Re-Inspection':  '_'}}</td>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.decision">
+                                                    <td>Decision</td>
+                                                    <td>{{data?.application_details?.decision == 2?'Pass':data?.application_details?.decision == 3?'Fail':data?.application_details?.decision == 4?'Pending':''}}</td>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.exp_in">
+                                                    <td>Expires in</td>
+                                                    <td>
+                                                      {{
+                                                      settingsConfig?.getKeysByName(
+                                                        "Inspection",
+                                                        "Expires",
+                                                        data?.application_details?.exp_in
+                                                      )?settingsConfig?.getKeysByName(
+                                                        "Inspection",
+                                                        "Expires",
+                                                        data?.application_details?.exp_in
+                                                      ):'-'
+                                                    }}
+                                                  </td>
+                                                </tr>
+
+                                                <tr>
+                                                    <td>Reference Number</td>
+                                                    <td>{{data?.application_details?.reference_number || '_'}}</td>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.assign_by">
+                                                    <td>Assigned By</td>
+                                                    <td>{{data?.application_details?.assign_by }}</td>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.assign_inspector">
+                                                    <td>Assigned To</td>
+                                                    <td>{{data?.application_details?.assign_inspector }}</td>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.staff_name">
+                                                    <td>Admin Detail</td>
+                                                    <td>{{data?.application_details?.staff_name || '_'}}</td>
+                                                </tr>
+
+
+                                                <tr *ngIf="data?.application_details?.exp_in">
+                                                    <td>Expires in</td>
+                                                    <td>{{
+                                                        settingsConfig?.getKeysByName(
+                                                            "Inspection",
+                                                            "Expires",
+                                                            data?.application_details?.exp_in
+                                                        )?settingsConfig?.getKeysByName(
+                                                            "Inspection",
+                                                            "Expires",
+                                                            data?.application_details?.exp_in
+                                                        ):'-'
+                                                        }}
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <!-- Draft Completed accepted incomplete -->
+                                    <div class="coll_table" *ngIf="data?.application_status == 0 || data?.application_status == 1  || data?.application_status == 8 ||  data?.application_status == 13 || data?.application_status == 17 || data?.application_status == 15 || data?.application_status == 6 || data?.application_status == 7 || data?.application_status == 9 || data?.application_status == 16 || data?.application_status == 18 || data?.application_status == 21 || data?.application_status == 22 || data?.application_status == 23 || data?.application_status == 24 || data?.application_status == 25">
+                                        <table>
+                                            <tbody>
+
+                                                <tr *ngIf="data?.application_details?.reference_number">
+                                                    <th>Reference Number</th>
+                                                    <th class="bold_txt-table">
+                                                        {{data?.application_details?.reference_number || '_'}}
+                                                    </th>
+                                                    <!-- <th>Address</th> -->
+                                                    <!-- <th class="bold_txt-table">
+                                                        {{data?.application_details?.address }}
+                                                    </th> -->
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.amount">
+                                                    <th>Amount</th>
+                                                    <th class="bold_txt-table">
+                                                      <span *ngIf="data?.application_details?.amount">$</span>  {{data?.application_details?.amount || '_'}}
+                                                    </th>
+                                                    <!-- <th>Address</th> -->
+                                                    <!-- <th class="bold_txt-table">
+                                                        {{data?.application_details?.address }}
+                                                    </th> -->
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.address || data?.application_details?.google_address || data?.application_details?.airtport_address">
+                                                    <td>Address</td>
+                                                    <td class="bold_txt-table">{{data?.application_details?.address ? data?.application_details?.address :
+                                                        data?.application_details?.google_address ? data?.application_details?.google_address :
+                                                        data?.application_details?.airtport_address}}
+                                                    </td>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.staff_name">
+                                                    <td>Admin Detail</td>
+                                                    <td class="bold_txt-table">{{data?.application_details?.staff_name}}
+                                                    </td>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.permit_number">
+                                                    <td>Permit Number</td>
+                                                    <td class="bold_txt-table">{{data?.application_details?.permit_number}}
+                                                    </td>
+                                                </tr>
+                                                  <tr *ngIf="data?.application_details?.registration_number">
+                                                    <td>Registration Number</td>
+                                                    <td class="bold_txt-table">{{data?.application_details?.registration_number}}
+                                                    </td>
+                                                </tr>
+                                                 <tr *ngIf="data?.application_details?.decision">
+                                                    <td>Decision</td>
+                                                    <td class="bold_txt-table">{{data?.application_details?.decision == 5?'Approved': 'Denied'}}
+                                                    </td>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.type_of_fee">
+                                                    <td>Decision</td>
+                                                    <td class="bold_txt-table">{{data?.application_details?.type_of_fee ==1? 'local' :data?.application_details?.type_of_fee ==2? 'state':'-' }}
+                                                    </td>
+                                                </tr>
+                                                  <tr *ngIf="data?.application_details?.description">
+                                                    <td>Description</td>
+                                                    <td class="bold_txt-table">{{data?.application_details?.description}}
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                       <!-- Email -->
+                                    <div class="coll_table" *ngIf="data?.application_status == 27">
+                                      <table>
+                                          <tbody>
+                                              <tr *ngIf="data?.application_details?.to">
+                                                  <th>To</th>
+                                                  <th class="bold_txt-table">
+                                                   {{data?.application_details?.to || '_'}}
+                                                  </th>
+                                              </tr>
+                                              <tr *ngIf="data?.application_details?.cc">
+                                                  <th>CC</th>
+                                                  <th class="bold_txt-table">
+                                                   {{data?.application_details?.cc || '_'}}
+                                                  </th>
+                                              </tr>
+                                              <tr *ngIf="data?.application_details?.subject">
+                                                <th>Subject</th>
+                                                <th class="bold_txt-table">
+                                                 {{data?.application_details?.subject || '_'}}
+                                                </th>
+                                            </tr>
+                                              <tr *ngIf="data?.application_details?.description">
+                                                  <th>Description</th>
+                                                  <th class="bold_txt-table">
+                                                   {{data?.application_details?.description || '_'}}
+                                                  </th>
+                                              </tr>
+                                          </tbody>
+                                      </table>
+                                  </div>
+                                  <!-- Notes -->
+                                  <div class="coll_table" *ngIf="data?.application_status == 28">
+                                      <table>
+                                          <tbody>
+                                              <tr *ngIf="data?.application_details?.description">
+                                                  <th>Description</th>
+                                                  <th class="bold_txt-table">
+                                                   {{data?.application_details?.description || '_'}}
+                                                  </th>
+                                              </tr>
+                                          </tbody>
+                                      </table>
+                                  </div>
+                                     <!-- Submitted -->
+                                     <div class="coll_table" *ngIf="data?.application_status == 2 || data?.application_status == 26 || data?.application_status == 29">
+                                        <table>
+                                            <tbody>
+                                                <!-- <tr>
+                                                    <th>Reference Number</th>
+                                                    <th class="bold_txt-table">
+                                                        {{data?.application_details?.reference_number}}
+                                                    </th>
+                                                </tr> -->
+                                                <tr *ngIf="data?.application_details?.amount">
+                                                    <td>Amount</td>
+                                                    <td class="bold_txt-table"> <span *ngIf="data?.application_details?.amount">$</span> {{data?.application_details?.amount}}
+                                                    </td>
+                                                </tr>
+                                                   <tr *ngIf="data?.application_details?.reference_number">
+                                                    <td>Reference Number</td>
+                                                    <td class="bold_txt-table">
+                                                        {{data?.application_details?.reference_number}}
+                                                    </td>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.reference_number">
+                                                    <td>Address</td>
+                                                    <td class="bold_txt-table">
+                                                        {{data?.application_details?.address ? data?.application_details?.address :
+                                                            data?.application_details?.google_address ? data?.application_details?.google_address :
+                                                            data?.application_details?.airtport_address}}
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="coll_table" *ngIf="data?.application_status == 49">
+                                        <table>
+                                            <tbody>
+                                                <tr>
+                                                    <th>Amount</th>
+                                                    <th class="bold_txt-table">
+                                                      <span *ngIf="data?.application_details?.amount">$</span>  {{data?.application_details?.amount}}
+                                                    </th>
+                                                    <th>Inspector</th>
+                                                    <th class="bold_txt-table" *ngIf="data?.application_details.inspector">{{data?.application_details?.inspector}}</th>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <div class="coll_table" *ngIf="data?.application_status == 3 || data?.application_status == 4 ||  data?.application_status == 5">
+                                        <table>
+                                            <tbody>
+                                                <div class="receipt-row">
+                                                    <div class="receipt-column" (click)="downloadReceipt(data?.application_details?.receipt_url)">
+                                                        <button class="download-receipt-btn mb-3 float-right">
+                                                          <span><i class="fa fa-arrow-down"></i>Download Receipt</span>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <tr>
+                                                    <th>Amount</th>
+                                                    <th class="bold_txt-table">
+                                                      <span *ngIf="data?.application_details?.amount">$</span>  {{data?.application_details?.amount || '_'}}
+                                                    </th>
+                                                    <th>Receipt Number
+                                                    </th>
+                                                    <th class="bold_txt-table">
+                                                        {{data?.application_details?.receipt_no || '_'}}
+                                                    </th>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.reference_no">
+                                                    <td>Reference Number</td>
+                                                    <td class="bold_txt-table">
+                                                        {{data?.application_details?.reference_no || '_'}}
+                                                    </td>
+                                                    <td>Date</td>
+                                                    <td class="bold_txt-table">{{data?.createdAt | date :'medium'}}</td>
+                                                </tr>
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div [class]="(((data?.application_status == 4 || data?.application_status == 9 || data?.application_status == 16 ||  data?.application_status == 17 || data?.application_status == 18  || data?.application_status == 24 || data?.application_status == 29  ) ? 'circle-point red':data?.application_status == 12?'circle-point yellow':'circle-point green'))">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </div>
+            </div>
+          </div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- Moal Documents -->
+<div class="modal fade" id="exampleModal-2" tabindex="-1" #documentModal role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog popup-dumpstar-2" role="document">
+    <div class="modal-content text-addpopup">
+    <form [formGroup]="documentForm" autocapitalize="off">
+      <div class="modal-header p-0 pb-2 ">
+        <h5>Upload</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="container p-0">
+      <div class="col-12 p-0 yl-mtop">
+          <div class="bdp_email up-add mt-0">
+      <div class="popup-busnise">
+        <div class="row">
+            <div class="col-12">
+                <div class="form-group">
+                    <input type="text" formControlName="title" id="exp1" class="form-control" required="" >
+                    <label class="form-control-placeholder" for="exp1">Title</label>
+                </div>
+                <div
+                    *ngIf="documentForm['controls'].title.dirty || documentForm['controls'].title.touched || (documentForm['controls'].title.invalid && isDocumentFormSubmit)"
+                    class="form-error">
+                    <span *ngIf="documentForm['controls'].title.errors?.required">
+                      please enter document title
+                    </span>
+                 </div>
+            </div>
+        </div>
+      </div>
+      <div class="upload-file-verifcaction">
+      <div class="brose-file" *ngIf="!documentForm.controls.document.value">
+      <h3>
+      <img src="assets/images/file-upload.svg" alt="">
+      <span> Upload your license copy for verification</span>
+      </h3>
+      <input type="file"  #fileInput10 type="file" (click)="fileInput10.value = null" value=""  (change)="uploadFiles($event)" accept="image/png, image/jpeg, image/jpg, .pdf, .doc">
+      </div>
+       <div
+          *ngIf="documentForm['controls'].document.dirty || documentForm['controls'].document.touched || (documentForm['controls'].document.invalid && isDocumentFormSubmit)"
+          class="form-error">
+          <span *ngIf="documentForm['controls'].document.errors?.required">
+            Please upload document
+          </span>
+        </div>
+      <div *ngIf="documentForm.controls.document.value" class="imgboxSize"
+        style="padding: 17px 10px; margin-top: 0px;">
+        <span
+         >{{documentForm.controls.document.value}}</span>
+          <img src="assets/images/close_gray.svg" alt="clear" (click)="removeFile();">
+        </div>
+      </div>
+      <div class="btn-pre pop-Btn">
+        <button  data-dismiss="modal" aria-label="Close">Cancel</button>
+        <button class="continue mr-0" (click)="documentSubmit()">Save</button>
+      </div>
+          </div>
+      </div>
+      </div>
+    </form>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,318 @@
+<div class="card">
+    <div id="contractors-ten" >
+      <h2 class="mb-0">
+        <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#con-ten" aria-expanded="false"  (click)="timeLine()" #timelineProperty
+        aria-controls="con-ten">
+             TimeLine
+          <span><i class="fa fa-chevron-down" aria-hidden="true"></i></span>
+        </button>
+      </h2>
+    </div>
+    <div id="con-ten" class="collapse y-scroll"    aria-labelledby="contractors-ten" data-parent="#accordionExample">
+      <div class="card-body" >
+        <div class="main-wrap" >
+            <div class="appliction_Box_mid">
+                <div class="date_collepse timeline">
+                    <div id="accordion" class="status-line">
+                        <div [class]="( data?.application_status == 4 || data?.application_status == 9 || data?.application_status == 16 ||  data?.application_status == 17 || data?.application_status == 18  || data?.application_status == 24 || data?.application_status == 29 ) ? 'parent-2 red':data?.application_status == 9?'parent-2 yellow':'parent-2 green' " *ngFor="let data of applicationData; let i = index">
+                            <div class="card">
+                                <div class="ins_assignt_Hd">
+                                    <div class="time_date_Hd">
+                                        <h6>{{data?.applicationKey}}
+                                            <!-- <span style="color: #F72C5D;" *ngIf="data?.application_status == 4 || data?.application_status == 9 || data?.application_status == 16 ||  data?.application_status == 17 || data?.application_status == 18  || data?.application_status == 24 || data?.application_status == 29">(V)
+                                            </span> -->
+                                        </h6>
+                                        <h5>{{data?.createdAt | date:'MMMM d y  h:mm:ss a'}}</h5>
+                                    </div>
+                                    <div class="down_btn" *ngIf="data?.applicationdetailLength != 0" data-toggle="collapse" [attr.data-target]="'#collapseOne' + i">
+                                        <i class="fa fa-angle-down" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                                <div id="collapseOne{{i}}" class="collapse " data-parent="#accordion">
+                                    <div class="coll_table" *ngIf="data?.application_status == 10 || data?.application_status == 10 || data?.application_status == 11 || data?.application_status == 12 || data?.application_status == 14">
+                                        <table>
+                                            <tbody>
+                                                <tr *ngIf="data?.application_details?.inspection_date">
+                                                    <!-- <td class="bold_txt-table">{{data?.application_details?.address}}
+                                                    </td> -->
+                                                    <td>Inspection Date</td>
+                                                    <td>{{data?.application_details?.inspection_date ? (data?.application_details?.inspection_date | date:'medium') : (data?.createdAt | date:'medium') }}</td>
+                                                </tr>
+                                                 <tr *ngIf="data?.application_details?.address">
+                                                    <td>Address</td>
+                                                    <td>{{data?.application_details?.address || '_'}}</td>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.inspection_type">
+                                                    <td>Inspection Type</td>
+                                                    <td>{{data?.application_details?.inspection_type == 1?'Initial':data?.application_details?.inspection_type == 2?'Re-Inspection':  '_'}}</td>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.decision">
+                                                    <td>Decision</td>
+                                                    <td>{{data?.application_details?.decision == 2?'Pass':data?.application_details?.decision == 3?'Fail':data?.application_details?.decision == 4?'Pending':''}}</td>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.exp_in">
+                                                    <td>Expires in</td>
+                                                    <td>
+                                                      <!-- {{
+                                                      settingsConfig?.getKeysByName(
+                                                        "Inspection",
+                                                        "Expires",
+                                                        data?.application_details?.exp_in
+                                                      )?settingsConfig?.getKeysByName(
+                                                        "Inspection",
+                                                        "Expires",
+                                                        data?.application_details?.exp_in
+                                                      ):'-'
+                                                    }} -->
+                                                  </td>
+                                                </tr>
+
+                                                <tr>
+                                                    <td>Reference Number</td>
+                                                    <td>{{data?.application_details?.reference_number || '_'}}</td>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.assign_by">
+                                                    <td>Assigned By</td>
+                                                    <td>{{data?.application_details?.assign_by }}</td>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.assign_inspector">
+                                                    <td>Assigned To</td>
+                                                    <td>{{data?.application_details?.assign_inspector }}</td>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.staff_name">
+                                                    <td>Admin Detail</td>
+                                                    <td>{{data?.application_details?.staff_name || '_'}}</td>
+                                                </tr>
+
+
+                                                <tr *ngIf="data?.application_details?.exp_in">
+                                                    <td>Expires in</td>
+                                                    <td>
+                                                        <!-- {{
+                                                        settingsConfig?.getKeysByName(
+                                                            "Inspection",
+                                                            "Expires",
+                                                            data?.application_details?.exp_in
+                                                        )?settingsConfig?.getKeysByName(
+                                                            "Inspection",
+                                                            "Expires",
+                                                            data?.application_details?.exp_in
+                                                        ):'-'
+                                                        }} -->
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="coll_table" *ngIf="data?.application_status == 0 || data?.application_status == 1  || data?.application_status == 8 ||  data?.application_status == 13 || data?.application_status == 17 || data?.application_status == 15 || data?.application_status == 6 || data?.application_status == 7 || data?.application_status == 9 || data?.application_status == 16 || data?.application_status == 18 || data?.application_status == 21 || data?.application_status == 22 || data?.application_status == 23 || data?.application_status == 24 || data?.application_status == 25">
+                                        <table>
+                                            <tbody>
+                                                
+                                                <tr *ngIf="data?.application_details?.reference_number">
+                                                    <th>Reference Number</th>
+                                                    <th class="bold_txt-table">
+                                                        {{data?.application_details?.reference_number || '_'}}
+                                                    </th>
+                                                    <!-- <th>Address</th> -->
+                                                    <!-- <th class="bold_txt-table">
+                                                        {{data?.application_details?.address }}
+                                                    </th> -->
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.amount">
+                                                    <th>Reference Number</th>
+                                                    <th class="bold_txt-table">
+                                                        <span *ngIf="data?.application_details?.amount">$</span> {{data?.application_details?.amount || '_'}}
+                                                    </th>
+                                                    <!-- <th>Address</th> -->
+                                                    <!-- <th class="bold_txt-table">
+                                                        {{data?.application_details?.address }}
+                                                    </th> -->
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.address || data?.application_details?.google_address || data?.application_details?.airtport_address">
+                                                    <td>Address</td>
+                                                    <td class="bold_txt-table">{{data?.application_details?.address ? data?.application_details?.address :
+                                                        data?.application_details?.google_address ? data?.application_details?.google_address :
+                                                        data?.application_details?.airtport_address}}
+                                                    </td>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.staff_name">
+                                                    <td>Admin Detail</td>
+                                                    <td class="bold_txt-table">{{data?.application_details?.staff_name}}
+                                                    </td>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.permit_number">
+                                                    <td>Permit Number</td>
+                                                    <td class="bold_txt-table">{{data?.application_details?.permit_number}}
+                                                    </td>
+                                                </tr>
+                                                  <tr *ngIf="data?.application_details?.registration_number">
+                                                    <td>Registration Number</td>
+                                                    <td class="bold_txt-table">{{data?.application_details?.registration_number}}
+                                                    </td>
+                                                </tr>
+                                                 <tr *ngIf="data?.application_details?.decision">
+                                                    <td>Decision</td>
+                                                    <td class="bold_txt-table">{{data?.application_details?.decision == 5?'Approved': 'Denied'}}
+                                                    </td>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.type_of_fee">
+                                                    <td>Decision</td>
+                                                    <td class="bold_txt-table">{{data?.application_details?.type_of_fee ==1? 'local' :data?.application_details?.type_of_fee ==2? 'state':'-' }}
+                                                    </td>
+                                                </tr>
+                                                  <tr *ngIf="data?.application_details?.description">
+                                                    <td>Description</td>
+                                                    <td class="bold_txt-table">{{data?.application_details?.description}}
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <!-- Email -->
+                                    <div class="coll_table" *ngIf="data?.application_status == 27">
+                                        <table>
+                                            <tbody>
+                                                <tr *ngIf="data?.application_details?.to">
+                                                    <th>To</th>
+                                                    <th class="bold_txt-table">
+                                                     {{data?.application_details?.to || '_'}}
+                                                    </th>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.cc">
+                                                    <th>CC</th>
+                                                    <th class="bold_txt-table">
+                                                     {{data?.application_details?.cc || '_'}}
+                                                    </th>
+                                                </tr> 
+                                                <tr *ngIf="data?.application_details?.subject">
+                                                    <th>Subject</th>
+                                                    <th class="bold_txt-table">
+                                                     {{data?.application_details?.subject || '_'}}
+                                                    </th>
+                                                </tr>      
+                                                <tr *ngIf="data?.application_details?.description">
+                                                    <th>Description</th>
+                                                    <th class="bold_txt-table">
+                                                     {{data?.application_details?.description || '_'}}
+                                                    </th>
+                                                </tr>                                      
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <!-- Notes -->
+                                    <div class="coll_table" *ngIf="data?.application_status == 28">
+                                        <table>
+                                            <tbody>
+                                                <tr *ngIf="data?.application_details?.description">
+                                                    <th>Description</th>
+                                                    <th class="bold_txt-table">
+                                                     {{data?.application_details?.description || '_'}}
+                                                    </th>
+                                                </tr>                                           
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                     <!-- Submitted -->
+                                     <div class="coll_table" *ngIf="data?.application_status == 2 || data?.application_status == 26 || data?.application_status == 29">
+                                        <table>
+                                            <tbody>
+                                                <!-- <tr>
+                                                    <th>Reference Number</th>
+                                                    <th class="bold_txt-table">
+                                                        {{data?.application_details?.reference_number}}
+                                                    </th>
+                                                </tr> -->
+                                                <tr *ngIf="data?.application_details?.amount">
+                                                    <td>Amount</td>
+                                                    <td class="bold_txt-table"> <span *ngIf="data?.application_details?.amount">$</span> {{data?.application_details?.amount}}
+                                                    </td>
+                                                </tr>
+                                                   <tr *ngIf="data?.application_details?.reference_number">
+                                                    <td>Reference Number</td>
+                                                    <td class="bold_txt-table">
+                                                        {{data?.application_details?.reference_number}}
+                                                    </td>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.reference_number">
+                                                    <td>Address</td>
+                                                    <td class="bold_txt-table">
+                                                        {{data?.application_details?.address ? data?.application_details?.address :
+                                                            data?.application_details?.google_address ? data?.application_details?.google_address :
+                                                            data?.application_details?.airtport_address}}
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <!-- //For ReSheduling -->
+
+                                    <!-- //For housing pass -->
+
+                                    <!-- for wave off -->
+                                    <div class="coll_table" *ngIf="data?.application_status == 49">
+                                        <table>
+                                            <tbody>
+                                                <tr>
+                                                    <th>Amount</th>
+                                                    <th class="bold_txt-table">
+                                                        <span *ngIf="data?.application_details?.amount">$</span> {{data?.application_details?.amount}}
+                                                    </th>
+                                                    <th>Inspector</th>
+                                                    <th class="bold_txt-table" *ngIf="data?.application_details.inspector">{{data?.application_details?.inspector}}</th>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+
+                                    </div>
+
+
+
+
+
+                                    <div class="coll_table" *ngIf="data?.application_status == 3 || data?.application_status == 4 ||  data?.application_status == 5">
+                                        <table>
+                                            <tbody>
+                                                <div class="receipt-row">
+                                                    <div class="receipt-column" (click)="downloadReceipt(data?.application_details?.receipt_url)">
+                                                        <button class="download-receipt-btn mb-3 float-right">
+                                                          <span><i class="fa fa-arrow-down"></i>Download Receipt</span>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <tr>
+                                                    <th>Amount</th>
+                                                    <th class="bold_txt-table">
+                                                       <span *ngIf="data?.application_details?.amount">$</span> {{data?.application_details?.amount || '_'}}
+                                                    </th>
+                                                    <th>Receipt Number
+                                                    </th>
+                                                    <th class="bold_txt-table">
+                                                        {{data?.application_details?.receipt_no || '_'}}
+                                                    </th>
+                                                </tr>
+                                                <tr *ngIf="data?.application_details?.reference_no">
+                                                    <td>Reference Number</td>
+                                                    <td class="bold_txt-table">
+                                                        {{data?.application_details?.reference_no || '_'}}
+                                                    </td>
+                                                    <td>Date</td>
+                                                    <td class="bold_txt-table">{{data?.createdAt | date :'medium'}}</td>
+                                                </tr>
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div [class]="(((data?.application_status == 4 || data?.application_status == 9 || data?.application_status == 16 ||  data?.application_status == 17 || data?.application_status == 18  || data?.application_status == 24 || data?.application_status == 29  ) ? 'circle-point red':data?.application_status == 12?'circle-point yellow':'circle-point green'))">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+

@@ -1,0 +1,10 @@
+.zoning-link {
+  text-decoration: underline;
+}
+
+.zoning-link:hover {
+  color: #01893E;
+  cursor: pointer;
+  text-decoration: underline;
+}
+

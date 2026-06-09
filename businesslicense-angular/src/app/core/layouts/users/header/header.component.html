@@ -1,0 +1,120 @@
+<!-- Header -->
+<header>
+  <div class="container-fluid">
+    <div class="row">
+
+      <div class="col-8">
+        <div  class="search-hder cursor" (click)="navigateToIndexPage()">
+          <h2 class="portal_Hd"><img src="assets/images/busLic.png" alt="" style="    width: 32px;
+            margin-right: 10px;">BusinessLicense</h2>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="d-flex justify-content-end">
+          <div *ngIf="activeRoute[activeRoute.length - 1].includes('index')" class="text-right">
+            <div class="text-right mr-3">
+              <div class="menuIconDropDown ">
+                <a class="cursor filter2"  (click)="getCSRFtoken()"><img src="assets/images/fg.png" alt=""> </a>
+                <div class="divspan">
+                  <ul>
+                    <div class="row">
+                      <div class="col-md-6">
+                        <li class="cursor" (click)="switchToOtherPortal(2)">
+                          <img src="assets/images/letter-l.png" alt="">
+                          <a>Alarm Permit</a>
+                        </li>
+                      </div>
+                      <div class="col-md-6" >
+                       <li class="cursor"  (click)="switchToOtherPortal(4)" >
+                         <img src="assets/images/cannabis-img.png" alt="">
+                         <a>Cannabis License</a>
+                       </li>
+                     </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-6">
+                        <li class="cursor" (click)="switchToOtherPortal(3)">
+                          <img src="assets/images/Trade Waste.png" alt="">
+                          <a>Trade Waste Permit </a>
+                        </li>
+                      </div>
+                      <div class="col-md-6">
+                        <li class="cursor" (click)="switchToOtherPortal(3)">
+                          <img src="assets/images/Health.png" alt="">
+                          <a>Health Certificate</a>
+                        </li>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-6">
+                        <li class="cursor" (click)="switchToOtherPortal(3)">
+                          <img src="assets/images/security-shield.png" alt="">
+                          <a>Fire Permit </a>
+                        </li>
+                      </div>
+                      <div class="col-md-6">
+                        <li class="cursor" (click)="navigateToIndex()" >
+                          <img src="assets/images/busLic.png" alt="">
+                          <a>Business Certificate</a>
+                        </li>
+                      </div>
+                    </div>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="saveExitButton" *ngIf="isFormActive">
+            <button
+              *ngIf="showSaveAndExit && !this.activeRoute[3].includes('basic-details') && newValue &&  !isAdmin"
+              class="saveExitButton1" (click)="onClickSaveAndExit()">Save & Exit </button>
+            <!-- <button *ngIf="isAdmin" class="saveExitButton1" (click)="onClickExit()">
+              Exit
+            </button> -->
+            <button *ngIf="!this.activeRoute[3].includes('basic-details') && !newValue &&  (this.activeRoute[3].includes('types') || this.activeRoute[3].includes('type') || this.activeRoute[3].includes('location'))"
+            class="saveExitButton1"  (click)="onClickExit()" >Exit
+        </button>
+            <!-- <button
+              *ngIf="(activeRoute[activeRoute.length - 1] != 'type' && activeRoute[activeRoute.length - 1] != 'location') && (currentApplication?.response?.status == 4) && !this.activeRoute[3].includes('basic-details')"
+              class="saveExitButton2" (click)="OnClickResubmit()">Resubmit</button> -->
+              <button class="saveExitButton2"
+              *ngIf="(activeRoute[activeRoute.length - 1] == 'review') && (activeRoute[activeRoute.length - 1] != 'type' && activeRoute[activeRoute.length - 1] != 'location') && (currentApplication?.response?.status == 2) && !this.activeRoute[3].includes('basic-details')"
+              (click)="OnClickResubmit()">Resubmit</button>
+            <!-- <button
+              *ngIf="(activeRoute[activeRoute.length - 1] == 'review') && (currentApplication?.response?.status == 1) && paymentAllCompleted == false"
+              class="saveExitButton2" (click)="navigateToPaymentPage()">Pay Now
+            </button> -->
+            <!-- && (currentApplication?.response?.payment_status == 1) -->
+              <!-- <button
+              *ngIf="(activeRoute[activeRoute.length - 1] == 'review') && (currentApplication?.response?.payment_status == 0   || currentApplication?.response?.payment_status == 1 || currentApplication?.response?.payment_status == 2)"
+              class="saveExitButton2" (click)="navigateToPaymentPage()">Pay Now
+            </button> -->
+            <!-- && (currentApplication?.response?.payment_status == 1) -->
+            <button
+            *ngIf="(activeRoute[activeRoute.length - 1] == 'review')  && (currentApplication?.response?.status == 0) && currentApplication?.response?.application_payment_data?.length > 0"
+            class="saveExitButton2 pay-now" (click)="navigateToPaymentPage()">Pay Now </button>
+
+          </div>
+
+          <div class="profile-header dropdown-text d-block" *ngIf="!isFormActive">
+            <div class="userTxt ">
+              <img src="assets/images/placeholder.svg" alt="">
+              {{currentUser ? currentUser['first_name'] + ' ' + currentUser['last_name'] : ''}}
+              <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+            </div>
+            <div class="drop-content cursor">
+              <a (click)="onClickProfile()">Profile</a>
+              <a (click)="onClickACHAccount()">Manage ACH Account</a>
+              <!-- <a (click)="switchToOtherPortal(2)"><img src="assets/images/fav.png" alt="">Alarm Permit</a> -->
+              <a (click)="onClickLogout()">Logout</a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</header>
+<!-- Header_End -->

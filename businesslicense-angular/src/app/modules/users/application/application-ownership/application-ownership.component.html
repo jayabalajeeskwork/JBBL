@@ -1,0 +1,607 @@
+<div class="tab-pane" id="pills-Contractor" role="tabpanel"
+                        aria-labelledby="pills-Contractor-tab">
+
+                        <div class="what-bg">
+                            <div class="job-location-Hd">
+                                <h3>Owners
+                                    <span>
+                                      Please provide list of all owners along with the SBI confirmation number
+
+                                      <span class="dropdown-sbi" style="cursor: pointer; display: inline;"><i aria-hidden="true" class="fa fa-info-circle dropbtn-sbi"></i>
+                                        <div class="dropdown-content-sbi" style="min-width: 250px;">
+                                          <p class="tenantTxt">All owners of the business will need to request a non-criminal background check from the State of New Jersey. You may use this link to request the background check. You will be provided with a reference number. </p>
+                                          <a style="padding-top: 0px !important;">www.njsbi.com</a>
+                                        </div>
+                                      </span>
+                                    </span>
+                                </h3>
+
+                            </div>
+
+                            <div class="container mt-5 p-0">
+
+                                <div class="what-bg">
+                                    <div class="ld-txt">
+                                        <h3>Owners</h3>
+                                        <h4 class="email-link" data-toggle="modal" data-target="#owner">
+
+                                            <button type="button" class="ail-btn" #addBtn (click)="addOwnerOfficerBtnClicked()">
+                                                <span> <img src="assets/images/add-plus.svg" alt=""> </span>
+                                                Add Owners</button>
+                                        </h4>
+                                    </div>
+
+                                    <div class="cd-box">
+                                        <div class="container p-0">
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <div class="ld-details">
+                                                        <table class="table">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Name</th>
+                                                                    <th>Role</th>
+                                                                    <th>Date of birth</th>
+                                                                    <th>SBI Ref. Number</th>
+                                                                    <th>Email</th>
+                                                                    <th>Photo ID</th>
+                                                                    <th>Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr *ngFor="let ownerOfficer of ownersOfficersList">
+                                                                    <td *ngIf="ownerOfficer?.owner_type == 1 || ownerOfficer?.owner_type == null ">{{ownerOfficer['first_name']}} {{ownerOfficer['last_name']}}</td>
+                                                                    <td *ngIf="ownerOfficer?.owner_type == 1 || ownerOfficer?.owner_type == null ">{{settingConfig.getKeysByName('ownership', 'role', ownerOfficer['role'])}}</td>
+                                                                    <td *ngIf="ownerOfficer?.owner_type == 1 || ownerOfficer?.owner_type == null ">{{ownerOfficer.date_of_birth | date :'MM-dd-yyyy'}}</td>
+                                                                    <td *ngIf="ownerOfficer?.owner_type == 1 || ownerOfficer?.owner_type == null ">{{ownerOfficer['sbi_cn']}}</td>
+                                                                    <td *ngIf="ownerOfficer?.owner_type == 1 || ownerOfficer?.owner_type == null " style="word-break: break-all;">{{ownerOfficer['email']}}</td>
+                                                                    <td *ngIf="ownerOfficer?.owner_type == 1 || ownerOfficer?.owner_type == null " class="view-Btn"><button (click)="openUplodedFile(ownerOfficer['document'].document)"> <span><i class="fa fa-eye"
+                                                                                    aria-hidden="true"></i></span> View</button>
+                                                                    </td>
+                                                                    <td *ngIf="ownerOfficer?.owner_type == 1 || ownerOfficer?.owner_type == null " class="action-dropdwon-parent">
+                                                                      <span class="action-dropdown"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                                                                      <div class="action-dropdown-content" >
+                                                                        <div data-toggle="modal" data-target="#owner">
+                                                                          <a  #addBtn (click)="onClickActionEdit(ownerOfficer,'1')"> <span>
+                                                                            <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+                                                                          </span> Edit</a>
+                                                                        </div>
+                                                                        <div>
+                                                                          <a (click)="onClickActionDelete(ownerOfficer)"> <span> <img src="assets/images/d3.svg"> </span> Delete</a>
+                                                                        </div>
+                                                                        <div class="triangle-left"></div>
+                                                                      </div>
+                                                                    </td>
+                                                                </tr>
+
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <!-- <div class="btn-pre">
+                                                <button (click)="goToPrevious()">Previous</button>
+                                                <button class="continue" (click)="onClickContinue(2)">Continue</button>
+                                            </div> -->
+                                        </div>
+
+
+                                    </div>
+
+
+                                    <div class="ld-txt">
+                                      <h3>Licensed staff</h3>
+                                     
+                                      <h4 class="email-link" data-toggle="modal" data-target="#ownerLicensed">
+
+                                          <button type="button" class="ail-btn" (click)="addOwnerLicensed()">
+                                              <span> <img src="assets/images/add-plus.svg" alt=""> </span>
+                                              Add Licensed staff</button>
+                                      </h4>
+                                  </div>
+                                  <div class="job-location-Hd ">
+                                    <span>
+                                      Please provide list of licensed staff - for example staff with food handler, or safe serve for restaurants or staff with CDL for wreckers.
+                                    </span>
+                                  </div>
+                                  
+                                  <div class="cd-box">
+                                      <div class="container p-0">
+                                          <div class="row">
+                                              <div class="col-12">
+                                                  <div class="ld-details">
+                                                      <table class="table">
+                                                          <thead>
+                                                              <tr>
+                                                                  <th>Name</th>
+                                                                  <th>Phone Number</th>
+                                                                  <th>License Type</th>
+                                                                  <th>License Number</th>
+                                                                  <th>Address</th>
+                                                                  <th>Photo ID</th>
+                                                                  <th>Action</th>
+                                                              </tr>
+                                                          </thead>
+                                                          <tbody>
+                                                              <tr *ngFor="let ownerOfficer of ownersOfficersList">
+                                                                  <td *ngIf="ownerOfficer?.owner_type == 2">{{ownerOfficer?.first_name || '_'}}</td>
+                                                                  <td *ngIf="ownerOfficer?.owner_type == 2">{{ownerOfficer?.phone || '_'}}</td>
+                                                                  <td *ngIf="ownerOfficer?.owner_type == 2">{{settingConfig.getKeysByName('licensedStaff', 'licensedStaffList', ownerOfficer?.license_type) || '_'}}</td>
+                                                                  <td *ngIf="ownerOfficer?.owner_type == 2">{{ownerOfficer?.license_number || '_'}}</td>
+                                                                  <td *ngIf="ownerOfficer?.owner_type == 2" style="word-break: break-all;">{{ownerOfficer?.license_address || '_'}}</td>
+                                                                  <td *ngIf="ownerOfficer?.owner_type == 2" class="view-Btn">
+                                                                    <button *ngIf="ownerOfficer['document']?.document &&  ownerOfficer['document']?.document != 'null'" (click)="openUplodedFile(ownerOfficer['document'].document)"> <span ><i class="fa fa-eye"
+                                                                                  aria-hidden="true"></i></span> View</button>
+                                                                                  <span *ngIf="!ownerOfficer['document']?.document || ownerOfficer['document']?.document == 'null'">_</span>
+                                                                  </td>
+                                                                  <td *ngIf="ownerOfficer?.owner_type == 2" class="action-dropdwon-parent">
+
+                                                                      <span class="action-dropdown"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                                                                      <div class="action-dropdown-content" >
+                                                                        <div data-toggle="modal" data-target="#ownerLicensed">
+                                                                          <a  (click)="patchOwnerLicense(ownerOfficer)"> <span>
+                                                                            <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+                                                                          </span> Edit</a>
+                                                                        </div>
+                                                                        <div>
+                                                                          <a (click)="onClickActionDelete(ownerOfficer)"> <span> <img src="assets/images/d3.svg"> </span> Delete</a>
+                                                                        </div>
+                                                                        <div class="triangle-left"></div>
+                                                                      </div>
+
+
+                                                                  </td>
+                                                              </tr>
+
+                                                          </tbody>
+                                                      </table>
+                                                  </div>
+                                              </div>
+                                          </div>
+
+
+                                          <div class="btn-pre">
+                                              <button (click)="goToPrevious()">Previous</button>
+                                              <button class="continue" (click)="onClickContinue(2)">Continue</button>
+                                          </div>
+                                      </div>
+
+
+                                  </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+</div>
+
+<div class="modal fade" id="owner" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true" #owner>
+        <div class="modal-dialog popup-dumpstar-2" role="document" style="max-width: 730px !important;">
+            <div class="modal-content text-addpopup">
+                <div class="modal-header p-0 pb-2 ">
+                    <h5>Owner</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="container p-0">
+                    <div class="col-12 p-0 yl-mtop">
+                      <form [formGroup]="ownerForm" autocomplete="off">
+                        <div class="bdp_email up-add mt-0">
+
+                            <div class="row">
+                                <div class="col-6 ">
+                                    <div class="property">
+
+                                            <div class="form-group">
+                                                <label class="lableFire" for="own_role">Role
+                                                </label>
+                                                <select formControlName="role" id="own_role">
+                                                  <option value='' selected hidden>Select</option>
+                                                  <option *ngFor="let type of settingConfig?.ownership?.role" [value]="type?.value">{{type?.key}}</option>
+
+                                                </select>
+                                                <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                                            </div>
+                                            <div *ngIf="ownerForm['controls'].role.dirty || ownerForm['controls'].role.touched || (ownerForm['controls'].role.invalid && isSubmit)" class="form-error">
+                                              <span *ngIf="ownerForm['controls'].role.errors?.required">
+                                                Please select role
+                                              </span>
+
+                                            </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-6">
+
+                                    <div class="db-input " style="margin-top: 43px;">
+                                    <!-- <div class="form-group">
+                                        <label class="date_of_birth" for="date_of_birth">Date of Birth</label>
+                                        <input type="text" id="date_of_birth" style="background: none; border: 0.5px solid #282D5B66; padding-left: 20px; height: 60px; border-radius: 0; margin-top: 0px;" class="form-control" (bsValueChange)="handleDateRange($event)" bsDatepicker #dp="bsDatepicker" readonly placeholder="mm-dd-yyyy" value="{{ownerForm.controls['date_of_birth'].value | date : 'MM-dd-yyyy'}}" [bsConfig]="{ dateInputFormat: 'MM-DD-YYYY' }" [maxDate]="maxDate" formControlName="date_of_birth">
+                                        <small style="top: 22px;" class="positionIconcalendar" (click)="dp.show()" [attr.aria-expanded]="dp.isOpen">
+                                          <i class="fa fa-calendar" aria-hidden="true"></i>
+                                        </small>
+
+                                    </div>
+                                    <div *ngIf="ownerForm['controls'].date_of_birth.dirty || ownerForm['controls'].date_of_birth.touched || (ownerForm['controls'].date_of_birth.invalid && isSubmit)" class="form-error">
+                                      <span *ngIf="ownerForm['controls'].date_of_birth.errors?.required">
+                                        Please enter date of birth
+                                      </span>
+
+                                    </div> -->
+                                     <!-- <ng-container  *ngIf="ownerForm.controls.decision.value == 5 && currentApplication?.application_type == 3"> -->
+          <div class="expiration-date-box">
+            <div class="row">
+              <div class="col-4">
+                <div class="app-status-slect">
+                  <div class="form-group">
+                    <label class="hidden">Year</label>
+                    <select  formControlName="year" (change)="selectYears($event)" id="selectOption">
+                      <option value="" selected hidden>Select</option>
+                      <option  [value]="item?.year" *ngFor="let item of years ">{{item?.year}}</option>
+                    </select>
+                    <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                  </div>
+                  <div *ngIf="ownerForm['controls'].year.dirty || ownerForm['controls'].year.touched || (ownerForm['controls'].year.invalid && isSubmit)" class="form-error">
+                    <span *ngIf="ownerForm['controls'].year.errors?.required">
+                      Please select year
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-4" >
+                <div class="app-status-slect">
+                  <div class="form-group">
+                    <label class="hidden">Month</label>
+                    <select formControlName="month" (change)="selectMonths($event)" id="selectOption">
+                      <option value="" selected hidden>Select</option>
+                      <option  [value]="item?.month" *ngFor="let item of months">
+                        <span *ngIf="item?.month == 1">Jan</span>
+                        <span *ngIf="item?.month == 2">Feb</span>
+                        <span *ngIf="item?.month == 3">March</span>
+                        <span *ngIf="item?.month == 4">April</span>
+                        <span *ngIf="item?.month == 5">May</span>
+                        <span *ngIf="item?.month == 6">Jun</span>
+                        <span *ngIf="item?.month == 7">July</span>
+                        <span *ngIf="item?.month == 8">Aug</span>
+                        <span *ngIf="item?.month == 9">Sep</span>
+                        <span *ngIf="item?.month == 10">Oct</span>
+                        <span *ngIf="item?.month == 11">Nov</span>
+                        <span *ngIf="item?.month == 12">Dec</span>
+                      </option>
+                    </select>
+                    <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                  </div>
+                  <div *ngIf="ownerForm['controls'].month.dirty || ownerForm['controls'].month.touched || (ownerForm['controls'].month.invalid && isSubmit)" class="form-error">
+                    <span *ngIf="ownerForm['controls'].month.errors?.required">
+                      Please select month
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-4">
+               <div class="app-status-slect">
+                  <div class="form-group">
+                    <label class="hidden">Day</label>
+                    <select formControlName="day" (change)="selectDays($event)" id="selectOption" >
+                      <option value="" selected hidden>Select</option>
+                      <option [value]="item?.day" *ngFor="let item of days">{{item?.day}}</option>
+                    </select>
+                    <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                  </div>
+                  <div *ngIf="ownerForm['controls'].day.dirty || ownerForm['controls'].day.touched || (ownerForm['controls'].day.invalid && isSubmit)" class="form-error">
+                    <span *ngIf="ownerForm['controls'].day.errors?.required">
+                      Please select day
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        <!-- </ng-container> -->
+
+                                </div>
+                            </div>
+                            </div>
+
+                            <div class="popup-busnise">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <div class="db-input mt-0">
+                                        <div class="form-group">
+                                            <input type="text" id="full-name" class="form-control" required="" formControlName="first_name">
+                                            <label class="form-control-placeholder" for="full-name">First Name</label>
+                                        </div>
+                                        <div *ngIf="ownerForm['controls'].first_name.dirty || ownerForm['controls'].first_name.touched || (ownerForm['controls'].first_name.invalid && isSubmit)" class="form-error">
+                                          <span *ngIf="ownerForm['controls'].first_name.errors?.required">
+                                            Please enter first name
+                                          </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="db-input mt-0">
+                                    <div class="form-group">
+                                        <input type="text" id="ssn4" class="form-control" required="" formControlName="last_name" >
+                                        <label class="form-control-placeholder" for="ssn4">Last Name</label>
+                                    </div>
+                                    <div *ngIf="ownerForm['controls'].last_name.dirty || ownerForm['controls'].last_name.touched || (ownerForm['controls'].last_name.invalid && isSubmit)" class="form-error">
+                                      <span *ngIf="ownerForm['controls'].last_name.errors?.required || ownerForm['controls'].last_name.errors?.minlength || ownerForm['controls'].last_name.errors?.maxlength">
+                                        Please enter last name                                      </span>
+
+                                    </div>
+                                </div>
+                            </div>
+                                </div>
+                            </div>
+
+
+                            <div class="popup-busnise">
+                                <div class="row">
+                                  <div class="col-6">
+                                    <div class="db-input mt-0">
+                                    <div class="form-group">
+                                        <input type="text" id="email" class="form-control" required="" formControlName="email">
+                                        <label class="form-control-placeholder" for="email">Email</label>
+                                    </div>
+                                    <div *ngIf="ownerForm['controls'].email.dirty || ownerForm['controls'].email.touched || (ownerForm['controls'].email.invalid && isSubmit)" class="form-error">
+                                      <span *ngIf="ownerForm['controls'].email.errors?.required">
+                                        Please enter email
+                                      </span>
+                                      <span *ngIf="ownerForm['controls'].email.errors?.email">
+                                        Please enter valid email
+                                      </span>
+                                    </div>
+                                 </div>
+                                </div>
+                                <div class="col-6">
+                                  <div class="db-input mt-0">
+                                  <div class="form-group">
+                                      <input type="text" id="percent" class="form-control" formControlName="sbi_cn" appOnlyNumber>
+                                      <label class="form-control-placeholder" for="percent">SBI Confirmation Number
+                                        <!-- <span class="dropdown-sbi">
+
+                                        <i class="fa fa-info-circle dropbtn-sbi" aria-hidden="true"></i>
+
+                                          <div class="dropdown-content-sbi">
+                                            <a>www.njsbi.com</a>
+                                          </div>
+
+                                        </span> -->
+
+                                      </label>
+                                  </div>
+                                  <div *ngIf="ownerForm['controls'].sbi_cn.dirty || ownerForm['controls'].sbi_cn.touched || (ownerForm['controls'].sbi_cn.invalid && isSubmit)" class="form-error">
+                                    <span *ngIf="ownerForm.get('sbi_cn').errors?.required">
+                                      Please enter sbi conformation number
+                                    </span>
+                                  </div>
+                              </div>
+                             </div>
+                                <!-- <div class="col-6">
+                                    <div class="db-input mt-0">
+                                    <div class="form-group">
+                                        <input type="text" id="phone_number" class="form-control" required="" formControlName="phone" appFormatPhoneNumber [preValue]="ownerForm.value.phone" maxlength="14">
+                                        <label class="form-control-placeholder" for="phone_number">Phone Number</label>
+                                    </div>
+                                    <div *ngIf="ownerForm['controls'].phone.dirty || ownerForm['controls'].phone.touched || (ownerForm['controls'].phone.invalid && isSubmit)" class="form-error">
+                                      <span *ngIf="ownerForm['controls'].phone.errors?.required">
+                                        Please enter phone number
+                                      </span>
+                                      <span *ngIf="ownerForm['controls'].phone.errors?.minlength">
+                                        Please enter 10 digit phone number
+                                      </span>
+                                      <span *ngIf="ownerForm['controls'].phone.errors?.maxlength">
+                                        Please enter 10 digit phone number
+                                      </span>
+                                    </div>
+                                </div>
+                            </div> -->
+                                </div>
+                            </div>
+
+                            <div class="popup-busnise">
+                                <div class="row">
+                                    <!-- <div class="col-6">
+                                        <div class="db-input mt-0">
+                                        <div class="form-group">
+                                            <input type="text" id="alt_phone_number" class="form-control" formControlName="alternate_phone" appFormatPhoneNumber [preValue]="ownerForm.value.alternate_phone" maxlength="14">
+                                            <label class="form-control-placeholder" for="alt_phone_number">Alternate Phone Number</label>
+                                        </div>
+                                        <div *ngIf="ownerForm['controls'].alternate_phone.dirty || ownerForm['controls'].alternate_phone.touched || (ownerForm['controls'].alternate_phone.invalid && isSubmit)" class="form-error">
+                                          <span *ngIf="ownerForm.get('alternate_phone').errors?.minlength || ownerForm.get('alternate_phone').errors?.maxlength">
+                                            Please enter 10 digit phone number
+                                          </span>
+                                        </div>
+                                    </div>
+                                </div> -->
+
+                                </div>
+                            </div>
+                            <div class="row property bl_certifcate" >
+                                <div class="col-12">
+                                  <ng-container>
+                                    <div class="upload-file-verifcaction mt-0">
+                                        <p class="lease_c">Photo Id</p>
+                                        <div *ngIf="!ownerForm.controls.photo_id.value" class="brose-file" style="height: 69px;">
+                                        <h3>
+                                            <img src="assets/images/file-upload.svg" alt="" style="margin-top: 10px;">
+                                           <span> Upload your document</span>
+                                        </h3>
+                                            <input style="width:100%" class="cursor" #fileInput4 type="file" (click)="fileInput4.value = null" value="" (change)="uploadFiles($event, 1)" accept="image/png, image/jpeg, image/jpg, .pdf, .doc">
+                                        </div>
+                                      </div>
+                                      <div  class="imgboxSize" *ngIf="ownerForm.controls.photo_id.value" >
+                                        <span>{{photoID?.name ? photoID?.name : ownerForm.controls.photo_id.value}}</span>
+                                        <img src="assets/images/close_gray.svg" alt="clear" (click)="removeUploadedFile(1);">
+                                      </div>
+                                      <div *ngIf="ownerForm['controls'].photo_id.dirty || ownerForm['controls'].photo_id.touched || (ownerForm['controls'].photo_id.invalid && isSubmit)" class="form-error">
+                                        <span *ngIf="ownerForm.get('photo_id').errors?.required">
+                                          Please upload photo id
+                                        </span>
+                                      </div>
+                                      </ng-container>
+                                     <!-- <ng-container *ngFor="let item of currentApplication?.response?.application_document">
+                                        <div  class="imgboxSize" *ngIf="photoIDCheck(item?.photo_id_type)">
+                                          <span  [ngClass]="{'cursor': item.photo_id && (item.photo_id == ownerForm.controls?.photo_id?.value)}" (click)="openUplodedFile(ownerForm.controls.photo_id.value, 1)">{{item.photo_id ? item.photo_id : ownerForm.controls.photo_id.value}}</span>
+                                          <img src="assets/images/close_gray.svg" alt="clear" (click)="deleteDocument(item.id);">
+                                        </div>
+                                      </ng-container> -->
+                                </div>
+                              </div>
+                            <div class="btn-pre pop-Btn">
+                                <button data-dismiss="modal" aria-label="Close">Cancel</button>
+                                <button class="continue mr-0" (click)="onClickSave()">Save</button>
+                            </div>
+                        </div>
+                      </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+
+<div class="modal fade" id="ownerLicensed" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel1"
+        aria-hidden="true" #editLicensed>
+        <div class="modal-dialog popup-dumpstar-2" role="document" style="max-width: 730px !important;">
+            <div class="modal-content text-addpopup">
+                <div class="modal-header p-0 pb-2 ">
+                    <h5>Licensed staff</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="container p-0">
+                    <div class="col-12 p-0 yl-mtop">
+                      <form [formGroup]="ownerLicensedForm" autocomplete="off">
+                        <div class="bdp_email up-add mt-0">
+
+
+
+                            <div class="popup-busnise">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <div class="db-input mt-0">
+                                        <div class="form-group">
+                                            <input type="text" id="licenseName" class="form-control"  formControlName="name">
+                                            <label class="form-control-placeholder" for="licenseName">Full Name</label>
+                                        </div>
+                                        <!-- <div *ngIf="ownerLicensedForm['controls'].name.dirty || ownerLicensedForm['controls'].name.touched || (ownerLicensedForm['controls'].name.invalid && isSubmit)" class="form-error">
+                                          <span *ngIf="ownerLicensedForm['controls'].name.errors?.required">
+                                            Please enter name
+                                          </span>
+                                        </div> -->
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="db-input mt-0">
+                                    <div class="form-group">
+                                        <input type="text" id="phone" class="form-control"  formControlName="phone" appFormatPhoneNumber [preValue]="ownerLicensedForm.value.phone" maxlength="14" minlength="14" >
+                                        <label class="form-control-placeholder" for="phone">Phone Number</label>
+                                    </div>
+                                    <!-- <div *ngIf="ownerLicensedForm['controls'].phone.dirty || ownerLicensedForm['controls'].phone.touched || (ownerLicensedForm['controls'].phone.invalid && isSubmit)" class="form-error">
+                                      <span *ngIf="ownerLicensedForm['controls'].phone.errors?.required || ownerLicensedForm['controls'].phone.errors?.minlength || ownerLicensedForm['controls'].license_phone_number.errors?.maxlength">
+                                        Please enter phone number                                    </span>
+
+                                    </div> -->
+                                </div>
+                            </div>
+                                </div>
+                            </div>
+
+
+                            <div class="popup-busnise cdl-serve">
+                                <div class="row">
+                                  <div class="col-6">
+                                    <div class="db-input mt-0">
+                                    <div class="form-group">
+                                      <label class="form-control-placeholder ltType" >License Type</label>
+                                        <select formControlName="license_type"> >
+                                          <option value='' selected >Select</option>
+                                          <option *ngFor="let type of settingConfig?.licensedStaff?.licensedStaffList" [value]="type?.value">{{type?.key}}</option>
+                                        </select>
+                                        <span class="ss-serve"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                                    </div>
+                                 </div>
+                                </div>
+                                <div class="col-6">
+                                  <div class="db-input mt-0">
+                                  <div class="form-group">
+                                      <input type="text" id="license_number" class="form-control" formControlName="license_number" >
+                                      <label class="form-control-placeholder" for="license_number">License Number
+                                      </label>
+                                  </div>
+                                  <!-- <div *ngIf="ownerLicensedForm['controls'].license_number.dirty || ownerLicensedForm['controls'].license_number.touched || (ownerLicensedForm['controls'].license_number.invalid && isSubmit)" class="form-error">
+                                    <span *ngIf="ownerLicensedForm.get('license_number').errors?.required">
+                                      Please enter license number
+                                    </span>
+                                  </div> -->
+                              </div>
+                             </div>
+
+                                </div>
+                            </div>
+
+                            <div class="popup-busnise">
+                                <div class="row">
+                                  <div class="col-12">
+                                    <div class="db-input mt-0">
+                                    <div class="form-group">
+                                        <input type="text" id="license_address" class="form-control" formControlName="license_address" >
+                                        <label class="form-control-placeholder" for="license_address"> Address
+
+
+                                        </label>
+                                    </div>
+                                    <!-- <div *ngIf="ownerLicensedForm['controls'].license_address.dirty || ownerLicensedForm['controls'].license_address.touched || (ownerLicensedForm['controls'].license_address.invalid && isSubmit)" class="form-error">
+                                      <span *ngIf="ownerLicensedForm.get('license_address').errors?.required">
+                                        Please enter Address
+                                      </span>
+                                    </div> -->
+                                </div>
+                               </div>
+                                </div>
+                            </div>
+                            <div class="row property bl_certifcate" >
+                                <div class="col-12">
+                                  <ng-container>
+                                    <div class="upload-file-verifcaction mt-0">
+                                        <p class="lease_c">Photo Id</p>
+                                        <div *ngIf="!ownerLicensedForm.controls.license_photo_id.value" class="brose-file" style="height: 69px;">
+                                        <h3>
+                                            <img src="assets/images/file-upload.svg" alt="" style="margin-top: 10px;">
+                                           <span> Upload your document</span>
+                                        </h3>
+                                            <input style="width:100%" class="cursor" #fileInput9 type="file" (click)="fileInput9.value = null" value="" (change)="uploadFiles($event, 2)" accept="image/png, image/jpeg, image/jpg, .pdf, .doc">
+                                        </div>
+                                      </div>
+                                      <div  class="imgboxSize" *ngIf="ownerLicensedForm.controls.license_photo_id.value" >
+                                        <span>{{photoLicenseID?.name ? photoLicenseID?.name : ownerLicensedForm.controls.license_photo_id.value}}</span>
+                                        <img src="assets/images/close_gray.svg" alt="clear" (click)="removeUploadedFile(2);">
+                                      </div>
+                                      <!-- <div *ngIf="ownerLicensedForm['controls'].license_photo_id.dirty || ownerLicensedForm['controls'].license_photo_id.touched || (ownerLicensedForm['controls'].license_photo_id.invalid && isSubmit)" class="form-error">
+                                        <span *ngIf="ownerLicensedForm.get('license_photo_id').errors?.required">
+                                          Please upload photo id
+                                        </span>
+                                      </div> -->
+                                      </ng-container>
+
+                                </div>
+                              </div>
+                            <div class="btn-pre pop-Btn">
+                                <button data-dismiss="modal" aria-label="Close">Cancel</button>
+                                <button class="continue mr-0" (click)="onClickSave()">Save</button>
+                            </div>
+                        </div>
+                      </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>

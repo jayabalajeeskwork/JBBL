@@ -1,0 +1,33 @@
+.payment_successful_box {
+  margin: 160px auto;
+  max-width: 341px;
+}
+
+.payment_successful_box h2 {
+  color: #01893E;
+  font-size: 26px;
+  line-height: 31px;
+  font-family: 'gilroy-medium';
+}
+
+.payment_successful_box h6 {
+  color: #404040;
+  font-size: 14px;
+  line-height: 20px;
+  margin-top: 12px;
+}
+
+.payment_successful_box button {
+  font-size: 13px;
+  line-height: 20px;
+  font-family: 'gilroy-regular';
+  display: block;
+  margin: 0 auto;
+  color: #fff;
+  padding: 10px 40px;
+  border: none;
+  background: #01893E;
+  border-radius: 4px;
+  margin-top: 59px;
+  cursor: pointer;
+}

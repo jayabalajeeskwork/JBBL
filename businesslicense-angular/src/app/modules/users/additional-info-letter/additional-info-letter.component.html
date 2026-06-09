@@ -1,0 +1,237 @@
+  <div class="pdf-width-latter">
+    <div class="logoCity">
+      <img src="assets/images/logo-img.png" alt="logo">
+    </div>
+    <div class="textContent">
+      <p>
+        <span>
+          {{ applicationData?.cn_applicant?.applicant_type == 2 ? (applicationData?.cn_applicant?.individaul_first_name + ' ' + applicationData?.cn_applicant?.individaul_last_name) : (applicationData?.cn_applicant?.contact_person_first_name + ' ' + applicationData?.cn_applicant?.contact_person_last_name)}}
+        </span>
+      <span>
+       {{applicationData?.google_address ? applicationData?.google_address : applicationData?.address}}
+      </span>
+
+    <!-- <span class="cannabis_Application"> Re:  Cannabis Application- Request for more information </span>
+    <span>   Dear Applicant: </span> -->
+
+        <!-- The City is in receipt of the application that you submitted on December 31, 2021.  In review of all of the submitted applications, it has been determined that all applications are missing pertinent information for the Selection Committee to adequately review the applications.  Therefore, the Selection Committee is requesting the following information from all applicants, if you feel that you have already provided sufficient information pertaining to what is being requested there is no need to resend the information.  As well, please ensure that the proposed business location is zoned for a cannabis establishment.  If the proposed location is not in an area in which a cannabis establishment can operate, the application will be denied.  You can confirm if your proposed location is zoned for a Cannabis establishment by visiting https://newgin.maps.arcgis.com/apps/webappviewer/index.html?id=8364d36c5a204dfc8b60b4330af8b1df .  All requested information must be provided to the City of Newark no later than February 25, 2022 at 5:00 p.m.  Any information submitted thereafter will not be reviewed.  Please submit the additional information on the City’s Cannabis Application website https://cannabis.licenseportal.us/auth/home or email it to: cannabisnewark@ci.newark.nj.us. -->
+      </p>
+      <h1>Please submit information in reference to the following: </h1>
+
+      <form [formGroup]="additionalInfoForm" autocomplete="off">
+        <p class="cannabis_license">Does the entity have a current medical cannabis license within the City of Newark, The State of New Jersey, or any
+          <span>other State within the United States of America? </span>
+          If so, please provide Compliance information and Standing?
+        <input type="text" placeholder="Your Answer" formControlName="compliance_information" [readOnly]="isAdmin || applicationData.is_additional_form_submit == 1">
+        </p>
+        <div *ngIf="additionalInfoForm?.controls?.compliance_information?.invalid && (isSubmit || additionalInfoForm?.controls?.compliance_information?.touched || additionalInfoForm?.controls?.compliance_information?.dirty)" class="form-error">
+          <span *ngIf="additionalInfoForm?.controls?.compliance_information?.errors?.required">
+            Please enter your answer
+          </span>
+        </div>
+        <p class="cannabis_license">
+          What are the Qualifications, background, and relevant experience of the entity and all principal officers and <span>managers? </span>
+        <input type="text" placeholder="Your Answer" formControlName="qualifications" [readOnly]="isAdmin || applicationData.is_additional_form_submit == 1">
+        </p>
+        <div *ngIf="additionalInfoForm?.controls?.qualifications?.invalid && (isSubmit || additionalInfoForm?.controls?.qualifications?.touched || additionalInfoForm?.controls?.qualifications?.dirty)" class="form-error">
+          <span *ngIf="additionalInfoForm?.controls?.qualifications?.errors?.required">
+            Please enter your answer
+          </span>
+        </div>
+        <p class="cannabis_license">
+          Do you or will you have full-time employees?
+          <input type="text" placeholder="Your Answer" formControlName="full_time_employees" [readOnly]="isAdmin || applicationData.is_additional_form_submit == 1">
+        </p>
+        <div *ngIf="additionalInfoForm?.controls?.full_time_employees?.invalid && (isSubmit || additionalInfoForm?.controls?.full_time_employees?.touched || additionalInfoForm?.controls?.full_time_employees?.dirty)" class="form-error">
+          <span *ngIf="additionalInfoForm?.controls?.full_time_employees?.errors?.required">
+            Please enter your answer
+          </span>
+        </div>
+        <p class="cannabis_license">
+          How many are or will be Newark Residents?
+          <input type="text" placeholder="Your Answer" formControlName="is_newark_residents" [readOnly]="isAdmin || applicationData.is_additional_form_submit == 1">
+        </p>
+        <div *ngIf="additionalInfoForm?.controls?.is_newark_residents?.invalid && (isSubmit || additionalInfoForm?.controls?.is_newark_residents?.touched || additionalInfoForm?.controls?.is_newark_residents?.dirty)" class="form-error">
+          <span *ngIf="additionalInfoForm?.controls?.is_newark_residents?.errors?.required">
+            Please enter your answer
+          </span>
+        </div>
+        <p class="cannabis_license">
+          What is/are the entity’s physical investments, including but not limited to the proposed tangible <span> capital investment; the current and proposed condition of the proposed location?   </span>
+          <input type="text" placeholder="Your Answer" formControlName="entity_physical_investments" [readOnly]="isAdmin || applicationData.is_additional_form_submit == 1">
+        </p>
+        <div *ngIf="additionalInfoForm?.controls?.entity_physical_investments?.invalid && (isSubmit || additionalInfoForm?.controls?.entity_physical_investments?.touched || additionalInfoForm?.controls?.entity_physical_investments?.dirty)" class="form-error">
+          <span *ngIf="additionalInfoForm?.controls?.entity_physical_investments?.errors?.required">
+            Please enter your answer
+          </span>
+        </div>
+
+        <p class="cannabis_license">
+          The Applicant’s ownership stake in the physical location of the proposed establishment?
+          <input type="text" placeholder="Your Answer" formControlName="applicant_ownership" [readOnly]="isAdmin || applicationData.is_additional_form_submit == 1">
+        </p>
+        <div *ngIf="additionalInfoForm?.controls?.applicant_ownership?.invalid && (isSubmit || additionalInfoForm?.controls?.applicant_ownership?.touched || additionalInfoForm?.controls?.applicant_ownership?.dirty)" class="form-error">
+          <span *ngIf="additionalInfoForm?.controls?.applicant_ownership?.errors?.required">
+            Please enter your answer
+          </span>
+        </div>
+
+        <p class="cannabis_license">
+          What is the area of impact?
+          <input type="text" placeholder="Your Answer" formControlName="area_of_impact" [readOnly]="isAdmin || applicationData.is_additional_form_submit == 1">
+        </p>
+        <div *ngIf="additionalInfoForm?.controls?.area_of_impact?.invalid && (isSubmit || additionalInfoForm?.controls?.area_of_impact?.touched || additionalInfoForm?.controls?.area_of_impact?.dirty)" class="form-error">
+          <span *ngIf="additionalInfoForm?.controls?.area_of_impact?.errors?.required">
+            Please enter your answer
+          </span>
+        </div>
+
+        <p class="cannabis_license">
+          What is/are the entity’s plans for litter control, loitering, neighborhood outreach, noise mitigation, odor mitigation, <span>resident safety and traffic? </span>
+          <input type="text" placeholder="Your Answer" formControlName="entity_plans_for" [readOnly]="isAdmin || applicationData.is_additional_form_submit == 1">
+        </p>
+        <div *ngIf="additionalInfoForm?.controls?.entity_plans_for?.invalid && (isSubmit || additionalInfoForm?.controls?.entity_plans_for?.touched || additionalInfoForm?.controls?.entity_plans_for?.dirty)" class="form-error">
+          <span *ngIf="additionalInfoForm?.controls?.entity_plans_for?.errors?.required">
+            Please enter your answer
+          </span>
+        </div>
+
+        <p class="cannabis_license">
+          What is/are the proposed business operations:
+          <span>
+          I.E.:  Business plan; financial plan; marketing and promotional plan; and traffic mitigation?
+        </span>
+        <input type="text" placeholder="Your Answer" formControlName="proposed_business_operations" [readOnly]="isAdmin || applicationData.is_additional_form_submit == 1">
+        </p>
+        <div *ngIf="additionalInfoForm?.controls?.proposed_business_operations?.invalid && (isSubmit || additionalInfoForm?.controls?.proposed_business_operations?.touched || additionalInfoForm?.controls?.proposed_business_operations?.dirty)" class="form-error">
+          <span *ngIf="additionalInfoForm?.controls?.proposed_business_operations?.errors?.required">
+            Please enter your answer
+          </span>
+        </div>
+
+        <p class="cannabis_license">
+          What is the proposed establishment design, including provisions of glazing, landscaping, and screening in excess <span> of City requirements? </span>
+          <input type="text" placeholder="Your Answer" formControlName="proposed_establishment_design" [readOnly]="isAdmin || applicationData.is_additional_form_submit == 1">
+        </p>
+        <div *ngIf="additionalInfoForm?.controls?.proposed_establishment_design?.invalid && (isSubmit || additionalInfoForm?.controls?.proposed_establishment_design?.touched || additionalInfoForm?.controls?.proposed_establishment_design?.dirty)" class="form-error">
+          <span *ngIf="additionalInfoForm?.controls?.proposed_establishment_design?.errors?.required">
+            Please enter your answer
+          </span>
+        </div>
+
+        <p class="cannabis_license">
+          What is the use of durable building materials and compliance with the ADA?
+          <input type="text" placeholder="Your Answer" formControlName="durable_building_materials" [readOnly]="isAdmin || applicationData.is_additional_form_submit == 1">
+        </p>
+        <div *ngIf="additionalInfoForm?.controls?.durable_building_materials?.invalid && (isSubmit || additionalInfoForm?.controls?.durable_building_materials?.touched || additionalInfoForm?.controls?.durable_building_materials?.dirty)" class="form-error">
+          <span *ngIf="additionalInfoForm?.controls?.durable_building_materials?.errors?.required">
+            Please enter your answer
+          </span>
+        </div>
+
+        <p class="cannabis_license">
+          What is the establishments plan to be energy efficient, including Energy Star certification, NJ Energy Code <span> compliance, use of energy from carbon-free sources, and use of Water Sense fixtures?  </span>
+          <input type="text" placeholder="Your Answer" formControlName="establishments_plan" [readOnly]="isAdmin || applicationData.is_additional_form_submit == 1">
+        </p>
+        <div *ngIf="additionalInfoForm?.controls?.establishments_plan?.invalid && (isSubmit || additionalInfoForm?.controls?.establishments_plan?.touched || additionalInfoForm?.controls?.establishments_plan?.dirty)" class="form-error">
+          <span *ngIf="additionalInfoForm?.controls?.establishments_plan?.errors?.required">
+            Please enter your answer
+          </span>
+        </div>
+
+        <p class="cannabis_license">
+          What will the establishment’s infrastructure impact be: including the utilization of green infrastructure or low-impact development design principles to manage storm water; and the provision of non-motorized transportation <span> infrastructure in excess of City Requirements? </span>
+          <input type="text" placeholder="Your Answer" formControlName="establishments_infrastructure" [readOnly]="isAdmin || applicationData.is_additional_form_submit == 1">
+        </p>
+        <div *ngIf="additionalInfoForm?.controls?.establishments_infrastructure?.invalid && (isSubmit || additionalInfoForm?.controls?.establishments_infrastructure?.touched || additionalInfoForm?.controls?.establishments_infrastructure?.dirty)" class="form-error">
+          <span *ngIf="additionalInfoForm?.controls?.establishments_infrastructure?.errors?.required">
+            Please enter your answer
+          </span>
+        </div>
+
+        <p class="cannabis_license">
+          Is the business a NJ recognized MBE/WMBE establishment?
+          <input type="text" placeholder="Your Answer" formControlName="business_ng_recognized" [readOnly]="isAdmin || applicationData.is_additional_form_submit == 1">
+        </p>
+        <div *ngIf="additionalInfoForm?.controls?.business_ng_recognized?.invalid && (isSubmit || additionalInfoForm?.controls?.business_ng_recognized?.touched || additionalInfoForm?.controls?.business_ng_recognized?.dirty)" class="form-error">
+          <span *ngIf="additionalInfoForm?.controls?.business_ng_recognized?.errors?.required">
+            Please enter your answer
+          </span>
+        </div>
+      </form>
+
+
+<div class="ralatve-position">
+      <p class="cannabis_license position-relative">
+        <i class="fa fa-paperclip me-2" aria-hidden="true"></i>  Add Document
+      <!--
+        <input type="text" placeholder="Your Answer" [(ngModel)]="additionalInfoDocData" disabled style="background-color: #fff;">
+      -->
+      </p>
+      <div *ngIf="isAdmin == false && applicationData.is_additional_form_submit != 1" class="add_more" data-toggle="modal" data-target="#exampleModal" (click)="uploadAdditionalDocumentBtnClicked()">{{uploadedAdditionalInfoDocs?.length > 0 ? 'Add More' : 'Add' }}</div>
+
+    </div>
+
+    <div *ngFor="let doc of uploadedAdditionalInfoDocs" class="imgboxSize mt-4" style="margin-top: 0px; width: 50%;">
+      <span class="cursor" (click)="openAdditionalFile(doc?.document)">{{doc?.title}}</span>
+      <img *ngIf="!isAdmin" src="assets/images/close_gray.svg" alt="clear" (click)="removeUploadedAdditionalDocFiles(doc?.id);">
+    </div>
+
+    </div>
+
+<div *ngIf="isAdmin == false && applicationData.is_additional_form_submit != 1" class="button-submit">
+  <button class="cancel" [routerLink]="'/user/index'">Cancel</button>
+  <button class="submit" (click)="saveApplicationAdditionalInfo(1)">Submit</button>
+</div>
+
+  </div>
+
+
+
+<!-- Modal -->
+<div class="modal fade doc" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" #uploadAdditionalDoc>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0">
+        <div  class="btn-close"  class="close" data-dismiss="modal" aria-label="Close">
+          <i class="fa fa-times" aria-hidden="true"></i>
+        </div>
+      </div>
+
+
+<div class="add_doc">
+<h3>Add Documents</h3>
+<form [formGroup]="additionalInfoDocUploadForm" autocomplete="off">
+  <div class="docName">
+    <label>Document Name</label>
+    <input type="text" formControlName="title">
+  </div>
+  <div *ngIf="additionalInfoDocUploadForm?.controls?.title?.invalid && (isSubmitDoc || additionalInfoDocUploadForm?.controls?.title?.touched || additionalInfoDocUploadForm?.controls?.title?.dirty)" class="form-error">
+    <span *ngIf="additionalInfoDocUploadForm?.controls?.title?.errors?.required">
+      Please enter document title
+    </span>
+  </div>
+</form>
+
+<div class="uploadDoc">
+ <span><i class="fa fa-cloud-upload" aria-hidden="true"></i></span> Upload Documents
+ <input type="file" #fileInputdocAdditional (click)="fileInputdocAdditional.value = null" value="" (change)="selectFile($event)" accept="image/*, .pdf, .doc" multiple>
+</div>
+<div *ngIf="isSubmitDoc && !additionalInfoDoc" class="form-error">
+  Please upload document
+</div>
+
+<div *ngFor="let doc of selectedDocumentsToUpload" class="imgboxSize mt-3" style="margin-top: 0px;">
+  {{doc}}
+</div>
+</div>
+
+
+      <div class="button-submit border-0">
+        <button class="cancel" data-dismiss="modal" aria-label="Close">Cancel</button>
+        <button class="submit" (click)="submitUploadedAdditionalDoc()">Submit</button>
+      </div>
+    </div>
+  </div>
+</div>
+

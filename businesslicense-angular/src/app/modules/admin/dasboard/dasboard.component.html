@@ -1,0 +1,290 @@
+<section class="dasbord-chart">
+    <div class="container-fluid">
+      <div class="back-txt " style="margin-top: 40px;margin-bottom: 10px; margin-left: 20px;">
+        <div class="row">
+
+          <div class="col-2" (click)="goToIndex()">
+            <h3>
+
+              <span><img alt="" src="assets/images/left-arrow.svg"></span> Back</h3>
+            </div>
+          </div>
+        </div>
+    <div class="page-content">
+      <div class="row">
+        <div class="col" style="cursor: pointer;">
+          <div class="card radius-10" (click)="goToSummary()">
+            <div class="card-body">
+              <div class="d-flex align-items-center">
+                <div >
+                  <p class="mb-0 text-secondary">Revenue</p>
+                  <h4 class="my-1">${{countData?.totalRevenue}}</h4>
+                  <p class="mb-0 font-13 text-success"><i class="bx bxs-up-arrow align-middle"></i>${{countData?.totalRevenueFromLastWeek}} from last week</p>
+                </div>
+                <div class="widgets-icons bg-light-success text-success ms-auto">
+                  <i class="fa fa-usd" aria-hidden="true"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col" style="cursor: pointer;">
+          <div class="card radius-10" (click)="goToIssuedPermit()">
+            <div class="card-body">
+              <div class="d-flex align-items-center">
+                <div>
+                  <p class="mb-0 text-secondary">Permit Issued</p>
+                  <h4 class="my-1">{{countData?.totalIssuedPermit}}</h4>
+                  <p class="mb-0 font-13 text-danger"><i class="bx bxs-down-arrow align-middle"></i>{{countData?.totalIssuedPermitFromLastWeek}} from last week</p>
+                </div>
+                <div class="widgets-icons bg-light-info text-info ms-auto">
+                  <i class="fa fa-user-circle-o" aria-hidden="true"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col" style="cursor: pointer;">
+          <div class="card radius-10" (click)="goToDeniedPermit()">
+            <div class="card-body">
+              <div class="d-flex align-items-center">
+                <div>
+                  <p class="mb-0 text-secondary">Permit Denied</p>
+                  <h4 class="my-1">{{countData?.totalDeniedPermit}}</h4>
+                  <p class="mb-0 font-13 text-success"><i class="bx bxs-up-arrow align-middle"></i>{{countData?.totalDeniedPermitFromLastWeek}} from last week</p>
+                </div>
+                <div class="widgets-icons bg-light-danger text-danger ms-auto">
+                  <i class="fa fa-eye" aria-hidden="true"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col" style="cursor: pointer;">
+          <div class="card radius-10" (click)="goToReport()">
+            <div class="card-body">
+              <div class="d-flex align-items-center">
+                <div >
+                  <p class="mb-0 text-secondary">Permit Expires</p>
+                  <h4 class="my-1">{{countData?.totalExpirePermit}}</h4>
+                  <p class="mb-0 font-13 text-danger"><i class="bx bxs-down-arrow align-middle"></i>{{countData?.totalExpirePermitFromLastWeek}} in next seven days</p>
+                </div>
+                <div class="widgets-icons bg-light-warning text-warning ms-auto">
+                  <i class="fa fa-line-chart" aria-hidden="true"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12 col-lg-8 d-flex">
+
+
+           <div class="card radius-10 w-100">
+    <div class="card-body" style="    border-bottom: 1px solid #dee2e6!important;">
+    <div class="d-flex align-items-center mb-3">
+     <div>
+       <h6 class="mb-0">Permit approved and denied</h6>
+     </div>
+
+    </div>
+    <div class="chart-container-9">
+      <div>
+        <div>
+            <canvas id="barChart"></canvas>
+        </div>
+    </div>
+     </div>
+    </div>
+    </div>
+    </div>
+    <div class="col-12 col-lg-4 d-flex">
+            <div class="card radius-10 w-100">
+    <div class="card-body">
+    <div class="d-flex align-items-center">
+     <div>
+       <h6 class="mb-0">Trending Permit Types</h6>
+     </div>
+
+    </div>
+    <div class="chart-container-13 mt-3" >
+        <div>
+            <div>
+              <ng-container *ngIf="isTrueTrending">
+                <canvas id="doughnutChart"  height="200"> </canvas>
+              </ng-container>
+              <ng-container *ngIf="!isTrueTrending">
+                <div  class="text-center">
+                  Date Not Found
+                </div>
+              </ng-container>
+            </div>
+        </div>
+    <!-- <img src="assets\images\dc1.PNG" alt="dfdf" class="mx-auto d-block"> -->
+     </div>
+    </div>
+    <ul class="list-group list-group-flush">
+      <ng-container *ngFor="let type of countData?.trending_permit;let i =index;">
+        <li class="list-group-item d-flex bg-transparent justify-content-between align-items-center border-top">
+          {{type?.bl_type?.name}}
+          <span class="badge  rounded-pill" [ngClass]="{'type1':i==0,'type2':i==1,'type3':i==2,'type4':i==3,'type5':i==4}">
+           {{type?.total_cnt}}
+          </span>
+      </li>
+    </ng-container>
+
+    </ul>
+    </div>
+    </div>
+    </div>
+
+    <div class="row">
+
+      <div class="col-lg-4">
+        <div class="card radius-10 w-100">
+          <div class="card-body">
+            <div class="mb-2" style="display:flex;justify-content: space-between;align-items: center;">
+              <h6>Licenses By City</h6>
+            <div class="type-select mr-0" style="width: fit-content;">
+                <select   (change)="selectCity($event.target.value)" >
+                  <option value="" selected hidden>Select City</option>
+                  <option value="null">All</option>
+                 <ng-container  *ngFor="let val of topTenCityLists" >
+                   <option [value]="val.label" >{{val.label}}</option>
+                 </ng-container>
+                </select>
+                <span><i  aria-hidden="true" class="fa fa-angle-down"></i></span>
+             </div>
+            </div>
+        <agm-map [latitude]="zlat" [longitude]="zlong" [zoom]="zoomLavel"  >
+          <agm-marker  class="map-marker" *ngFor="let marker of markers; let i = index"
+            [title]="marker.label"
+            [iconUrl]="getMarkerIconUrl(i)"
+            [latitude]="marker.lat"
+            [longitude]="marker.lng"
+            [markerDraggable]="marker.draggable"
+            >
+          </agm-marker>
+          <!-- (dragEnd)="markerDragEnd(i, $event)" -->
+        </agm-map>
+        <ng-container *ngFor="let item of locationChart;let i = index;" >
+          <div class="first-progressBar"  *ngIf="(i == 0 || i == 1  || i == 2 ) "   >
+            <div class="contry-name">{{item.label}}</div>
+          <div class="progress">
+            <div class="progress-bar" [ngClass]="{'top1':i==0,'second-progressBar':i==1,'third-progressBar':i==2}" [style.width.%]="item.count"></div>
+          </div>
+          <div class="width-percentage"> {{item.count}}  </div>
+        </div>
+        </ng-container>
+
+        <!-- <div class="first-progressBar">
+          <div class="contry-name">UK</div>
+        <div class="progress">
+          <div class="progress-bar second-progressBar" [style.width.%]="60"></div>
+        </div>
+        <div class="width-percentage"> 60%  </div>
+      </div>
+      <div class="first-progressBar">
+        <div class="contry-name">USA</div>
+      <div class="progress">
+        <div class="progress-bar third-progressBar" [style.width.%]="50"></div>
+      </div>
+      <div class="width-percentage"> 50%  </div>
+    </div> -->
+        </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card radius-10 w-100">
+        <div class="card-body">
+          <div class="d-flex-month">
+            <div>
+              <h6>Total active User <span> {{total_user}}</span></h6>
+            </div>
+                <div class="custonSelect">
+                  <ng-container>
+                    <select (change)="selectMonth($event.target.value)" #selectMonths  >
+                      <option value="3" selected hidden>Last Six Month</option>
+                      <option value="3">LastThree Month</option>
+                      <option value="6">last Six Month</option>
+                      <option value="12">This Year</option>
+                      <option value="0">Last Year</option>
+                    </select>
+                  </ng-container>
+                  <span><i  aria-hidden="true" class="fa fa-angle-down"></i></span>
+                </div>
+              </div>
+              <!-- <div id="chartdivLine" ></div> -->
+
+            <ng-container *ngIf="isLineChart">
+              <ng-container *ngIf="isLineCgart">
+              <div style="width:100%;" >
+                <canvas id="lineChart" height="422"></canvas>
+              </div>
+              </ng-container>
+            </ng-container>
+              <ng-container *ngIf="isLineChart12">
+                <div style="width:100%;" >
+                  <canvas id="line_Chart12" height="422"></canvas>
+                </div>
+              </ng-container>
+              <ng-container *ngIf="isLineChart3">
+              <div style="width:100%;" >
+                <canvas id="line_Chart3" height="422"></canvas>
+              </div>
+              </ng-container>
+              <ng-container *ngIf="isLineChartLast12">
+              <div style="width:100%;" >
+                <canvas id="line_ChartLast12" height="422"></canvas>
+              </div>
+              </ng-container>
+              <ng-container *ngIf="!isLineChart">
+                <div  class="text-center" style="padding-top: 0px;">
+                  Data Not Found
+                </div>
+              </ng-container>
+          </div>
+          </div>
+          </div>
+
+  <div class="col-4">
+          <div class="card radius-10 w-100">
+  <div class="card-body">
+  <div class="d-flex align-items-center">
+   <div>
+     <h6 class="mb-0"> Permit Status</h6>
+   </div>
+
+  </div>
+  <div class="chart-container-13 mt-5" >
+      <div>
+        <div>
+          <ng-container *ngIf="isTruePie">
+            <canvas id="invitesChart" height="400"></canvas>
+          </ng-container>
+          <ng-container *ngIf="!isTruePie">
+            <div  class="text-center" style="padding-top: 0px;">
+              Data Not Found
+            </div>
+          </ng-container>
+        </div>
+      </div>
+   </div>
+  </div>
+  </div>
+  </div>
+  </div>
+<div class="row">
+</div>
+</div>
+</div>
+<!-- <ng-container *ngFor="let item of locationChart">
+  <span>{{item.title}}</span>
+  <progress-bar [progress]="item.count" [color]="'#488aff'">
+  </progress-bar>
+</ng-container>
+<mat-progress-bar *ngIf="true" mode="determinate" value="70"></mat-progress-bar> -->
+    </section>
+

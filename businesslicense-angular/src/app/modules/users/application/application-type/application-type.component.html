@@ -1,0 +1,291 @@
+<div class="tab-pane fade show active" id="pills-What" role="tabpanel" aria-labelledby="pills-What-tab">
+  <div class="what-bg">
+      <div class="txt-whate">
+          <h3>What</h3>
+      </div>
+        <div class="location-type-tab">
+            <h3> Type of Application</h3>
+        </div>
+        <div class="adrees-tab mt-3">
+            <nav style="display:flex;flex-wrap: wrap;">
+                <div class="nav" style="margin-bottom: 10px;" *ngFor="let item of typeList">
+                    <a class="nav-item" [ngClass]="{'active': applicationSelected == item?.id, 'pointer-events-none': currentApplication?.response?.status == 4}" (click)="selectApplicationType1(item?.id)">{{item?.name}}</a>
+                </div>
+            </nav>
+        </div>
+        <div class="adrees-tab mt-3">
+            <nav>
+            </nav>
+            <div *ngIf="isSubmit && !applicationSelected" class="form-error">
+              Please select license type
+          </div>
+        </div>
+        <div>
+          <div class="location-type-tab">
+            <!-- <h3> If Standard license</h3> -->
+          </div>
+          <div class="adrees-tab flexlicence mt-3">
+            <ng-container *ngFor="let item of subTypeList; let i = index">
+              <div class="trems">
+                  <label class="container-btn stack_grower">
+                    {{item?.name}} <span *ngIf="item.calculated_unit">(unit :{{item.calculated_unit}})</span>
+                    <input type="checkbox" (click)="getSelecetedSubList(item)"  [checked]="item?.active"  [disabled]="currentApplication?.response?.status == 4">
+                    <span class="check-m"></span>
+
+                  </label>
+              </div>
+
+            </ng-container>
+            <span data-target="#unit" data-toggle="modal"  #unitModal></span>
+
+          </div>
+          <div *ngIf="isSubmit && this.selecetedSubList.length == 0" class="form-error">
+                  Please select subtype
+          </div>
+          <!-- <div *ngIf="isSubmit && applicationType == 1 && (standardLicense?.type['Stacked Grower'] == 0 && standardLicense?.type['Consumption'] == 0)" class="form-error">
+              Please select standard license type
+          </div> -->
+        </div>
+      <div class="btn-pre ">
+          <!-- <button class="continue" style="margin-right: 0px !important;" (click)="createApplication(2)">Continue</button> -->
+
+          <button class="continue" style="margin-right: 0px !important;" (click)="createApplication('checkValidation')" data-target="#permit" data-toggle="modal">
+            Continue
+          </button>
+
+          <!-- <span data-target="#permit" data-toggle="modal"  #permitModal></span> -->
+      </div>
+
+  </div>
+</div>
+
+
+
+<!-- Modal Permit -->
+<div class="modal overviewTbl  what-doc" id="permit" data-backdrop="static" data-keyboard="false" style="z-index: 1050; overflow-y: auto;">
+<div class="modal-dialog" role="document" style="max-width: 750px;">
+<div class="modal-content text-addpopup">
+<div class="modal-header border-0 ">
+
+<button type="button" class="close border-0" data-dismiss="modal"   aria-label="Close" id="cBtn-modal"  >
+<span aria-hidden="true"><img src="assets/images/close-circle.png" alt=""></span>
+</button>
+</div>
+
+<div class="row  will-neddd">
+<div class="col-12">
+  <h4 class="mb-4">What you will need </h4>
+  
+<!-- <p class="overview"> <strong>OVERVIEW :-</strong>   Eatery shall mean a restaurant that prepares and serves food, which does not have seating for dining on its premises, whose business only consists of sales to customers for consumption outside its premises. </p> -->
+</div>
+</div>
+<div class="col-12 p-0 blockSpan">
+<div class="table-permit mt-2">
+<table class="table table-bordered ">
+<thead>
+<tr>
+<th>Requirements </th>
+<th>Type</th>
+<th>What you will need </th>
+<!-- <th>How long to obtain</th> -->
+</tr>
+</thead>
+<tbody>
+
+  <tr>
+    <td class="bold-txt">
+      Certificate of Occupancy
+     </td>
+    <td>Document </td>
+    <td class="max-width-p">
+      A certificate of occupancy states a legal use of a building. If you do not have a copy of a copy of the Certificate of Occupancy, it can be obtained from the city (Building Dept.) or the property owner
+    </td>
+    <!-- <td></td> -->
+    </tr>
+
+
+<!--
+    <tr>
+      <td class="bold-txt">
+        NJ Business Registration Certificate
+       </td>
+      <td>Document </td>
+      <td  class="max-width-p">
+        A Business Registration Certificate is proof of valid business registration with the New Jersey Division of Revenue. To register for a NJBRC go to
+
+        <a  href="https://www.nj.gov/treasury/revenue/gettingregistered.shtml" style="    color: #13BCDC;
+        text-decoration: underline;
+      " target="_blank">Register for NJBRC</a>
+
+
+
+      </td>
+      <td></td>
+      </tr>
+
+      <tr>
+        <td class="bold-txt">
+          Federal Tax Identification
+         </td>
+        <td>Document </td>
+        <td>
+          A Federal Tax Identification Number is also known as an Employer Identification Number (EIN), and is used to identify a business entity. Generally, businesses need an EIN. You may apply for an EIN in various ways, and now you may apply online.
+          <a  href="https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online" style="color: #13BCDC;
+        text-decoration: underline;
+      " target="_blank">Apply for EIN</a>
+        </td>
+        <td></td>
+        </tr> -->
+
+<tr>
+<td class="bold-txt">
+  Fire Permit
+
+ </td>
+<td>Permit </td>
+<td  class="max-width-p">
+  This is Permit that shows that a building has adequate fire-fighting facilities. The permit indicates that the property is designed in such a way as to prevent and limit the spread of fire.
+  <br />If you don’t have a valid Fire Permit please file for a Fire Permit before you continue with this application. Request Fire Permit.
+  <a class="blue-underline" (click)="redirectProject()">Request Fire Permit</a>
+</td>
+<!-- <td>   </td> -->
+</tr>
+<tr>
+<td class="bold-txt">Trade Waste Permit
+  <!-- <span class="dropIcon-hover">&nbsp;<img src="assets/images/info-circle-tbl.png" alt="">
+    <div class="dropdown-contentFire">
+      <p>Lorem Ipsum is simply dummy text of the pr ting and typesetting industry. Lorem Ips um has been the industry's standard dummy text ever since the 1500s. Lorem Ipsum is simply dummy text .
+
+      </p></div></span> -->
+<td>Permit </td>
+<td  class="max-width-p">A Trade waste permit tells the City who is responsible for a business entity's waste as the City does not pick up commercial waste.
+ <br /> If you don’t have a valid Trade Waste Permit please file for a Trade Waste Permit before you continue with this application. Request a Trade Waste Permit.
+ <a class="blue-underline" (click)="redirectProject()">Request a Trade Waste Permit</a>
+</td>
+<!-- <td></td> -->
+</tr>
+
+
+<tr>
+<td class="bold-txt">Health Certificate
+  <!-- <span class="dropIcon-hover">&nbsp;<img src="assets/images/info-circle-tbl.png" alt=""><div class="dropdown-contentFire"> <p>Lorem Ipsum is simply dummy text of the pr ting and typesetting industry. Lorem Ips um has been the industry's standard dummy text ever since the 1500s. Lorem Ipsum is simply dummy text .</p></div></span> -->
+<td>Certificate </td>
+<td  class="max-width-p">The Department of Health and Community Wellness issues a Health Certificate for any business that offer food products to the public, including non-retail and temporary food service establishments. The certificate is awarded upon successful completion of a health safety inspection of the premises.
+  <br />If you don’t have a valid Health certificate please file for a Health Certificate before you continue with this application. Request a Health Certificate.
+  <a  (click)="redirectProject()" class="blue-underline">Request a Health Certificate</a>
+</td>
+<!-- <td> </td> -->
+</tr>
+
+
+<tr>
+<td class="bold-txt">Zoning
+  <!-- <span class="dropIcon-hover">&nbsp;<img src="assets/images/info-circle-tbl.png" alt=""><div class="dropdown-contentFire"> <p>Lorem Ipsum is simply dummy text of the pr ting and typesetting industry. Lorem Ips um has been the industry's standard dummy text ever since the 1500s. Lorem Ipsum is simply dummy text .</p></div></span> -->
+<td>Approval </td>
+<td  class="max-width-p">This review is done by the Zoning Office –it looks at/ approve the use for which are proposing.
+</td>
+<!-- <td>5-10 days </td> -->
+</tr>
+<tr>
+<td class="bold-txt">Payroll
+  <!-- <span class="dropIcon-hover">&nbsp;<img src="assets/images/info-circle-tbl.png" alt=""><div class="dropdown-contentFire"> <p>Lorem Ipsum is simply dummy text of the pr ting and typesetting industry. Lorem Ips um has been the industry's standard dummy text ever since the 1500s. Lorem Ipsum is simply dummy text .</p></div></span> -->
+<td>Approval </td>
+<td  class="max-width-p">All businesses in the City of Newark are required by law to pay a Payroll Tax.
+  To register for the City of Newark Payroll Taxes go to
+  <a style="    color: #13BCDC;
+  text-decoration: underline;
+" href="https://cityofnewark.quickbase.com/db/bkwi2wky3" target="_blank">
+Register for Payroll Taxes
+</a>
+</td>
+<!-- <td>5-10 days </td> -->
+</tr>
+<tr>
+<td class="bold-txt">Police
+  <!-- <span class="dropIcon-hover">&nbsp;<img src="assets/images/info-circle-tbl.png" alt=""><div class="dropdown-contentFire"> <p>Lorem Ipsum is simply dummy text of the pr ting and typesetting industry. Lorem Ips um has been the industry's standard dummy text ever since the 1500s. Lorem Ipsum is simply dummy text .</p></div></span> -->
+<td>Approval </td>
+<td  class="max-width-p">Requests for a non -criminal background check – SBI is the confirmation number you will receive when a\you apply for the background check.
+</td>
+<!-- <td>5-10 days </td> -->
+</tr>
+
+</tbody>
+</table>
+</div>
+</div>
+
+
+
+<div class="row">
+<div class="col-12">
+<div class="list-process">
+<h1>PROCESS</h1>
+
+<ul>
+<li>Review the requirements listed here </li>
+<li>Using this portal, complete the license application – upload all required documents </li>
+<li>   Pay the required license fee</li>
+<li>Monitor your emails concerning your application </li>
+<li>Print your license after it has been issued – you will be notified by email </li>
+</ul>
+
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<div class="btn-pre pop-Btn">
+<!-- <button data-dismiss="modal"   aria-label="Close" id="cBtn-modal" (click)="getAssociateList()">Cancel</button> -->
+<button class="continue mr-0" data-dismiss="modal" (click)="createApplication(2)"  aria-label="Close" style="width: auto
+;" >Okay Got it</button>
+
+</div>
+</div>
+</div>
+</div>
+
+
+<!-- unitModal  -->
+<div  class="modal overviewTbl  what-doc" id="unit" data-backdrop="static" data-keyboard="false" style="z-index: 1050; overflow-y: auto;">
+  <div class="modal-dialog" role="document" style="max-width: 500px;margin-top:200px;">
+  <div class="modal-content text-addpopup">
+  <div class="modal-header border-0 ">
+
+  <button type="button" class="close border-0" data-dismiss="modal"   aria-label="Close" id="cBtn-modal" (click)="closeUnitModal()"  >
+  <span aria-hidden="true"><img src="assets/images/close-disagree.svg" alt=""></span>
+  </button>
+  </div>
+
+
+  <div class="container">
+    <div class="row">
+<div class="col-12 un-Value">
+  <div class="bdp_email loction-adInput">
+    <label >Unit Number</label>
+    <div class="form-group">
+      <input type="text" id="Email-app"  [(ngModel)]="unit" pattern="^[1-9][0-9]*$" oninput="if(!this.value.match('^[1-9][0-9]*$'))this.value='';"  placeholder="Enter Unit Number " >
+    </div>
+    <span *ngIf="!unit && isUnit" style="color:red">Please Enter Unit</span>
+</div>
+</div>
+    </div>
+  </div>
+
+
+
+  <div class="btn-pre pop-Btn mt-3">
+  <!-- <button data-dismiss="modal"   aria-label="Close" id="cBtn-modal" (click)="getAssociateList()">Cancel</button> -->
+  <button     class="continue mr-0"  (click)="addUnit()" style="width: auto
+  ;" >Add unit</button>
+  </div>
+  </div>
+  </div>
+  </div>

@@ -1,0 +1,85 @@
+<app-auth-layout>
+  <router-outlet>
+    <section class="dept-portal" style="padding-top: 50px;">
+      <div class="bdp-box">
+          <div class="container p-0">
+              <div class="row">
+                  <div class="col-12">
+
+                      <div class="sign-in">
+                          <!-- <h4>Sign in as {{ loginForm.controls.isAdmin.value === true ? 'Staff' : 'Applicant'}}</h4> -->
+
+                      </div>
+                  </div>
+              </div>
+              <!-- <ngx-otp-input ></ngx-otp-input> -->
+
+              <form (submit)="onSubmit()" name="loginForm" [formGroup]="loginForm" autocomplete="off">
+                <div class="bdp_email">
+                  <div class="row">
+                      <div class="col-12 ">
+                          <div class="form-group">
+                            
+                            <input type="text" (keyup)="handleKeyDown($event)" id="name" class="form-control" formControlName="phone_number" maxlength="14" minlength="14"   required="">
+
+                              <!-- <input type="text" id="name" class="form-control" formControlName="email" [ngClass]="{'form-group-error': email.invalid && (email.dirty || email.touched || isSubmit)}" required="">
+                              <label class="form-control-placeholder" for="name">Email Address</label> -->
+                              <div class="form-error" *ngIf="phone_number.invalid && (phone_number.dirty || phone_number.touched || isSubmit)">
+                                <span *ngIf="phone_number.errors['required']">
+                                  Please enter an phone_number
+                                </span>
+                                <span *ngIf="phone_number.errors['maxlength']">
+                                  Please enter atleast 3 characters
+                                </span>
+                                <span *ngIf="phone_number.errors['pattern']">
+                                  Please enter an valid phone_number
+                                </span>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <!-- <div class="bdp_email">
+                  <div class="row">
+                      <div class="col-12">
+                          <div class="form-group">
+                              <input [type]="!isPasswordVisible? 'password': 'text'" id="password" class="form-control" formControlName="password" [ngClass]="{'form-group-error': password.invalid && (password.dirty || password.touched || isSubmit)}" #passwordField required="">
+                              <label class="form-control-placeholder" for="password">Password</label>
+                              <span toggle="#password-field" class="toggle-password" (click)="passwordVisibilityToggle(passwordField)"><i
+                                [class]="!isPasswordVisible ? 'fa fa-eye field-icon' : 'fa fa-eye-slash field-icon'"></i></span>
+                              <div class="form-error"
+                              *ngIf="password.invalid && (password.dirty || password.touched || isSubmit)">
+                              <span *ngIf="password.errors['required']">
+                                Please enter the password
+                              </span>
+                              <span *ngIf="password.errors['minlength']">
+                                Please enter a password of minimum 6 characters
+                              </span>
+                            </div>
+                          </div>
+                      </div>
+                  </div>
+              </div> -->
+              <!-- <div class="forget-text" (click)="onClickForgotPassword()">
+                  <div class="row">
+                      <div class="col-12">
+                          <h4>Forgot Password?</h4>
+                      </div>
+                  </div>
+              </div> -->
+              <div class="btn-sign-in">
+                  <div class="row">
+                      <div class="col-12">
+                          <button >Send otp</button>
+                      </div>
+                      <!-- <div *ngIf="!loginForm.get('isAdmin').value" class="registerAccount">Don't have an account? <a (click)="onClickRegister()" class="register-link">Register</a> </div> -->
+                  </div>
+              </div>
+
+            
+</form>
+          </div>
+      </div>
+  </section>
+  </router-outlet>
+</app-auth-layout>

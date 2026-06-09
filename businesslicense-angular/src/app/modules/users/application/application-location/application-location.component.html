@@ -1,0 +1,278 @@
+<div class="tab-pane" id="pills-Where" role="tabpanel" aria-labelledby="pills-Where-tab">
+
+  <div class="where-bg">
+      <div class="job-location-Hd">
+          <h3> Location</h3>
+      </div>
+
+      <form [formGroup]="locationForm" autocomplete="off">
+      <div class="property" [ngClass]="{'not-allowed': currentApplication?.response?.status == 4}"  >
+              <div class="form-group" [ngClass]="{'pointer-events-none': currentApplication?.response?.status == 4}">
+                  <label for="location-type">Is the business located at the Airport?</label>
+                  <select formControlName="location_type" id="location-type" (change)="selectAirport($event)" >
+                    <option value="" selected hidden>Select</option>
+                    <option [value]="item?.value" *ngFor="let item of settingConfig?.location?.locationType">{{item?.key}}
+                    </option>
+                  </select>
+                  <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+              </div>
+              <div *ngIf="locationForm.controls.location_type.dirty || locationForm.controls.location_type.touched || (locationForm.controls.location_type.invalid && isSubmit)" class="form-error">
+                <span *ngIf="locationForm.controls.location_type.errors?.required">
+                  Please select business location type
+            </span>
+            </div>
+      </div>
+      <div  *ngIf="locationForm.controls.location_type.value == 2" class="property" [ngClass]="{'not-allowed': currentApplication?.response?.status == 4}"  >
+      <div class="bdp_email loction-adInput">
+        <div class="row">
+            <div class="col-12 ">
+              <div class="form-group">
+                <label for="location-type">ZipCode of Business</label>
+                <select formControlName="zip_code_business" id="location-type" >
+                  <option value="" selected hidden>Select</option>
+                  <option [value]="item?.zipcode" *ngFor="let item of zipCodeLists">{{item?.zipcode}}
+                  </option>
+                </select>
+                <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+               </div>
+                <div *ngIf="locationForm.controls.zip_code_business.dirty || locationForm.controls.zip_code_business.touched || (locationForm.controls.zip_code_business.invalid && isSubmit)" class="form-error">
+                  <span *ngIf="locationForm.controls.zip_code_business.errors?.required">
+                   Please select zipode of business
+              </span>
+              </div>
+
+            </div>
+        </div>
+</div>
+     </div>
+
+
+      <div class="adrees-tab mt-0">
+
+          <div class="tab-content" id="nav-tabContent">
+              <div class="tab-pane fade show active" id="nav-Exact" role="tabpanel"
+                  aria-labelledby="nav-Exact-tab">
+
+                  <div class="job-input mt-3">
+                      <div class="container p-0">
+                          <div  *ngIf="locationForm.controls.location_type.value ==2" class="row" [ngClass]="{'not-allowed': currentApplication?.response?.status == 4}">
+                              <div class="col-12" [ngClass]="{'pointer-events-none': currentApplication?.response?.status == 4}">
+                                  <div class="bdp_email loction-adInput">
+                                      <div class="row">
+                                          <div class="col-12 mt-4">
+                                              <div class="form-group">
+                                                <label for="location-type" style="padding-bottom:15px;font-size:16px">Legal Address</label>
+
+                                                  <input type="text" id="addr"
+                                                      class="form-control"    formControlName="address" (input)="searchAddress()" [attr.disabled]="googleAddressShow == true ? '' : null">
+                                               
+                                              </div>
+                                              <div class="clinic_box" *ngIf="showDropDown">
+                                                <div class="doc_add" *ngFor="let item of addressList"   (click)="selectAddress(item)" >
+                                                  <div class="clinic_drop">
+                                                    <div class="name_doc">
+                                                      {{item?.property_location + ' ' + '[SBL - ' + (item.sbl ? item.sbl : '') + '] ' + '[QUAL - ' + ((item.qual == "NULL" || (!item.qual)) ? 'REGULAR' : item.qual) + ']'}}
+                                                    </div>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                              <div *ngIf="locationForm.controls.address.dirty || locationForm.controls.address.touched || (locationForm.controls.address.invalid && isSubmit)" class="form-error">
+                                                <span *ngIf="locationForm.controls.address.errors?.required && (!locationForm.controls.address.value)">
+                                                  Please select address
+                                                </span>
+                                              </div>
+                                              <div class="pt-2" style="font-size: 16px; line-height: 1.2;" [ngClass]="{'not-allowed': currentApplication?.response?.status == 4}">
+                                                <a [ngClass]="{'pointer-events-none': currentApplication?.response?.status == 4}">Address not listed in city database?</a> &nbsp; <a [ngStyle]="googleAddressShow ? {'text-decoration': 'underline', 'font-weight': 'bold'} : {'text-decoration': 'none', 'font-weight': 'normal'}"  [ngClass]="{'pointer-events-none': currentApplication?.response?.status == 4, 'cursor': currentApplication?.response?.status != 4}" (click)="showSearchAddress();">Click Here</a>
+                                              </div>
+                                          </div>
+                                      </div>
+                                  </div>
+
+                              </div>
+
+                          </div>
+
+                          <div *ngIf="googleAddressShow" class="row mt-5" >
+                            <div class="col-12" *ngIf="locationForm.controls.location_type.value == 2">
+                                <div class="bdp_email loction-adInput" [ngClass]="{'not-allowed': currentApplication?.response?.status == 4}">
+                                    <div class="row" [ngClass]="{'pointer-events-none': currentApplication?.response?.status == 4}">
+                                        <div class="col-12 ">
+                                            <div class="form-group">
+                                                <input type="text" id="google-address" class="form-control" placeholder="Enter not listed address"
+                                                formControlName="google_address" appGoogleAddress (onSelect)="googleAddress($event);">
+                                                <label class="form-control-placeholder"
+                                                    for="google-address">Not listed Address</label>
+                                            </div>
+                                            <div *ngIf="locationForm.controls.google_address.dirty || locationForm.controls.google_address.touched || (locationForm.controls.google_address.invalid && isSubmit)" class="form-error">
+                                              <span *ngIf="locationForm.controls.google_address.errors?.required && !locationForm.controls.google_address.value">
+                                                Please enter not listed address
+                                              </span>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                          </div>
+                        <div class="property"  *ngIf="locationForm.controls.location_type.value == 2">
+                          <div class="bdp_email loction-adInput">
+                              <div class="row">
+                                  <div class="col-12 ">
+                                      <div class="form-group">
+                                          <input type="text"  class="form-control" placeholder="Postal Address"
+                                          formControlName="postal_address" >
+                                          <label class="form-control-placeholder"
+                                              for="google-address">Postal Address</label>
+                                      </div>
+                                      <div *ngIf="locationForm.controls.postal_address.dirty || locationForm.controls.postal_address.touched || (locationForm.controls.postal_address.invalid && isSubmit)" class="form-error">
+                                        <span *ngIf="locationForm.controls.postal_address.errors?.required && !locationForm.controls.postal_address.value">
+                                          Please enter postel address
+                                        </span>
+                                      </div>
+
+                                  </div>
+                              </div>
+                      </div>
+                      </div>
+
+                     
+
+
+                          <div class="row"  *ngIf="locationForm.controls.location_type.value == 1">
+                              <div style="margin-top: 14px;" class="col-12 property"  [ngClass]="{'pointer-events-none': currentApplication?.response?.status == 4}">
+                                  <div class="bdp_email loction-adInput">
+                                      <div class="row">
+                                        <div class="col-6" style="margin-top: 1rem;">
+                                          <div class="form-group">
+                                            <label for="location-type">If Airport replace Zipcode for</label>
+                                            <select  id="location-type" formControlName="terminal">
+                                              <option value="" selected hidden>Select</option>
+                                              <option [value]="item?.value" *ngFor="let item of settingConfig?.location?.terminal">{{item?.key}}
+                                            </select>
+                                            <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                                        </div>
+                                          <div *ngIf="locationForm.controls.terminal.dirty || locationForm.controls.terminal.touched || (locationForm.controls.terminal.invalid && isSubmit)" class="form-error">
+                                            <span *ngIf="locationForm.controls.terminal.errors?.required && (!locationForm.controls.terminal.value)">
+                                              Please select airport replace zipcode for
+                                            </span>
+                                          </div>
+                                      </div>
+                                          <div class="col-6 mt-5">
+                                              <div class="form-group">
+                                                  <input type="text" id="zong-desg"
+                                                      class="form-control" formControlName="gate">
+                                                  <label class="form-control-placeholder"
+                                                      for="zong-desg">Gate</label>
+                                              </div>
+                                              <div *ngIf="locationForm.controls.gate.dirty || locationForm.controls.gate.touched || (locationForm.controls.gate.invalid && isSubmit)" class="form-error">
+                                                <span *ngIf="locationForm.controls.gate.errors?.required && (!locationForm.controls.gate.value)">
+                                                  Please enter gate
+                                                </span>
+                                              </div>
+                                          </div>
+                                      </div>
+                                  </div>
+
+                              </div>
+
+                          </div>
+                          <div class="property"  *ngIf="locationForm.controls.location_type.value == 1 && locationForm.controls.airport_address.value != 'null' ">
+                            <div class="bdp_email loction-adInput">
+                                <div class="row">
+                                    <div class="col-12 ">
+                                        <div class="form-group">
+                                            <input type="text"  class="form-control" placeholder="Airport Address" readonly
+                                            formControlName="airport_address" >
+                                        </div>
+                                    </div>
+                                </div>
+                        </div>
+                        </div>
+
+                          <!-- <div *ngIf="zoningCity && zoningCity['zoning_map_link']" class="mt-2">
+                            <a class="zoning-link" (click)="openZoningLink()">City of {{zoningCity['city']}} Zoning Map</a>
+                          </div> -->
+<!-- <div class="row property bl_certifcate" *ngIf="locationForm.controls.location_type.value == 2">
+  <div class="col-12">
+    <ng-container *ngIf="document_type">
+      <div class="upload-file-verifcaction">
+          <p class="lease_c">Certificate Of Occupancy</p>
+          <div *ngIf="!locationForm.controls.document.value" class="brose-file" style="height: 69px;">
+          <h3>
+              <img src="assets/images/file-upload.svg" alt="" style="margin-top: 10px;">
+             <span> Upload your document</span>
+          </h3>
+              <input style="width:100%" class="cursor" #fileInput4 type="file" (click)="fileInput4.value = null" value="" (change)="uploadFiles($event, 1)" accept="image/png, image/jpeg, image/jpg, .pdf, .doc">
+          </div>
+        </div>
+        <div  class="imgboxSize" *ngIf="locationForm.controls.document.value" >
+          <span   (click)="openUplodedFile(locationForm.controls.document.value, 1)">{{locationDoc?.name ? locationDoc?.name : locationForm.controls.document.value}}</span>
+          <img src="assets/images/close_gray.svg" alt="clear" (click)="removeUploadedFile();">
+        </div>
+        <div *ngIf="locationForm.controls.document.dirty || locationForm.controls.document.touched || (locationForm.controls.document.invalid && isSubmit)" class="form-error">
+          <span *ngIf="locationForm.controls.document.errors?.required && (!locationForm.controls.document.value)">
+            Please Upload your certificate of occupancy
+          </span>
+        </div>
+        </ng-container>
+       <ng-container *ngFor="let item of currentApplication?.response?.application_document">
+          <div  class="imgboxSize" *ngIf="item?.document_type == 1">
+            <span  [ngClass]="{'cursor': item.document && (item.document == locationForm.controls?.document?.value)}" (click)="openUplodedFile(locationForm.controls.document.value, 1)">{{item.document ? item.document : locationForm.controls.document.value}}</span>
+            <img src="assets/images/close_gray.svg" alt="clear" (click)="deleteDocument(item.id);">
+          </div>
+        </ng-container>
+  </div>
+</div> -->
+
+                          <div class="btn-pre">
+                            <button type="button" (click)="goToPrevious()">Previous</button>
+                            <button type="button" style="margin-right: 0 !important;" class="continue" (click)="onClickContinue(2);">Continue</button>
+                          </div>
+
+
+                      </div>
+
+                  </div>
+
+
+              </div>
+
+
+          </div>
+      </div>
+
+    </form>
+
+  </div>
+
+
+
+</div>
+
+
+<div class="modal fade" id="confirmpasswordmodaladd" aria-labelledby="staticBackdropLabel" aria-modal="true">
+  <div class="modal-dialog modal-dialog-centered detailed-editadd">
+    <div class="modal-content border-0">
+      <div class="modal-header border-0">
+        <h5 class="modal-title txtepd">Add New Document</h5>
+      </div>
+      <div class="detail-txtareatwo">
+        <div class="bdp_email up-add">
+        <div class="row">
+          <div class="col-12">
+        <div class="filedocumentBox">
+        <h3><img src="assets/images/file-upload.svg"> </h3>
+        <h4>your files to assets, or <span>browse</span></h4>
+        <input type="file">
+        </div>
+          </div>
+        </div>
+        </div>
+        <div class="modal-btn-decripatn">
+          <button class="cancle_button ">Cancel</button>
+          <button class="save_button">Submit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

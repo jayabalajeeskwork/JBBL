@@ -1,0 +1,416 @@
+<section class="table-sec daily-sec">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12">
+        <div class="table-Box pl-0 pr-0 border-0">
+          <div class="permit-index">
+            <div class="row">
+              <div class="col-8">
+                <div class="row">
+                  <div class="col-3 pr-0 adminpermit_hd">
+                    <div class="permit-Hd">
+                      Application
+                    </div>
+                  </div>
+                  <div class="col-8 filter-search">
+                    <div class="header-input tbl-search-box">
+                      <input type="text" placeholder="Search By Ref No, address" (input)="searchApplication($event)">
+                      <span><i class="fa fa-search" aria-hidden="true"></i></span>
+                    </div>
+                  </div>
+                  <div *ngIf="openDocDiv" class="col-1" style="opacity: 0;" #openDocModal data-toggle="modal"
+                    data-target="#doc_modal">doc</div>
+                </div>
+
+              </div>
+
+              <div class="col-4 ">
+                <div data-toggle="modal" data-target="#cityModal" class="New-Project"  (click)="this.openDocDiv = true;">
+                  <!-- <div class="New-Project"> -->
+                  <!-- <button type="button" class="pointer-events-none" (click)="this.openDocDiv = true;" -->
+                    <!-- style="background-color: grey;"> -->
+                    <button type="button">
+                    <span>
+                      <img src="assets/images/plusf.svg" alt="">
+                    </span>
+                    <span >
+                      New Application
+                    </span>
+
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="row">
+            <div class="col-12 filter_tbl">
+              <div class="table-permit">
+                <table class="table table-bordered ">
+                  <thead>
+                    <tr>
+                      <th>Ref No</th>
+                      <th>Address</th>
+                      <th>Application Type</th>
+                      <th>Type</th>
+                      <th>Status</th>
+                      <th>Submitted Date</th>
+                      <th>Payment Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let application of applicationList | paginate
+                                    : {
+                                        itemsPerPage: pagination.limit,
+                                        currentPage: pagination.page,
+                                        totalItems: pagination.totalDocuments
+                                      }">
+                      <!-- <td (click)="editApplication(application)" class="refTxt" [ngClass]="{'cursor': application?.initial_payment_success != 3 && application?.status != 4, 'pointer-events-none': application?.initial_payment_success == 3 || application?.status == 4 }"> -->
+                      <td (click)="editApplication(application)" class="refTxt cursor">
+                        <!-- <td (click)="goToApplicationDetailsPageAfterPaymentComplete(application)" class="cursor refTxt"> -->
+                        {{application.reference_number}}
+                      </td>
+                      <td style="width: 260px;"  *ngIf="application?.location_type == 1">
+                        {{  application?.airtport_address ? application?.airtport_address : ''   }}
+                      </td>
+                      <td style="width: 260px;" *ngIf="application?.location_type == 2">
+                        {{ application.address  ? application.address : application?.google_address  ? application?.google_address : ''  }}
+                      </td>
+                      <!-- <h6 style="color: #000; font-size: 13px; font-family: Poppins-Medium;">
+                        {{application?.city_detail?.city || (application.address &&
+                          !application?.city_detail?.city ? '-' : '') }}
+                        </h6> -->
+                      <td>{{application?.bl_type?.name || '_'}}</td>
+                      <td>{{application?.type == 1 ? 'New' : 'Renewal'}}</td>
+
+                      <!-- <td
+                                            class="submited-Btn green-txt-2">
+                                            <button>{{settingsConfig?.getKeysByName('application', 'status', application?.status)}}</button></td> -->
+
+                      <td class="submited-Btn" *ngIf="application.expireStatus == false"
+                      [ngClass]="{'s_pending': application?.status == 4,'s_issued':application?.status == 7 , 's_approvd':application?.status == 5,   's_accepted': application?.status == 3 , 's_draft': application?.status == null || application?.status == 0 || application?.status == 1, 'light-green-txt-2': application?.status == 2,'denied':  application?.status == 6}">
+                        <button>
+                          {{settingsConfig?.getKeysByName('application', 'status', application?.status) == 'Issue Permit' ? 'Issued':
+                          settingsConfig?.getKeysByName('application', 'status', application?.status)
+                        }}
+                        </button>
+                        <p class="mt-1 ml-2" *ngIf="application?.status == 5">{{application?.approvedDate | date}}</p>
+                      </td>
+                      <td *ngIf="application.expireStatus == true"
+                      class="submited-Btn"
+                        [ngClass]="{'expired':application.expireStatus}"
+                      >
+                        <button>
+                          Expired
+                        </button>
+                      </td>
+
+                      <td>{{application.submitted_date ? (application.submitted_date | date) : '-'}}</td>
+                     <!-- <td>-</td> -->
+                      <td *ngIf="application?.application_payment_data?.length == 0">
+                        <span class="not-paid-p">
+                          <!-- {{settingsConfig?.getKeysByName('payment',
+                          'status', 0)}} -->
+                        </span>
+                        <!-- <img width="30px" src="assets/images/not-paid.png" /> -->
+                      </td>
+                      <td *ngIf="application?.application_payment_data?.length > 0">
+                        <span class="b" *ngIf="application?.payment_status_added !== null">
+
+                            <img width="30px" *ngIf="application?.application_payment_data[application?.application_payment_data?.length - 1].status == 3" src="assets/images/paid.png" />
+                            <img width="30px" *ngIf="application?.application_payment_data[application?.application_payment_data?.length - 1].status == 2" src="assets/images/faild.png" />
+                            <img width="30px" *ngIf="application?.application_payment_data[application?.application_payment_data?.length - 1].status == 1" src="assets/images/pending.png" />
+                            <img width="30px" *ngIf="application?.application_payment_data[application?.application_payment_data?.length - 1].status == 4" src="assets/images/wavedoff.png" />
+                            <img width="30px" *ngIf="application?.application_payment_data[application?.application_payment_data?.length - 1].status == 5" src="assets/images/void.png" />
+
+                          <!-- {{settingsConfig?.getKeysByName('payment', 'status',
+                          application?.application_payment_data[application?.application_payment_data?.length - 1].status)}} -->
+                        </span>
+                        <span class="not-paid-p" *ngIf="application?.payment_status_added === null">
+                          <!-- {{settingsConfig?.getKeysByName('payment', 'status', null)}} -->
+                               X
+                        </span>
+                        <!-- <span>{{isPaynow}}</span> -->
+                      </td>
+                      <!-- [ngClass]="{'dropdown-bg-color': application?.is_additional_form_submit == 2}" -->
+                      <td class="update-txt dropdown-action">
+                        <span [ngClass]="{'not-paid-status':application?.application_payment_data?.length > 0  && (isPaynow || checkPayNow(application?.application_payment_data)) }"> <i
+                            class="fa fa-angle-down" aria-hidden="true"></i></span>
+                            <!-- *ngIf="(checkAllPaymentNotCompleted(application?.application_payment_data) == false && (!(application?.status == null || application?.status == 0))) || application?.status == 5 || application?.status == 4 || application?.riciept_url || application?.is_additional_form_submit == 2 || application?.is_additional_form_submit == 1"
+                          class="dropdown-contentable" style="top: 62px;" -->
+                        <div  class="dropdown-contentable"
+                          >
+                          <!-- <a class="cursor">Update</a> -->
+                          <!-- <div
+                            *ngIf="(checkAllPaymentNotCompleted(application?.application_payment_data) == false && (!(application?.status == null || application?.status == 0)))"
+                            [ngClass]="{'not-allowed' : checkAllPaymentNotCompleted(application?.application_payment_data) == true || application?.status == null || application?.status == 0, 'cursor': (checkAllPaymentNotCompleted(application?.application_payment_data) == false && (!(application?.status == null || application?.status == 0)))}">
+                            <a (click)="navigateToPaymentPage(application?.id, application?.fee_type ? application?.fee_type : 0, application)"
+                              [ngClass]="{'pointer-events-none' : checkAllPaymentNotCompleted(application?.application_payment_data) == true || application?.status == null || application?.status == 0}">Pay
+                              Now</a>
+                          </div> -->
+                          <div
+                         >
+                         <!-- [ngClass]="{'pointer-events-none' : checkAllPaymentNotCompleted(application?.application_payment_data) == true || application?.status == null || application?.status == 0}" -->
+                          <a *ngIf="application?.application_payment_data?.length > 0
+                                    && ( isPaynow || checkPayNow(application?.application_payment_data))"
+                                    (click)="navigateToPaymentPage(application?.id, application?.fee_type ? application?.fee_type : 0, application)"
+                           >
+                            Pay Now
+                          </a>
+                        </div>
+                          <div class="not-allowed">
+
+                          </div>
+
+                          <!-- <a href="#">Edit Staff</a>
+                                                        <a href="#">Inactive</a> -->
+                          <!-- <a *ngIf="application?.status == 4" class="cursor"
+                            (click)="modifyApplication(application);">Modify Application</a> -->
+                          <a *ngIf="application?.riciept_url" class="cursor"
+                            (click)="downloadReceipt(application?.riciept_url)">
+                            Download receipt
+                          </a>
+                          <ng-container *ngFor="let item of application?.bl_decision_details;let i = index;">
+                            <a *ngIf="item?.decision == 7 && item?.status == null && i == 0" (click)="downloadPermit(application?.id)"  >
+                              Download Permit
+                            </a>
+                          </ng-container>
+
+
+                          <!-- <a *ngIf="application?.is_additional_form_submit == 2" class="cursor"
+                            (click)="goToAdditionalInfo(application)">
+                            Fill/Edit Added Questions
+                          </a> -->
+                          <!-- <a *ngIf="application?.is_additional_form_submit == 1" class="cursor"
+                            (click)="goToAdditionalInfo(application)">
+                            View Added Questions
+                          </a> -->
+                          <div class="triangle-left" style="top: -10px; left: 95px;">
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+
+                  </tbody>
+                </table>
+
+                <div class="row">
+                  <div *ngIf="applicationList?.length == 0" class="col-6">
+                    <p class="tblShowing">Showing 0 entries</p>
+                  </div>
+                  <div *ngIf="applicationList?.length > 0" class="col-6">
+                    <p class="tblShowing">Showing
+                      {{
+                      pagination.page == 1
+                      ? pagination.page
+                      : (pagination.page - 1) * pagination.limit + 1
+                      }}
+                      to
+                      {{
+                      pagination.page * pagination.limit <= pagination.totalDocuments ? pagination.page *
+                        pagination.limit : pagination.totalDocuments }} of {{ pagination.totalDocuments }} entries</p>
+                  </div>
+                  <div class="col-6 text-right">
+                    <pagination-controls (pageChange)="paginate($event)"></pagination-controls>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="modal fade" id="cityModal" role="dialog" #cityModal>
+  <div class="modal-dialog modal-dialog-centered detailed-edit">
+    <div class="modal-content border-0">
+      <div class="modal-header p-0">
+        <h5 class="modal-title txtepd pb-2" style="    font-size: 20px;
+        padding-top: 10px;">Select a Municipality
+        </h5>
+
+        <button type="button" id="close-icon-modal" class="close" data-dismiss="modal" aria-label="Close" (click)="cityModalClose()">
+          <span aria-hidden="true" style="      top: 10px;  right: 13px;">&times;</span>
+        </button>
+      </div>
+      <div class="detail-txtareatwo" style="padding: 0px 10px 0px 0px;">
+        <div class="bdp_email up-add">
+          <div class="row">
+            <div class="col-12">
+              <div class="form-group">
+                <select #cityModalCloseref style="width: 100%;
+            height: 50px;
+            padding: 0px 20px;
+            font-size: 14px;" (change)="selectCity($event.target.value);" >
+                  <option value='' selected hidden>Select</option>
+                  <ng-container *ngFor="let city of cityList" (click)="getcityobj(city)">
+                    <option [value]="city?.id" >
+                      {{city?.city}}
+                    </option>
+                  </ng-container>
+                </select>
+                <span><i class="fa fa-angle-down drop-down-arrow" aria-hidden="true"></i></span>
+              </div>
+              <span data-target="#permit" data-toggle="modal" #permitModal></span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-btn-decripatn">
+          <button class="cancle_button" data-dismiss="modal" (click)="cityModalClose()">Close</button>
+
+          <button class="save_button"
+            (click)="onClickOkayGotIt()">Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" role="dialog" id="doc_modal" #doc_modal>
+  <div class="modal-dialog detailed-edit" style="max-width: 704px;">
+    <div class="modal-content border-0">
+      <div class="modal-header ml-0">
+        <h5 class="modal-title txtepd pb-2">Documents you will need to upload
+        </h5>
+        <button type="button" id="close-icon-modal" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="detail-txtareatwo pt-0">
+        <div class="bdp_email mt-0">
+          <div class="row">
+            <div class="col-12">
+              <div class="documentTXt-link">
+                <p>Required documents</p>
+                <ul>
+                  <li *ngFor="let essentialDocs of settingsConfig?.documents?.essential; let i=index;">{{essentialDocs}}
+                    <!-- (click)="downloadOwnerConsentSample()" -->
+                    <a *ngIf="i==8" class="cursor ml-2" style="color: #01893E;"
+                     >Sample <i class="fa fa-download" aria-hidden="true"></i>
+                    </a>
+                  </li>
+                </ul>
+                <p>For bonus points</p>
+                <ul>
+                  <li *ngFor="let bonusDocs of settingsConfig?.documents?.bonusPoints">{{bonusDocs}}</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-btn-decripatn" style="float: right;">
+          <button type="submit" class="gotIt-txt cursor" (click)="onClickOkayGotIt()"
+            style="background-color: white;">Okay Got it</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Modal Permit -->
+<div class="modal overviewTbl fade what-doc" id="permit" data-backdrop="static" data-keyboard="false"  style="z-index: 1050;">
+  <div class="modal-dialog" role="document" style="max-width: 750px;">
+  <div class="modal-content text-addpopup">
+  <div class="modal-header border-0 ">
+
+  <button type="button" class="close border-0" data-dismiss="modal"   aria-label="Close" id="cBtn-modal"  >
+  <span aria-hidden="true"><img src="assets/images/close-circle.png" alt=""></span>
+  </button>
+  </div>
+
+  <div class="row  will-neddd">
+  <div class="col-12">
+    <p class="overview3">What is required to begin an application</p>
+  <p class="overview4"> You will not able to begin a application without the following:</p>
+  </div>
+  </div>
+  <div class="row">
+  <div class="col-10 p-0 blockSpan">
+
+<div class="liststyle">
+  <ul>
+    <li>NJ Business Registration Certificate
+      <p>A Business Registration Certificate is proof of valid business registration with the New Jersey Division of Revenue. To register for a NJBRC go to <a href="https://www.nj.gov/treasury/revenue/busregcert.shtml" target="_blank"> Register for NJBRC</a></p>
+    </li>
+    <li>Federal Tax Identification
+      <p>A Federal Tax Identification Number is also known as an Employer Identification Number (EIN), and is used to identify a business entity. Generally, businesses need an EIN. You may apply for an EIN in various ways, and now you may apply online. <a href="https://www.irs.gov/individuals/international-taxpayers/taxpayer-identification-numbers-tin" target="_blank">Apply for EIN </a></p>
+    </li>
+  </ul>
+  <p class="overview4 mb-5 mt-4">If you do not have a NJ Business Registration or a Federal Tax Identification Number, please obtain those prior to attempting to file a business license application.</p>
+</div>
+
+
+  <!-- <div class="table-permit mt-2">
+  <table class="table table-bordered ">
+  <thead>
+
+  </thead>
+  <tbody>
+
+
+
+
+
+      <tr>
+        <td class="bold-txt">
+          NJ Business Registration Certificate
+         </td>
+        <td>Document </td>
+        <td  class="max-width-p">
+          A Business Registration Certificate is proof of valid business registration with the New Jersey Division of Revenue. To register for a NJBRC go to
+
+          <a  href="https://www.nj.gov/treasury/revenue/busregcert.shtml" style="    color: #13BCDC;
+          text-decoration: underline;
+        " target="_blank">Register for NJBRC</a>
+
+
+
+        </td>
+        </tr>
+
+        <tr>
+          <td class="bold-txt">
+            Federal Tax Identification
+           </td>
+          <td>Document </td>
+          <td>
+            A Federal Tax Identification Number is also known as an Employer Identification Number (EIN), and is used to identify a business entity. Generally, businesses need an EIN. You may apply for an EIN in various ways, and now you may apply online.
+            <a  href="https://www.irs.gov/individuals/international-taxpayers/taxpayer-identification-numbers-tin" style="color: #13BCDC;
+          text-decoration: underline;
+        " target="_blank">Apply for EIN</a>
+          </td>
+          </tr>
+
+
+
+
+
+
+
+
+  </tbody>
+  </table>
+  </div> -->
+  </div>
+
+<div class="col-md-2 position-relative">
+  <div class="modal-btn-decripatn" style="position: absolute;
+  bottom: 0;
+  right: 20px;">
+    <button style="color: #fff; background:#01893E ;" class="cancle_button" data-dismiss="modal">ok</button>
+  </div>
+</div>
+</div>
+  <!-- </div> -->
+
+  </div>
+  </div>
+</div>

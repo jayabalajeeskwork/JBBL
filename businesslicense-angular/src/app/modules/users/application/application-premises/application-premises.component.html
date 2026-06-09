@@ -1,0 +1,184 @@
+<div class="tab-pane" id="pills-Project" role="tabpanel" aria-labelledby="pills-Project-tab">
+  <div class="what-bg border-bottom-0">
+      <div class="job-location-Hd">
+          <h3>Premises Details
+              <span>Please provide the following details about your project.</span>
+          </h3>
+      </div>
+      <form [formGroup]="premisesForm" autocomplete="off">
+      <div class="cd-box">
+          <div class="container p-0">
+              <!-- <div class="row">
+                  <div class="col-6">
+                      <div class="property">
+                              <div class="form-group">
+                                  <label class="lableFire" for="is-property-owner">Is the applicant the same as the property owner?
+                                  </label>
+                                  <select id="is-property-owner" formControlName="is_property_owner" (change)="checkPropertyOwnerApplicant($event)">
+                                    <option value='' selected hidden>Select</option>
+                                    <option *ngFor="let type of settingConfig?.premises?.samePropertyOwner" [value]="type?.value">{{type?.key}}</option>
+
+                                  </select>
+                                  <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                              </div>
+
+                              <div *ngIf="premisesForm['controls'].is_property_owner.dirty || premisesForm['controls'].is_property_owner.touched || (premisesForm['controls'].is_property_owner.invalid && isSubmit)" class="form-error">
+                                <span *ngIf="premisesForm['controls'].is_property_owner.errors?.required">
+                                  Please select an option
+                                </span>
+                              </div>
+                      </div>
+                  </div>
+              </div> -->
+              <div class="bdp_email loction-adInput mt-5">
+                  <div class="row">
+                      <div class="col-6">
+                              <div class="form-group">
+                                  <input type="text" id="namProject" class="form-control" required="" formControlName="property_owner">
+                                  <label class="form-control-placeholder" for="namProject"> Property Owner</label>
+                              </div>
+                              <div *ngIf="premisesForm['controls'].property_owner.dirty || premisesForm['controls'].property_owner.touched || (premisesForm['controls'].property_owner.invalid && isSubmit)" class="form-error">
+                                <span *ngIf="premisesForm['controls'].property_owner.errors?.required">
+                                  Please enter property owner
+                                </span>
+                              </div>
+                          </div>
+                          <div class="col-6">
+                              <div class="form-group">
+                                  <input type="text" id="namProject1" class="form-control" required="" formControlName="full_address">
+                                  <label class="form-control-placeholder" for="namProject1"> Full Address</label>
+                              </div>
+                              <div *ngIf="premisesForm['controls'].full_address.dirty || premisesForm['controls'].full_address.touched || (premisesForm['controls'].full_address.invalid && isSubmit)" class="form-error">
+                                <span *ngIf="premisesForm['controls'].full_address.errors?.required">
+                                  Please enter full address
+                                </span>
+                              </div>
+                          </div>
+                      </div>
+              </div>
+              <div class="bdp_email loction-adInput mt-5">
+                  <div class="row">
+                      <div class="col-6">
+
+                              <div class="form-group">
+                                  <input type="text" id="namProject2" class="form-control" required="" formControlName="email">
+                                  <label class="form-control-placeholder" for="namProject2"> Email</label>
+                              </div>
+                              <div *ngIf="premisesForm['controls'].email.dirty || premisesForm['controls'].email.touched || (premisesForm['controls'].email.invalid && isSubmit)" class="form-error">
+                                <span *ngIf="premisesForm['controls'].email.errors?.required">
+                                  Please enter email
+                                </span>
+                                <span *ngIf="premisesForm['controls'].email.errors?.email">
+                                  Please enter valid email
+                                </span>
+                              </div>
+                          </div>
+                          <div class="col-6">
+                              <div class="form-group">
+                                  <input type="text" id="namProject3" class="form-control" required="" formControlName="phone" appFormatPhoneNumber [preValue]="premisesForm.value.phone" maxlength="14">
+                                  <label class="form-control-placeholder" for="namProject3"> Phone Number</label>
+                              </div>
+                              <div *ngIf="premisesForm['controls'].phone.dirty || premisesForm['controls'].phone.touched || (premisesForm['controls'].phone.invalid && isSubmit)" class="form-error">
+                                <span *ngIf="premisesForm['controls'].phone.errors?.required">
+                                  Please enter phone number
+                                </span>
+                                <span *ngIf="premisesForm['controls'].phone.errors?.minlength">
+                                  Please enter 10 digit phone number
+                                </span>
+                                <span *ngIf="premisesForm['controls'].phone.errors?.maxlength">
+                                  Please enter 10 digit phone number
+                                </span>
+                              </div>
+                          </div>
+                      </div>
+              </div>
+          </div>
+      </div>
+      <div class="row">
+          <div class="col-6 p-Id" style="margin-top:40px">
+
+            <p class="lease_c">Lease/Proof of Ownership
+              <span class="dropdown-sbi" style="min-width: 250px;"><i aria-hidden="true" class="fa fa-info-circle dropbtn-sbi"></i>
+                <div class="dropdown-content-sbi">
+                  <p class="tenantTxt">If you a tenant, upload a copy of your lease. If you are the property owner upload a document the proves ownership of the property. </p>
+                  <a style="padding-top: 0px !important;">www.njsbi.com</a>
+                </div>
+              </span>
+
+            </p>
+            <ng-container *ngIf="isDoc">
+              <div class="upload-file-verifcaction mt-0">
+                  <div *ngIf="!premisesForm.controls.premises_lease.value" class="brose-file">
+                  <h3>
+                      <img src="assets/images/file-upload.svg" alt="" style="margin-top: 10px;">
+                     <span> Upload your document</span>
+                  </h3>
+                      <input class="cursor" #fileInput2 type="file" (click)="fileInput2.value = null" value="" (change)="uploadFiles($event, 1)" accept="image/png, image/jpeg, image/jpg, .pdf, .doc">
+                  </div>
+                </div>
+                <div *ngIf="propertyLeaseDoc || premisesForm.controls.premises_lease.value" class="imgboxSize">
+                  <span [ngClass]="{'cursor': currentApplication?.response?.cn_premises_detail?.premises_lease && (currentApplication?.response?.cn_premises_detail?.premises_lease == premisesForm.controls?.premises_lease?.value)}" (click)="openUplodedFile(premisesForm.controls.premises_lease.value, 1)">{{propertyLeaseDoc?.name ? propertyLeaseDoc?.name : premisesForm.controls.premises_lease.value}}</span>
+                  <img src="assets/images/close_gray.svg" alt="clear" (click)="removeUploadedFile(1);">
+                </div>
+                <div *ngIf="isSubmit && (!premisesForm.controls.premises_lease.value)" class="form-error">
+                  <span>Please upload property/lease document</span>
+                </div>
+            </ng-container>
+            <ng-container  *ngFor="let item of currentApplication?.response?.application_document">
+              <div *ngIf="item?.document_type == 5" class="imgboxSize">
+                <span>{{item?.document}}</span>
+                <img src="assets/images/close_gray.svg" alt="clear" (click)="deleteDocument(item?.id,1);">
+              </div>
+            </ng-container>
+
+          </div>
+           <div class="col-6 p-Id" style="margin-top:30px">
+            <p class="lease_c" style="margin-top: 10px;">Certificate Of Occupancy</p>
+            <ng-container *ngIf="isDoc1">
+              <div class="upload-file-verifcaction mt-0">
+                  <div *ngIf="!premisesForm.controls.premises_certificate_of_occupancy.value" class="brose-file">
+                  <h3>
+                      <img src="assets/images/file-upload.svg" alt="" style="margin-top: 10px;">
+                     <span> Upload your document</span>
+                  </h3>
+                      <input class="cursor" #fileInput4 type="file" (click)="fileInput4.value = null" value="" (change)="uploadFiles($event, 2)" accept="image/png, image/jpeg, image/jpg, .pdf, .doc">
+                  </div>
+                </div>
+                <div *ngIf="premisesForm.controls.premises_certificate_of_occupancy.value" class="imgboxSize">
+                  <span  (click)="openUplodedFile(premisesForm.controls.premises_certificate_of_occupancy.value, 3)">{{premisesForm.controls.premises_certificate_of_occupancy.value}}</span>
+                  <img src="assets/images/close_gray.svg" alt="clear" (click)="removeUploadedFile(2);">
+                </div>
+                <div *ngIf="isSubmit && (!premisesForm.controls.premises_certificate_of_occupancy.value)" class="form-error">
+                  <span>Please upload premises certificate of occupancy</span>
+                </div>
+              </ng-container>
+              <!-- || checkPremisesDocs(item?.document_type)   -->
+              <ng-container  *ngFor="let item of currentApplication?.response?.application_document">
+                <div *ngIf="item?.document_type == 6" class="imgboxSize">
+                  <span>{{item?.document}}</span>
+                  <img src="assets/images/close_gray.svg" alt="clear" (click)="deleteDocument(item?.id,2);">
+                </div>
+              </ng-container>
+                <!-- <div *ngIf="isSubmit && (!premisesForm.controls.premises_certificate_of_occupancy.value)" class="form-error">
+                  <span>Please upload certificate of occupancy document</span>
+                </div> -->
+          </div>
+      </div>
+      </form>
+      <div class="btn-pre">
+          <button (click)="goToPrevious()">Previous</button>
+          <button class="continue" (click)="onClickContinue(2)">Continue</button>
+      </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+</div>

@@ -1,0 +1,470 @@
+<section>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12 admin_tabber">
+        <div class="work-loaction-tab">
+          <div class="row">
+
+            <div class="col-12">
+<!--
+                <div class="back-txt " style="margin-top: 100px;margin-bottom: 30px;">
+                  <div class="row">
+                    <div class="col-2">
+                      <h3>
+                        <span><img alt="" src="assets/images/left-arrow.svg"></span> Back</h3>
+                      </div>
+                    </div>
+                  </div> -->
+
+              <div class="tab-content" id="pills-tabContent">
+                <div class="tab-pane fade show active" id="pills-admin-Permit-loaction" role="tabpanel"
+                  aria-labelledby="pills-admin-Permit-loaction-tab">
+                  <section class="table-sec daily-sec">
+                    <div class="container-fluid">
+                      <div class="row">
+                        <div class="col-12">
+                          <div class="table-Box pl-0 pr-0 border-0 mt-0 pt-0">
+                            <div class="permit-index">
+                              <div class="row">
+                                <div class="col-8">
+                                  <div class="row">
+                                    <div class="col-1 pr-0 adminpermit_hd">
+                                      <div class="permit-Hd meter_index">
+                                        Index
+                                      </div>
+                                    </div>
+                                    <div class="col-5 filter-search">
+                                      <div class="header-input tbl-search-box">
+                                        <input type="text" placeholder="Search By Ref No, address"
+                                          (input)="searchApplication()" (keypress)="omit_number($event)" [(ngModel)]="searchString" />
+                                        <span><i class="fa fa-search" aria-hidden="true"></i></span>
+                                      </div>
+                                    </div>
+                                    <div class="col-6 filter-top dropdownfilter">
+
+                                      <button class="btn filter">
+                                        <span><img src="../assets/images/filter.svg" alt="" /></span>
+                                        Advance Search
+                                      </button>
+                                      <span class="clear-fillter-Btn">
+                                      <button (click)="resetSearch()">
+                                        Clear
+                                      </button>
+                                    </span>
+
+                                      <div class="dropdown-contentfilter">
+                                        <div class="close_grayIcon" id="closeButton">
+                                          <img src="assets/images/close.svg" alt="" />
+                                        </div>
+                                        <div class="container p-0">
+                                          <div class="row">
+                                            <div class="col-4">
+                                              <div class="filter-list">
+                                                <div class="
+                                                        nav
+                                                        flex-column
+                                                        nav-pills
+                                                      " id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                                                  <a class="nav-link active" id="v-pills-ads1-tab" data-toggle="pill"
+                                                    href="#v-pills-ads1" role="tab" aria-controls="v-pills-ads1"
+                                                    aria-selected="true">Submission Date</a>
+
+                                                  <a class="nav-link" id="v-pills-ads8-tab" data-toggle="pill"
+                                                    href="#v-pills-ads8" role="tab" aria-controls="v-pills-ads8"
+                                                    aria-selected="false">Status</a>
+
+                                                </div>
+                                              </div>
+                                            </div>
+                                            <div class="col-8">
+                                              <div class="advance-date-sec">
+                                                <div class="tab-content" id="v-pills-tabContent">
+                                                  <div style="    padding-right: 35px;" class="
+                                                          tab-pane
+                                                          fade
+                                                          show
+                                                          active
+                                                        " id="v-pills-ads1" role="tabpanel"
+                                                    aria-labelledby="v-pills-ads1-tab">
+                                                    <input style="width: 100% !important;" class="adwSearch" type="text" #test
+                                                      [minDate]="
+                                                        minDate
+                                                      " [maxDate]="
+                                                        maxDate
+                                                      " (bsValueChange)="
+                                                        handleDateRange(
+                                                          $event
+                                                        )
+                                                      " bsDaterangepicker [(ngModel)]="bsRangeValue" placeholder="Select Date" />
+                                                  </div>
+
+                                                  <div class=" draftCheck--box tab-pane fade" id="v-pills-ads8"
+                                                    role="tabpanel" aria-labelledby="v-pills-ads8-tab">
+                                                    <div class="
+                                                            decisionFilter-Hd
+                                                          ">
+                                                      <p class="
+                                                              hd-desion-check
+                                                            ">
+                                                        Status
+                                                      </p>
+                                                      <ng-container *ngFor="
+                                                          let item of settingsConfig?.application?.status; let i = index;
+                                                        ">
+                                                        <label class="
+                                                                  containerdision
+                                                                  mt-3
+                                                                " *ngIf="i != 1 && i != 2 && i != 8 && i != 5 && i != 6">
+                                                          {{ item?.key == 'Approved' ? 'Expired': item?.key  }}
+                                                          <input type="radio" (click)="
+                                                                    selectFilter(
+                                                                      $event,
+                                                                      'status',
+                                                                      item?.name
+                                                                    )
+                                                                  " [checked]="
+                                                                    searchFilter
+                                                                      ?.status[
+                                                                      item?.name
+                                                                    ]
+                                                                  " name="radio"/>
+                                                          <span class="
+                                                                    checkmarkdision
+                                                                  " style="border-radius: 14px;"></span>
+                                                        </label>
+                                                      </ng-container>
+
+
+                                                    </div>
+                                                  </div>
+
+                                                </div>
+                                              </div>
+                                            </div>
+                                          </div>
+
+                                          <div class="pipeline-border">
+                                            <div class="row">
+                                              <div class="col-12">
+                                                <div class="clearallapplyBtn">
+                                                  <button class="btnfltr mr-4" (click)="resetSearchFilter()">
+                                                    Clear All
+                                                  </button>
+                                                  <button class="btnaply btnfltr"  (click)="searchApplication() ">
+                                                    Apply
+                                                  </button>
+                                                </div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+
+                                    </div>
+
+                                  </div>
+                                </div>
+
+
+                              </div>
+                            </div>
+                            <div class="all_tabaadmin">
+                              <div class="col-12 tab-filter p-0" >
+                                <ul>
+                                  <li [ngClass]="{'styleCss':subActive == true}" (click)="permitType('all')">All</li>
+                                  <li [ngClass]="{'styleCss':activeNew == true}" (click)="permitType('new')">Submitted</li>
+                                  <li [ngClass]="{'styleCss':activeReview == true}" (click)="permitType('review')">Reviewed</li>
+                                  <!-- <ng-container *ngIf="== 2 || == 3">
+                                  <li [ngClass]="{'styleCss':activeInspect == true}" (click)="permitType('inspected')">Inspected</li>
+                                  </ng-container> -->
+                                  <li [ngClass]="{'styleCss':activeIssued == true}" (click)="permitType('issued')">Issued</li>
+                                  <li [ngClass]="{'styleCss':activeApproved == true}" (click)="permitType('expire')">Expired</li>
+                                  <li [ngClass]="{'styleCss':activeDenied == true}" (click)="permitType('denied')">Denied</li>
+                                </ul>
+                                <div class="tabcontentClear"  (click)="permitType('all')"><span> x</span> Clear Filters</div>
+
+                                <button *ngIf="currentUser?.role == 2" style="margin: 0 0 0 auto;" class="gosummary" (click)="goToDasBoard()">
+                                  <i  aria-hidden="true" class="fa fa-bars"></i> &nbsp;   Dasboard
+                                </button>
+                                <ng-container *ngIf="currentUser?.role == 2">
+                                  <div class="ml-3 exportBtn" >
+                                    <div *ngIf="currentUser?.role == 2">
+                                    <div class="New-Project" data-toggle="modal" data-target="#uploadZipCode">
+                                      <button>
+                                        <span><i class="fa fa-upload" aria-hidden="true"></i></span>
+                                        Upload ZipCode
+                                      </button>
+                                    </div>
+                                    </div>
+                                  </div>
+                                <div class="ml-3 exportBtn" >
+                                  <div>
+                                  <div class="New-Project" data-toggle="modal" data-target="#confirmpasswordmodaladd">
+                                    <button (click)="uploadAddress()">
+                                      <span><i class="fa fa-upload" aria-hidden="true"></i></span>
+                                      Upload Address
+                                    </button>
+                                  </div>
+                                  </div>
+                                </div>
+                              </ng-container>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-12 filter_tbl">
+                                <div class="table-permit">
+                                  <table class="table table-bordered">
+                                    <thead>
+                                      <tr>
+                                        <th>Ref No</th>
+                                        <th>Address</th>
+                                        <th>Business Name</th>
+                                        <th>Sub Type</th>
+                                        <!-- <th>Location Type</th> -->
+
+                                        <!-- <th>Application Type</th> -->
+                                        <th>Status</th>
+                                        <th>Submitted</th>
+                                        <th>Issued</th>
+                                        <!-- <th>Payment Status</th> -->
+                                        <!-- <th style="
+                                        padding-left: 20px !important;
+                                        padding-right: 16px !important;
+                                    ">Action</th> -->
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      <tr *ngFor="
+                                            let application of applicationList
+                                              | paginate
+                                                : {
+                                                    itemsPerPage:
+                                                      pagination.limit,
+                                                    currentPage:
+                                                      pagination.page,
+                                                    totalItems:
+                                                      pagination.totalDocuments
+                                                  }
+                                          ">
+                                        <td (click)="
+                                              goToApplicationDetail(
+                                                application
+                                              )
+                                            " class="refTxt cursor">
+
+
+                                            <!-- <span class="container-ref">   -->
+                                                {{ application?.reference_number }}
+                                              <!-- <input type="checkbox">
+                                              <span class="checkmark"></span> -->
+                                              <!-- </span> -->
+
+
+                                        </td>
+                                        <td style="width: 260px;"  *ngIf="application?.location_type == 1">
+                                          {{  application?.airtport_address ? application?.airtport_address : ''   }}
+                                        </td>
+                                        <td style="width: 260px;" *ngIf="application?.location_type == 2">
+                                          {{ application.address  ? application.address : application?.google_address  ? application?.google_address : ''  }}
+                                        </td>
+
+                                        <td>{{application?.bl_business_description?.business_name || '_'}}</td>
+                                        <td style="width: 260px;">
+                                          <ng-container *ngFor="let  item of application?.bl_sub_type;let lastIndex = last ">
+                                              {{item?.sub_type?.name}}{{!lastIndex?',':'.'}} <span *ngIf="item?.calculated_unit">(Unit:{{item?.calculated_unit}})</span>
+                                          </ng-container>
+                                        </td>
+                                        <!-- <td>
+                                          {{
+                                          settingsConfig?.getKeysByName(
+                                          "location",
+                                          "locationType",
+                                          application?.location_type
+                                          )
+                                          }}
+                                        </td> -->
+                                        <!-- <td *ngIf="!application?.location_type">
+                                        _
+                                        </td> -->
+
+                                        <!-- <td>
+                                          {{application?.type ? settingsConfig?.getKeysByName('type',
+                                          'typeOfApplication', application?.type): '-'}}
+                                        </td>
+                                        <td>
+                                          {{application?.license_type_name || '_'}}
+                                        </td> -->
+
+                                        <!-- <td
+                                                                                      class="submited-Btn green-txt-2">
+                                                                                      <button>Issued</button></td> -->
+
+                                        <td class="submited-Btn" *ngIf="application.expireStatus == false"
+                                          [ngClass]="{'s_pending': application?.status == 4,'s_issued':application?.status == 7 , 's_approvd':application?.status == 5,   's_accepted': application?.status == 3 , 's_draft': application?.status == null || application?.status == 0 || application?.status == 1, 'light-green-txt-2': application?.status == 2,'denied':  application?.status == 6}">
+                                          <!--    blue-txt-2     = this is blue -->
+                                          <!--   orange-txt-2   =  this is Yellow -->
+                                          <button>
+                                            {{
+                                            settingsConfig?.getKeysByName(
+                                            "application",
+                                            "status",
+                                            application?.status
+                                            ) ==  'Issue Permit' ? 'Issued' :  settingsConfig?.getKeysByName(
+                                            "application",
+                                            "status",
+                                            application?.status
+                                            )
+                                            }}
+                                          </button>
+                                        </td>
+                                        <td *ngIf="application.expireStatus == true"
+                                        class="submited-Btn"
+                                          [ngClass]="{'expired':application.expireStatus}"
+                                        >
+                                          <button>
+                                            Expired
+                                          </button>
+                                        </td>
+                                        <td>
+                                          {{ application.submitted_date ? (application.submitted_date | date) : '-' }}
+                                        </td>
+                                        <td>
+                                          <!-- <span *ngIf="application?.bl_decision_details.length == 0">_</span> -->
+                                          <span>{{application?.issuedDate?.status == null  ? (application?.issuedDate?.final_decision_date | date : 'MM-dd-yyyy') : '_'  }}</span>
+                                          <span *ngIf="application?.issuedDate?.status == null && !application?.issuedDate?.final_decision_date">_</span>
+                                          <!-- <span>{{application?.issuedDate?.status == 1 ? '_' : '_'  }}</span> -->
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                  <div class="row">
+                                    <div *ngIf="applicationList?.length == 0" class="col-6">
+                                      <p class="tblShowing">Showing 0 entries</p>
+                                    </div>
+                                    <div *ngIf="applicationList?.length > 0" class="col-6">
+                                      <p class="tblShowing">
+                                        Showing
+                                        {{
+                                        pagination.page == 1
+                                        ? pagination.page
+                                        : (pagination.page - 1) *
+                                        pagination.limit +
+                                        1
+                                        }}
+                                        to
+                                        {{
+                                        pagination.page *
+                                        pagination.limit <= pagination.totalDocuments ? pagination.page *
+                                          pagination.limit : pagination.totalDocuments }} of {{
+                                          pagination.totalDocuments }} entries </p>
+                                    </div>
+                                    <div class="col-6 text-right">
+                                      <pagination-controls (pageChange)="paginate($event)"></pagination-controls>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Modal -->
+<div class="modal fade" id="confirmpasswordmodaladd" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered detailed-editadd">
+    <div class="modal-content border-0">
+      <div class="modal-header border-0">
+        <h5 class="modal-title txtepd">Upload Address In CSV file</h5>
+      </div>
+      <div class="detail-txtareatwo">
+        <div class="bdp_email up-add">
+          <div class="row">
+            <div class="col-12">
+              <div class="filedocumentBox">
+                <h3><img src="assets/images/file-upload.svg" /></h3>
+                <h4>your files to assets, or <span>browse</span></h4>
+                <input #fileInput type="file" (click)="fileInput.value = null" value="" (change)="selectFile($event)"
+                  accept=".csv" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p style="color: red">{{ errorMessage }}</p>
+        </div>
+        <div *ngIf="selectedFile" class="imgboxSize">
+          <span>{{selectedFile?.name}}</span>
+          <img src="assets/images/close_gray.svg" alt="clear" (click)="clearSelectedFile()">
+        </div>
+        <div class="modal-btn-decripatn">
+          <button data-dismiss="modal" aria-label="Close" class="cancle_button" (click)="clearSelectedFile()">
+            Cancel
+          </button>
+          <button class="save_button" [attr.data-dismiss]="hideModal ? 'modal' : ''" (click)="uploadAddressFile()">
+            Save
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- Modal Upload ZipCode -->
+
+    <div class="modal fade" id="uploadZipCode" #uploadZipCodes
+    aria-labelledby="staticBackdropLabel" aria-hidden="true" #uploadZip>
+    <div class="modal-dialog modal-dialog-centered detailed-editadd">
+      <div class="modal-content border-0">
+        <div class="modal-header border-0">
+          <h5 class="modal-title txtepd" style="padding-left: 20px;
+          line-height: 0;
+          padding-top: 23px;">Upload ZipCode In CSV file </h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+        </div>
+        <div class="detail-txtareatwo">
+          <div class="bdp_email up-add">
+          <div class="row">
+            <div class="col-12">
+          <div class="filedocumentBox">
+          <h3><img src="assets/images/file-upload.svg"> </h3>
+          <h4>Upload ZipCode File</h4>
+          <p class="browseButton_file" style="color: #01893E;">
+            Browse
+          </p>
+          <input #fileInput16 type="file" (click)="fileInput16.value = null" value="" (change)="selectFileZip($event)" accept=".csv">
+          </div>
+            </div>
+          </div>
+          <div>
+            <p style="color: red">{{ errorMessageZip }}</p>
+          </div>
+          </div>
+          <div *ngIf="ZipimageName" class="imgboxSize">
+          <span>{{ZipimageName}}</span>
+          <img src="assets/images/close_gray.svg" alt="clear" (click)="clearZip()">
+          </div>
+          <div class="modal-btn-decripatn">
+            <button class="cancle_button " data-dismiss="modal" aria-label="close" id="cBtn-modal-close" (click)="clearZip()">Cancel</button>
+            <button class="save_button" (click) ="uploadeZip()">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- end UploadZipCode -->

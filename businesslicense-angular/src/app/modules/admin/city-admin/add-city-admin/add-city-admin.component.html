@@ -1,0 +1,478 @@
+
+    <section class="bg-dashbord mt-5">
+      <div class="dash-back mt-4">
+      <div class="container p-0">
+          <div class="row">
+              <div class="col-12">
+                  <div class="back-txt m-0">
+                      <div class="row">
+                          <div class="col-12">
+                              <h3 (click)="navigateToCityAdmin()"><span><img src="assets/images/left-arrow.svg" alt=""></span> Back </h3>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+      </div>
+  </section>
+
+
+<section class="updateprofile pt-0">
+<div class="box-engrining-2">
+
+  <div class="applicant-details mt-5 mb-1">
+      <div class="job-location-Hd d-flex justify-content-between ">
+          <h3 style=" padding-bottom: 35px;" class="w-100">{{editAdmin ? 'Update City Admin' : 'Add New City Admin'}}</h3>
+         
+         <h4 class="b-bottom" data-toggle="modal" data-target="#confirmpasswordmodaladd"> 
+          <button >Upload Address</button>
+        </h4>
+       
+          <h6 class="activeswitch">
+              <span>Active</span>
+              <label class="switchs">
+              <input type="checkbox" [(ngModel)]="isActive">
+              <span class="slides rounds"></span>
+            </label>
+          </h6>
+      </div>
+
+      <div class="emailsnote mt-5">
+        <ul class="nav nav-pills border-0" id="pills-tab" role="tablist">
+
+          <!-- <li class="nav-item cursor" role="presentation" (click)="clickedTab(2)">
+            <a [ngClass]="{'active': !adminDetails && addTypeAndFeeForCity}" >BusinessLicense Fee</a>
+          </li> -->
+
+        </ul>
+        <div >
+          <div *ngIf="adminDetails && !addTypeAndFeeForCity" >
+
+      <div class="app-details">
+          <div class="container p-0">
+            <form [formGroup]="cityAdminForm" autocomplete="off">
+              <div class="row">
+                  <div class="col-6">
+                      <div class="bdp_email loction-adInput">
+                          <div class="row">
+                              <div class="col-12 ">
+                                  <div class="form-group">
+                                      <input type="text" id="ans1" class="form-control" required="" formControlName="first_name">
+                                      <label class="form-control-placeholder" for="ans1">Admin First Name</label>
+                                  </div>
+                                  <div *ngIf="cityAdminForm['controls'].first_name.dirty || cityAdminForm['controls'].first_name.touched || (cityAdminForm['controls'].first_name.invalid && isSubmit)" class="form-error">
+                                    <span *ngIf="cityAdminForm['controls'].first_name.errors?.required">
+                                      Please enter first name
+                                    </span>
+                                    <span *ngIf="cityAdminForm['controls'].first_name.errors?.minlength">
+                                      Please enter at least 3 characters
+                                    </span>
+                                    <span *ngIf="cityAdminForm['controls'].first_name.errors?.maxlength">
+                                      Please enter at most 20 characters
+                                    </span>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+
+                  </div>
+                  <div class="col-6">
+                      <div class="bdp_email loction-adInput">
+                          <div class="row">
+                              <div class="col-12 ">
+                                  <div class="form-group">
+                                      <input type="text" id="ans2" class="form-control" required="" formControlName="last_name">
+                                      <label class="form-control-placeholder" for="ans2">Admin Last Name</label>
+                                  </div>
+                                  <div *ngIf="cityAdminForm['controls'].last_name.dirty || cityAdminForm['controls'].last_name.touched || (cityAdminForm['controls'].last_name.invalid && isSubmit)" class="form-error">
+                                    <span *ngIf="cityAdminForm['controls'].last_name.errors?.required">
+                                      Please enter last name
+                                    </span>
+                                    <span *ngIf="cityAdminForm['controls'].last_name.errors?.minlength">
+                                      Please enter at least 3 characters
+                                    </span>
+                                    <span *ngIf="cityAdminForm['controls'].last_name.errors?.maxlength">
+                                      Please enter at most 20 characters
+                                    </span>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="bussiness-input">
+                  <div class="row">
+                      <div class="col-6">
+                          <div class="bdp_email loction-adInput">
+                              <div class="row">
+                                  <div class="col-12 ">
+                                      <div class="form-group">
+                                        <label style="position: absolute; background: #fff; top: -12px;
+                                            left: 22px;padding: 0px 3px;
+                                            font-size: 18px;
+                                            ">Email</label>
+                                          <input style="background: none;" type="text" id="ans3" class="form-control" required="" formControlName="email" [attr.readonly]="editAdmin ? true : null">
+
+                                      </div>
+                                      <div *ngIf="cityAdminForm['controls'].email.dirty || cityAdminForm['controls'].email.touched || (cityAdminForm['controls'].email.invalid && isSubmit)" class="form-error">
+                                        <span *ngIf="cityAdminForm['controls'].email.errors?.required">
+                                          Please enter email
+                                        </span>
+                                        <span *ngIf="cityAdminForm['controls'].email.errors?.email">
+                                          Please enter valid email
+                                        </span>
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                      <div class="col-6">
+                          <div class="bdp_email loction-adInput">
+                              <div class="row">
+                                  <div class="col-12 ">
+                                      <div class="form-group">
+                                          <input type="text" id="ans4" class="form-control" required="" formControlName="city">
+                                          <label class="form-control-placeholder" for="ans4">City Name</label>
+                                      </div>
+                                      <div *ngIf="cityAdminForm['controls'].city.dirty || cityAdminForm['controls'].city.touched || (cityAdminForm['controls'].city.invalid && isSubmit)" class="form-error">
+                                        <span *ngIf="cityAdminForm['controls'].city.errors?.required">
+                                          Please enter city name
+                                        </span>
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="bussiness-input">
+                  <div class="row">
+                      <div class="col-6">
+                          <div class="bdp_email loction-adInput">
+                              <div class="row">
+                                  <div class="col-12 ">
+                                      <div class="form-group">
+                                          <input type="text" id="ans5" class="form-control" required="" formControlName="stripe_id">
+                                          <label class="form-control-placeholder" for="ans5">Stripe Account Id</label>
+                                      </div>
+                                      <div *ngIf="cityAdminForm['controls'].stripe_id.dirty || cityAdminForm['controls'].stripe_id.touched || (cityAdminForm['controls'].stripe_id.invalid && isSubmit)" class="form-error">
+                                        <span *ngIf="cityAdminForm['controls'].stripe_id.errors?.required">
+                                          Please enter stripe account id
+                                        </span>
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="bdp_email loction-adInput">
+                            <div class="row">
+                                <div class="col-12 ">
+                                    <div class="form-group">
+                                        <input type="text" id="ans6" class="form-control" required="" formControlName="mayor_name">
+                                        <label class="form-control-placeholder" for="ans6">Mayor Name</label>
+                                    </div>
+                                    <div *ngIf="cityAdminForm['controls'].mayor_name.dirty || cityAdminForm['controls'].mayor_name.touched || (cityAdminForm['controls'].mayor_name.invalid && isSubmit)" class="form-error">
+                                      <span *ngIf="cityAdminForm['controls'].mayor_name.errors?.required">
+                                        Please enter mayor's name
+                                      </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                  </div>
+              </div>
+
+              <div class="bussiness-input">
+                <div class="row">
+                    <div class="col-6">
+                        <div class="bdp_email loction-adInput">
+                            <div class="row">
+                                <div class="col-12 ">
+                                    <div class="form-group">
+                                        <input type="text" id="ans5" class="form-control" formControlName="zoning_map_link">
+                                        <label class="form-control-placeholder" for="ans5">Zoning Map Link</label>
+                                    </div>
+                                    <!-- <div *ngIf="cityAdminForm['controls'].zoning_map_ink.dirty || cityAdminForm['controls'].zoning_map_ink.touched || (cityAdminForm['controls'].zoning_map_ink.invalid && isSubmit)" class="form-error">
+                                      <span *ngIf="cityAdminForm['controls'].zoning_map_ink.errors?.required">
+                                        Please enter zoning map link
+                                      </span>
+                                    </div> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="bdp_email loction-adInput">
+                          <div class="row">
+                              <div class="col-12 ">
+                                  <div class="form-group">
+                                      <input type="text" id="google-address" appGoogleAddress 
+                                      (onSelect)="googleAddress($event);" 
+                                      
+                                      class="form-control" 
+                                      required="" formControlName="airport_address">
+                                      <!-- <label class="form-control-placeholder" for="ans12">airtport address</label> -->
+                                  </div>
+                                  <div *ngIf="cityAdminForm['controls'].airport_address.dirty || cityAdminForm['controls'].airport_address.touched || (cityAdminForm['controls'].airport_address.invalid && isSubmit)" class="form-error">
+                                    <span *ngIf="cityAdminForm['controls'].airport_address.errors?.required">
+                                      Please select airport Address
+                                    </span>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+
+                </div>
+            </div>
+
+            <!-- <div class="bussiness-input">
+              <div class="row">
+                  <div class="col-12 p-Id" style="margin-top: -45px;">
+
+                    <div class="upload-file-verifcaction">
+                        <p class="lease_c">Upload Approval Signature</p>
+                        <div *ngIf="!cityAdminForm.controls.apporaval_signature.value" class="brose-file">
+                        <h3>
+                            <img src="assets/images/file-upload.svg" alt="" style="margin-top: 10px;">
+                           <span> Upload your document</span>
+
+                        </h3>
+
+                        <input class="cursor" #fileInput91011 type="file" (click)="fileInput91011.value = null" value="" (change)="uploadFiles($event, 1)" accept="image/png, image/jpeg, image/jpg, .pdf, .doc">
+                      </div>
+                  </div>
+                  <div *ngIf="apporaval_signature || cityAdminForm.controls.apporaval_signature.value" class="imgboxSize" style="margin-top: 0px;">
+                    <span [ngClass]="{'cursor' : editAdmin?.apporaval_signature && (editAdmin?.apporaval_signature == cityAdminForm.controls.apporaval_signature?.value)}" (click)="openUplodedFile(cityAdminForm.controls.apporaval_signature.value, 1)">{{cityAdminForm.controls.apporaval_signature.value}}</span>
+                    <img src="assets/images/close_gray.svg" alt="clear" (click)="removeFiles(1);">
+                  </div>
+
+                </div>
+              </div>
+          </div> -->
+
+
+
+              <div class="btn-pre">
+                <button class="continue mr-0 invite-btn" (click)="onClickSubmit()">Submit</button>
+              </div>
+            </form>
+          </div>
+      </div>
+    </div>
+    <div *ngIf="(!adminDetails) && addTypeAndFeeForCity">
+
+      <div class="expiration-date-box expiration-date-email">
+
+<div data-toggle="modal" data-target="#addType" class="btnType_tbl" style="color: #01893e;
+border: 1px solid #01893e;
+width: fit-content;
+float: right;
+font-size: 16px;
+border-radius: 4px; padding: 10px 18px;
+margin-bottom: 16px;
+cursor: pointer;" id="addTypeBtn" #addTypeBtn (click)="addTypeBtnClicked();">
+Add License Type
+</div>
+
+        <div class="plan-examiner-box ">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>License Type</th>
+                <th>Fee</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let license of licenseList">
+                <td>{{settingConfig?.getKeysByName('type', 'typeOfApplication', license?.license_type)}}</td>
+                <td>{{license?.fee_name}}</td>
+                <td>{{license?.amount | currency : 'USD' : 'symbol'}}</td>
+                <td>
+                  <div class="dropdown_act">
+                    <h6><i class="fa fa-angle-down" aria-hidden="true"></i></h6>
+                    <div class="dropdown-content-void">
+                      <a class="cursor" data-toggle="modal" data-target="#addType" (click)="editLicenseType(license)"> <span>
+                        <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+                      </span> Edit</a>
+
+                      <a class="cursor" (click)="deleteLicenseType(license)"> <span> <img src="assets/images/d3.svg"> </span> Delete</a>
+
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</div>
+
+  </div>
+
+</div>
+</section>
+
+
+      <!-- Modal -->
+      <div class="modal fade" id="confirmpasswordmodaladd"
+      aria-labelledby="staticBackdropLabel" aria-hidden="true" #addressupl>
+      <div class="modal-dialog modal-dialog-centered detailed-editadd">
+        <div class="modal-content border-0">
+          <div class="modal-header border-0">
+            <h5 class="modal-title txtepd" style="padding-left: 20px;
+            line-height: 0;
+            padding-top: 23px;">Upload</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+          </div>
+          <div class="detail-txtareatwo">
+            <div class="bdp_email up-add">
+            <div class="row">
+              <div class="col-12">
+            <div class="filedocumentBox">
+            <h3><img src="assets/images/file-upload.svg"> </h3>
+            <h4>Upload your license copy for verification</h4>
+            <p class="browseButton_file" style="color: #01893E;">
+              Browse
+            </p>
+            <input #fileInput13 type="file" (click)="fileInput13.value = null" value="" (change)="selectFile($event)" accept=".csv">
+
+            </div>
+              </div>
+            </div>
+            </div>
+
+<div *ngIf="imageName" class="imgboxSize">
+  <span>{{imageName}}</span>
+  <img src="assets/images/close_gray.svg" alt="clear" (click)="clear()">
+</div>
+
+            <div class="modal-btn-decripatn">
+              <button class="cancle_button " data-dismiss="modal" aria-label="close" id="cBtn-modal-close" (click)="clear()">Cancel</button>
+              <button class="save_button" (click) ="addressUpload()">Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="addType" #addType>
+<div class="modal-dialog popup-dumpstar-2" role="document">
+  <div class="modal-content text-addpopup">
+    <div class="modal-header p-0 pb-2 ">
+      <h5>Add License Type & Fee</h5>
+      <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="container p-0">
+      <div class="col-12 p-0 yl-mtop">
+        <div class="bdp_email up-add mt-0">
+        <form [formGroup]="addLicenseWithFeeForm" autocomplete="off">
+          <div class="row">
+            <div class="col-12 ">
+              <div class=" admin-add-insurance  m-0">
+
+                  <div class="form-group">
+                    <label>Type</label>
+                    <select formControlName="license_type">
+                      <option value="" selected hidden>Select</option>
+                      <ng-container *ngFor="let type of settingConfig?.type?.typeOfApplication; let i = index;">
+                        <option *ngIf="i != 2" [value]="type?.value" style="font-weight: 900;">{{type?.key}}</option>
+                      </ng-container>
+                    </select>
+                    <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                  </div>
+
+              </div>
+              <div *ngIf="addLicenseWithFeeForm['controls'].license_type.dirty || addLicenseWithFeeForm['controls'].license_type.touched || (addLicenseWithFeeForm['controls'].license_type.invalid && isSubmitLicense)" class="form-error">
+                <span *ngIf="addLicenseWithFeeForm['controls'].license_type.errors?.required">
+                  Please select application type
+                </span>
+
+              </div>
+            </div>
+          </div>
+
+
+
+          <div class="row">
+            <div class="col-12 ">
+              <div class="admin-add-insurance-input">
+
+                  <div class="form-group">
+                    <input type="text" id="exp01" class="form-control" required="" formControlName="fee_name">
+                    <label class="form-control-placeholder" for="exp01">License Name</label>
+
+                  </div>
+
+
+              </div>
+              <div *ngIf="addLicenseWithFeeForm['controls'].fee_name.dirty || addLicenseWithFeeForm['controls'].fee_name.touched || (addLicenseWithFeeForm['controls'].fee_name.invalid && isSubmitLicense)" class="form-error">
+                <span *ngIf="addLicenseWithFeeForm['controls'].fee_name.errors?.required">
+                  Please enter license name
+                </span>
+
+              </div>
+            </div>
+          </div>
+
+
+          <div class="row">
+            <div class="col-12 ">
+              <div class="admin-add-insurance-input">
+
+                  <div class="form-group">
+                    <input type="text" id="exp02" class="form-control" required="" formControlName="amount" appOnlyNumber (focus)="addDollarSign()" (blur)="addDollarSign()">
+                    <label class="form-control-placeholder" for="exp02">Fee</label>
+                      <i *ngIf="feeInputFocused" style="position: absolute; top: 15px; left: 10px; color: #887e7e;" class="fa fa-usd" aria-hidden="true"></i>
+
+
+
+                  </div>
+
+
+              </div>
+              <div *ngIf="addLicenseWithFeeForm['controls'].amount.dirty || addLicenseWithFeeForm['controls'].amount.touched || (addLicenseWithFeeForm['controls'].amount.invalid && isSubmitLicense)" class="form-error">
+                <span *ngIf="addLicenseWithFeeForm['controls'].amount.errors?.required">
+                  Please enter fee
+                </span>
+
+              </div>
+            </div>
+          </div>
+        </form>
+
+
+          <div class="btn-pre pop-Btn">
+            <button data-dismiss="modal" aria-label="Close" id="cBtn-modal-close">Cancel</button>
+            <button class="continue mr-0" (click)="addLicenseWithFee()">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

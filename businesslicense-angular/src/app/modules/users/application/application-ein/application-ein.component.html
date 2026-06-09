@@ -1,0 +1,863 @@
+<div class="container p-0">
+  <div class="row">
+
+
+
+
+    <div class="col-12">
+      <div class="table-Box" style="padding-top:10px ;">
+        <form [formGroup]="einForm">
+          <div class="row" style="display: none;">
+            <div class="col-12">
+              <div class="row">
+
+                <div class="col-12">
+
+                  <div class="header-input tbl-search-box">
+                    <div class="property">
+                      <h6 class="pb-3">
+                        Do you have a Federal Tax Identification Number?
+                      </h6>
+                      <div class="form-group">
+
+                        <select formControlName="is_fti_number">
+                          <option value='' selected hidden>Select</option>
+                          <option *ngFor="let item of setting_Config.ein.haveU" [value]="item?.value">{{item.key}}
+                          </option>
+                        </select>
+
+                        <div class="iconSelect-dropdown"> <i aria-hidden="true" class="fa fa-angle-down"></i></div>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="property" style="display: none;">
+
+            <div class="form-group">
+              <label>Do you have New Jersey Business Registration Certificate (NJBRC) ? </label>
+              <select formControlName="njbrc" (change)="selectNjbrc($event)">
+                <option value='' selected hidden>Select</option>
+                <option *ngFor="let item of setting_Config.business.haveU" [value]="item?.value">{{item.key}} </option>
+              </select>
+              <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+            </div>
+            <div
+              *ngIf="einForm['controls'].njbrc.dirty || einForm['controls'].njbrc.touched || (einForm['controls'].njbrc.invalid && isSubmit)"
+              class="form-error">
+              <span *ngIf="einForm['controls'].njbrc.errors?.required">
+                Please select njbrc
+              </span>
+              <span *ngIf="einForm['controls'].njbrc.errors?.minlength">
+                Please enter 10 digit njbrc
+              </span>
+              <span *ngIf="einForm['controls'].njbrc.errors?.maxlength">
+                Please enter 10 digit njbrc number
+              </span>
+            </div>
+
+            <p class="mt-1" *ngIf="einForm.controls.njbrc.value == 2">In order to apply for a business License you will
+              need a New Jersey Business Registration Certificate. You can <a style="    color: #0056b3;
+                    text-decoration: underline;
+                  "
+                href="https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online"
+                target="_blank">Request a NJBRC here.</a></p>
+          </div>
+          <div class="property" *ngIf="einForm.controls.njbrc.value == 1">
+            <div class="form-group">
+              <div class="einNumber2 pl-0 pb-1" style="font-weight: 600;
+              font-size: 20px;
+              padding-bottom: 10px !important;">  Trade Waste, Health, Fire Permits </div>
+              <div class="row">
+
+                <div class="einNumber2">  Let's associate your trade waste, health and fire permits</div>
+
+                  <small class="dropdown5" style="     top: 2px;   font-size: 16px;
+                  padding-left: 4px;">
+                    <i class="fa fa-question-circle" aria-hidden="true"></i>
+                     <div class="dropdown-content5">
+                      <p>If your business is located within the City of Newark, You need a <strong> Trade waste permit. </strong></p>
+                      <p><strong> Helath permit </strong>is required for all business that sell food and drinks.</p>
+                      <p>A <strong> fire permit</strong> is required for all public spaces.</p>
+                      <p>If you need to request any of these permits</p>
+                      <a class="txtBlue" (click)="redirectProject()" target="_blank">Click here</a>
+                     </div>
+                    </small>
+
+
+                <div class="einNumber mt-4">
+                  <p>
+                    Based on your login and EIN Number we found the below Trade waste, Health and Fire Permits. Click 'link' to associate with this business License.</p>
+                    <p (click)="isEin()" class="txtBlue"> Search by EIN.</p>
+                </div>
+                <div class="col-10">
+
+                  <div class="bdp_email loction-adInput position-relative" *ngIf="isEinClickBtn">
+
+                    <label>Federal Tax Identification Number </label>
+                    <div class="form-group">
+                      <input class="pl-5" type="text" (input)="getEinValue()" placeholder="*******" #myInput formControlName="ein"
+                        [attr.disabled]="isTrueSearch? true: null">
+                    </div>
+                    <div class="clearInput-Button">
+                      <button class="resetAssociateBtn" (click)="resetAssociate()">
+                        <img src="assets/images/close_gray.svg" alt="">
+                      </button>
+                    </div>
+
+                    <div
+                      *ngIf="einForm['controls'].ein.dirty || einForm['controls'].ein.touched || (einForm['controls'].ein.invalid && isSubmit)"
+                      class="form-error">
+                      <div *ngIf="einForm['controls'].ein.errors?.required">
+                        Please Enter EIN number
+                      </div>
+                    </div>
+
+                    <span id="searchIcon"><img src="assets/images/search-normal.png" alt=""></span>
+                    <div class="form-error text-right pt-2">
+                      <!-- <div *ngIf="einNubmerValidation">
+                        <img src="assets/images/Icon-record.png" alt="">      Record not Found / Upload Manually
+                            </div> -->
+                    </div>
+
+                  </div>
+
+                </div>
+                <!-- <div class="row"> -->
+                <div class="col-2 searc-align" *ngIf="isEinClickBtn">
+                  <div class="New-Project "> <button
+                      [ngClass]="{'disabled':!einForm.controls.ein.value,'disabled1':isTrues}"
+                      (click)=" isTrues ? '': searchEinNumber()"> Search</button>
+                  </div>
+
+                </div>
+                <!-- isTrue? -->
+
+              </div>
+
+              <!-- </div> -->
+            </div>
+          </div>
+
+          <div class="permit-index" *ngIf="einForm.controls.is_fti_number.value == 1">
+            <!-- <h6 style="margin-top:40px;padding-bottom: 20px;">Federal Tax Identification Number</h6> -->
+            <div class="row">
+              <div class="col-12">
+                <div class="row">
+                  <div class="col-7">
+                    <!-- <div class="header-input tbl-search-box">
+                            <input type="text" placeholder="Enter your Federal Tax Identification Number" formControlName="ein" [attr.disabled]="isTrueSearch? true: null">
+                            <span><i class="fa fa-search" aria-hidden="true"></i></span>
+                        </div> -->
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+
+          </div>
+        </form>
+
+        <div class="row">
+          <div class="col-12">
+            <div class="table-permit">
+              <ng-container
+                *ngIf="einListap_permits?.length > 0 || einListtw_permits?.length > 0 || einListcn_permits?.length > 0 || einListap_fire_permits?.length > 0 || einListap_health_permits?.length > 0 ">
+                <table class="table table-bordered " *ngIf="einForm.controls.is_fti_number.value == 1">
+                  <thead>
+                    <tr>
+                      <th>Permit type</th>
+                      <th>Permit number</th>
+                      <th>Status</th>
+                      <th>Expiration date</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item of einListap_permits; let i = index" [ngClass]="{'highlight': item?.active}"
+                      [ngClass]="{'highlight': ap_selectedIndexs.indexOf(i) == i}">
+                      <td>Alarm Permit</td>
+                      <td>{{item?.permit_number}}</td>
+                      <td>{{item?.application_decision_data?.length > 0 && item?.permitStatus == null ? setting_Config?.getKeysByName('alaramApplication', 'status', item?.status) : 'Pending'}}</td>
+                      <td>{{(item?.expiration_date | date : 'MM-dd-yyyy') || "_" }}</td>
+                      <td>
+                        <a (click)="addApPermit(item)" (click)="setRowAp(item)" *ngIf="item?.active == false"
+                          class="link-btn">Link</a>
+                        <a (click)="deleteAp(item)" *ngIf="item?.active == true" class="ignore-btn">Ignore</a>
+                        <!-- <span> <i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                                    <div class="dropdown-contentable">
+
+                                      <div class="triangle-left"></div>
+                                    </div> -->
+
+                      </td>
+                    </tr>
+                    <tr *ngFor="let item of einListtw_permits; let i = index" [ngClass]="{'highlight': item?.active}"
+                      [ngClass]="{'highlight': tw_selectedIndexs.indexOf(i) == i}">
+                      <td>TradeWaste Permit </td>
+                      <td>{{item?.permit_number}}</td>
+                      <td>{{item?.application_decision?.length > 0 && item?.permitStatus == null ?  setting_Config?.getKeysByName('twApplication', 'status', item?.status) : 'Pending'}}</td>
+                      <td>{{(item?.expiration_date | date : 'MM-dd-yyyy') || "_"}}</td>
+                      <td>
+                        <a (click)="addTwPermit(item)" (click)="setRowTw(item)" *ngIf="item?.active == false"
+                          class="link-btn">Link</a>
+                        <a (click)="deleteTw(item)" *ngIf="item?.active == true" class="ignore-btn">Ignore</a>
+                        <!-- <span> <i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                                  <div class="dropdown-contentable">
+
+                                    <div class="triangle-left"></div>
+                                  </div> -->
+                      </td>
+                    </tr>
+                    <tr *ngFor="let item of einListcn_permits; let i = index" [ngClass]="{'highlight': item?.active}">
+                      <td *ngIf="item?.expiration_date">Cannabis License Permit</td>
+                      <td *ngIf="item?.expiration_date">{{item?.permit_number || '_'}}</td>
+                      <td>{{item?.cn_decisions?.length > 0 && item?.permitStatus == null ?  setting_Config?.getKeysByName('cannbisApplication', 'status', item?.status) : 'Pending'}}</td>
+                      <td *ngIf="item?.expiration_date">{{(item?.expiration_date | date : 'MM-dd-yyyy') || "_" }}</td>
+                      <td *ngIf="item?.expiration_date">
+                        <a (click)="addCnPermit(item)" (click)="setRowCn(item)" *ngIf="item?.active == false"
+                          class="link-btn">Link</a>
+                        <a (click)="deleteCn(item,i)" *ngIf="item?.active == true" class="ignore-btn">Ignore</a>
+                        <!-- <span> <i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                                  <div class="dropdown-contentable">
+
+                                    <div class="triangle-left"></div>
+                                  </div> -->
+                      </td>
+                    </tr>
+                    <tr *ngFor="let item of einListap_fire_permits; let i = index"
+                      [ngClass]="{'highlight': item?.active}"
+                      [ngClass]="{'highlight': tw_selectedIndexs.indexOf(i) == i}">
+                      <td>Fire Permit</td>
+                      <td>{{item?.permit_number || '_'}}</td>
+                      <td>
+                        {{item?.application_decision?.length > 0 && item?.permitStatus == null ? setting_Config?.getKeysByName('twApplication', 'status', item?.status):'Pending'}}
+                      </td>
+                      <td>{{(item?.expiration_date | date : 'MM-dd-yyyy') || '_' }}</td>
+                      <td>
+                        <a (click)="addfirePermit(item)" (click)="setRowFire(item)" *ngIf="item?.active == false"
+                          class="link-btn">Link</a>
+                        <a (click)="deleteFire(item,i)" *ngIf="item?.active == true" class="ignore-btn">Ignore</a>
+                        <!-- <span> <i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                                  <div class="dropdown-contentable">
+
+                                    <div class="triangle-left"></div>
+                                  </div> -->
+                      </td>
+                    </tr>
+                    <tr *ngFor="let item of einListap_health_permits; let i = index"
+                      [ngClass]="{'highlight': item?.active}"
+                      [ngClass]="{'highlight': tw_selectedIndexs.indexOf(i) == i}">
+                      <td *ngIf="item?.expiration_date">Health Permit{{item?.permitStatus}}</td>
+                      <td *ngIf="item?.expiration_date">{{item?.permit_number || '_'}}</td>
+                      <td>{{item?.application_decision?.length > 0 && item?.permitStatus == null ? setting_Config?.getKeysByName('twApplication', 'status', item?.status) : 'Pending'}}</td>
+                      <td *ngIf="item?.expiration_date">{{(item?.expiration_date | date : 'MM-dd-yyyy') || "_" }}</td>
+                      <td *ngIf="item?.expiration_date">
+                        <a (click)="addHealthPermit(item)" (click)="setRowHealth(item)" *ngIf="item?.active == false"
+                          class="link-btn">Link</a>
+                        <a (click)="deleteHealth(item,i)" *ngIf="item?.active == true" class="ignore-btn">Ignore</a>
+                        <!-- <span> <i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                                  <div class="dropdown-contentable">
+
+                                    <div class="triangle-left"></div>
+                                  </div> -->
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </ng-container>
+
+
+              <div class="actBtn" id="lasttd">
+                <div class="row">
+                  <div class="col-12">
+                    <div class="table-permit">
+                      <div class="lblTxt">If you already have a Trade waste, health and fire permits and they are not listed above please upload them below.
+                      </div>
+                      <table class="table table-bordered">
+                        <thead>
+                          <tr>
+                            <th>Permit type</th>
+                            <th>Permit number</th>
+                            <th>Expiration date	</th>
+                            <th>Action</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr >
+                            <td >Fire Permit</td>
+                            <td >
+                              <span *ngFor="let item of firePermitNumber;let i = index;">
+                               <span *ngIf="i == 0 && item.title && item.title != 'null'"> {{item.title}}
+                              </span><span *ngIf="i == 0 && ( item.title == 'null' || item.title == null)">N/A</span></span>
+                              <span *ngIf="firePermitNumber.length == 0">N/A</span>
+                            </td>
+                              <td >
+                                <span *ngFor="let item of firePermitNumber;let i = index;">
+                                 <span *ngIf="i == 0 && item.expiration_date"> {{item.expiration_date | date :'MM-dd-yyyy'}}
+                                 </span>
+                                 <span *ngIf="i == 0 && (item.expiration_date == 'null' || item.expiration_date == null)">N/A</span>
+                                </span><span *ngIf="firePermitNumber.length == 0 ">N/A</span>
+                              </td>
+                            <td class="deleteview">
+                              <a (click)="patchPermitNumber()"
+                              data-target="#cityModal2" data-toggle="modal" #fireModal >Upload</a>
+                            <ng-container *ngFor="let doc  of einDocumentLists;let i = index;">
+                                <span class="viewClose" *ngIf="doc.type == 1">
+                                  <a>
+                                    <span (click)="openDocument(doc.document)" >View</span>
+                                  </a>
+                                  <small>
+                                    <img (click)="deleteDocument(doc?.id)" src="assets/images/close_gray.svg" alt="">
+                                    </small>
+                                </span>
+                            </ng-container>
+                          </td>
+                          </tr>
+                          <tr>
+                            <td>TradeWaste Permit</td>
+                            <td >  <span *ngFor="let item of tradeWatePermitNumber;let i = index;">
+                              <span *ngIf="i == 0"> {{item.title}}</span>
+                              <span *ngIf="i == 0 && ( item.title == 'null' || item.title == null)">N/A</span>
+                             </span><span *ngIf="tradeWatePermitNumber.length == 0">N/A</span></td>
+                             <td >
+                              <span *ngFor="let item of tradeWatePermitNumber;let i = index;">
+                               <span *ngIf="i == 0 && item.expiration_date"> {{item.expiration_date | date :'MM-dd-yyyy'}}
+                               </span>
+                               <span *ngIf="i == 0 && (item.expiration_date == 'null' || item.expiration_date == null)">N/A</span>
+                              </span><span *ngIf="tradeWatePermitNumber.length == 0 ">N/A</span>
+                            </td>
+                            <td class="deleteview" >
+                            <a
+                              data-target="#cityModal3" data-toggle="modal" #tradewastModal (click)="patchPermitNumber()">Upload</a>
+                            <ng-container *ngFor="let doc  of einDocumentLists;let i = index;">
+                              <span class="viewClose" *ngIf="doc.type == 2">
+
+                              <a >
+                                <span (click)="openDocument(doc.document)">
+                                  View
+                                </span>
+                                </a>
+
+                                <small>
+                                  <img (click)="deleteDocument(doc?.id)" src="assets/images/close_gray.svg" alt="">
+                                </small>
+                           </span>
+                              </ng-container>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Health Permit</td>
+                            <td >  <span *ngFor="let item of healthPermitNumber;let i = index;">
+                              <span *ngIf="i == 0"> {{item.title}}
+                             </span>
+                             <span *ngIf="i == 0 && (item.title == 'null' || item.title == null)">N/A</span>
+                            </span><span *ngIf="healthPermitNumber.length == 0">N/A</span></td>
+                             <td >
+                              <span *ngFor="let item of healthPermitNumber;let i = index;">
+                               <span *ngIf="i == 0 && item.expiration_date"> {{item.expiration_date | date :'MM-dd-yyyy'}}
+                               </span>
+                               <span *ngIf="i == 0 && (item.expiration_date == 'null' || item.expiration_date == null)">N/A</span>
+                              </span><span *ngIf="healthPermitNumber.length == 0 ">N/A</span>
+                            </td>
+                            <td class="deleteview" >
+                              <a
+                              data-target="#cityModal4" data-toggle="modal" #healthModal (click)="patchPermitNumber()">Upload</a>
+                            <ng-container *ngFor="let doc  of einDocumentLists;let i = index;">
+                                <span class="viewClose" *ngIf="doc.type == 3">
+                                  <a>
+                                    <span (click)="openDocument(doc.document)" >View</span>
+                                  </a>
+                                  <small>
+                                    <img (click)="deleteDocument(doc?.id)" src="assets/images/close_gray.svg" alt="">
+                                    </small>
+                                </span>
+                            </ng-container>
+                          </td>
+                          </tr>
+                          <tr>
+                            <td>Alarm Permit</td>
+                            <td > <span *ngFor="let item of alaramPermitNumber;let i = index;">
+                              <span *ngIf="i == 0"> {{item.title}}</span>
+                              <span *ngIf="i == 0 && (item.expiration_date == 'null' || item.expiration_date == null)">N/A</span>
+                             </span><span *ngIf="alaramPermitNumber.length == 0">N/A</span></td>
+                             <td >
+                              <span *ngFor="let item of alaramPermitNumber;let i = index;">
+                               <span *ngIf="i == 0 && item.expiration_date"> {{item.expiration_date | date :'MM-dd-yyyy'}}
+                               </span>
+                               <span *ngIf="i == 0 && (item.expiration_date == 'null' || item.expiration_date == null)">N/A</span>
+                              </span><span *ngIf="alaramPermitNumber.length == 0 ">N/A</span>
+                            </td>
+                            <td class="deleteview" >
+                              <a
+                              data-target="#cityModal5" data-toggle="modal" #alaramModal (click)="patchPermitNumber()">Upload</a>
+                            <ng-container *ngFor="let doc  of einDocumentLists;let i = index;">
+                                <span class="viewClose" *ngIf="doc.type == 4">
+                                  <a>
+                                    <span (click)="openDocument(doc.document)" >View</span>
+                                  </a>
+                                  <small>
+                                    <img (click)="deleteDocument(doc?.id)" src="assets/images/close_gray.svg" alt="">
+                                    </small>
+                                </span>
+                            </ng-container>
+                          </td>
+                          </tr>
+                          <!-- <tr>
+                            <td>Cannabis Permit</td>
+                            <td ><span *ngFor="let item of cannbisPermitNumber;let i = index;">
+                              <span *ngIf="i == 0"> {{item.title}}</span>
+                             </span><span *ngIf="cannbisPermitNumber.length == 0">N/A</span></td>
+                            <td class="deleteview" >
+                              <a
+                              data-target="#cityModal6" data-toggle="modal" #cannbisModal>Upload</a>
+                            <ng-container *ngFor="let doc  of einDocumentLists;let i = index;">
+                                <span class="viewClose" *ngIf="doc.type == 5">
+                                  <a>
+                                    <span (click)="openDocument(doc.document)" >View</span>
+                                  </a>
+                                  <small>
+                                    <img (click)="deleteDocument(doc?.id)" src="assets/images/close_gray.svg" alt="">
+                                    </small>
+                                </span>
+                            </ng-container>
+                          </td>
+                          </tr> -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- *ngIf="einNubmerValidation" -->
+
+
+
+
+
+
+              <div class="btn-pre">
+                <button (click)="goToPrevious()">Previous</button>
+                <button class="continue" (click)="onClickContinue(2)" *ngIf="einForm.controls.is_fti_number.value == 1">
+                  Continue
+                </button>
+                <span data-target="#permit" data-toggle="modal" #permitModal></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <p class="pt-3" *ngIf="einForm.controls.is_fti_number.value == 2">
+    In order to continue you will need a Federal Tax Identification Number
+    <p>A Federal Tax Identification Number is also known as an Employer...</p> -->
+  <ng-container *ngIf="einNubmerValidation">
+    <!-- <p style="margin-top: 15px;">
+        There are no Trade Waste, Health, or Fire Permits associated with EIN number please fill application for these Permits
+        <a  style="    color: #0056b3;
+        text-decoration: underline;
+      " href="https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online" target="_blank">click here</a>
+      </p> -->
+    <!-- <p style="margin-top: 15px;">If you have a valid Trade Waste, Health, or Fire Permit that are not listed here you can <span class="blue-underline" data-toggle="modal" data-target="#license-admin2">upload them manually</span></p> -->
+  </ng-container>
+
+
+</div>
+<!-- Modal Permit -->
+<div class="modal overviewTbl fade what-doc" id="permit" data-backdrop="static" data-keyboard="false"
+  style="z-index: 1050;">
+  <div class="modal-dialog" role="document" style="max-width: 750px;">
+    <div class="modal-content text-addpopup">
+      <div class="modal-header border-0 ">
+
+        <button type="button" class="close border-0" data-dismiss="modal" aria-label="Close" id="cBtn-modal">
+          <span aria-hidden="true"><img src="assets/images/close-circle.png" alt=""></span>
+        </button>
+      </div>
+
+      <div class="row  will-neddd">
+        <div class="col-12">
+          <p class="overview2 text-left">What is required to begain an application</p>
+
+          <p class="overview2"> You will not able to begain a application without the following:</p>
+        </div>
+      </div>
+      <div class="col-12 p-0 blockSpan">
+        <div class="table-permit mt-2">
+          <table class="table table-bordered ">
+            <thead>
+
+            </thead>
+            <tbody>
+
+
+
+
+
+              <tr>
+                <td class="bold-txt">
+                  NJ Business Registration Certificate
+                </td>
+                <td>Document </td>
+                <td class="max-width-p">
+                  A Business Registration Certificate is proof of valid business registration with the New Jersey
+                  Division of Revenue. To register for a NJBRC go to
+
+                  <a href="https://www.nj.gov/treasury/revenue/busregcert.shtml" style="    color: #13BCDC;
+          text-decoration: underline;
+        " target="_blank">Register for NJBRC</a>
+
+
+
+                </td>
+              </tr>
+
+              <tr>
+                <td class="bold-txt">
+                  Federal Tax Identification
+                </td>
+                <td>Document </td>
+                <td>
+                  A Federal Tax Identification Number is also known as an Employer Identification Number (EIN), and is
+                  used to identify a business entity. Generally, businesses need an EIN. You may apply for an EIN in
+                  various ways, and now you may apply online.
+                  <a href="https://www.irs.gov/individuals/international-taxpayers/taxpayer-identification-numbers-tin"
+                    style="color: #13BCDC;
+          text-decoration: underline;
+        " target="_blank">Apply for EIN</a>
+                </td>
+              </tr>
+
+
+
+
+
+
+
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p style="margin-left: 18px;
+  padding-bottom: 15px;">If you do not have a NNJ Business Registration or a Federal Tax Identification Number, please
+        obtain those prior to attempting to file a business license application.
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal Permit -->
+<div class="modal overviewTbl fade what-doc" id="cityModal2" data-backdrop="static" data-keyboard="false"
+  style="z-index: 1050;">
+  <div class="modal-dialog" role="document" style="max-width: 750px;">
+    <div class="modal-content text-addpopup">
+      <div class="modal-header border-0 ">
+
+        <button type="button" class="close border-0" data-dismiss="modal" aria-label="Close" id="cBtn-modal">
+          <span aria-hidden="true"><img src="assets/images/close-circle.png" alt=""></span>
+        </button>
+      </div>
+
+      <div class="row  will-neddd p-4 pt-0" style="    padding-top: 0 !important;">
+        <div class="col-12 clickDag-drop">
+          <div class="property mt-0">
+            <form [formGroup]="permitForm" autocomplete="off">
+              <div class="form-group">
+              <div class="row">
+                <div class="col-12">
+                  <div class="row">
+
+                    <div class="col-6">
+                      <div class="bdp_email loction-adInput">
+                        <label>Fire Permit Number</label>
+                        <div class="form-group">
+                          <input type="text" id="Email-app"  formControlName="fire_permit"
+                          placeholder="Fire Permit Number">                    </div>
+                      </div>
+                      </div>
+
+                      <div class="col-6">
+                        <div class="bdp_email loction-adInput position-relative">
+                          <label>Fire Permit Expiration Date</label>
+                          <input type="text" id="fire_expiration_date" style="background: none; border: 0.5px solid #282D5B66; padding-left: 20px; height: 60px; border-radius: 0; margin-top: 0px;" class="form-control"  bsDatepicker #dp="bsDatepicker"     readonly placeholder="mm-dd-yyyy" value="{{permitForm.controls['fire_expiration_date'].value | date : 'MM-dd-yyyy'}}" [bsConfig]="{ dateInputFormat: 'MM-DD-YYYY' }"  formControlName="fire_expiration_date">
+                                        <small  class="positionIconcalendar calender-icon" (click)="dp.show()" [attr.aria-expanded]="dp.isOpen">
+                                          <i class="fa fa-calendar" aria-hidden="true" ></i>
+                                        </small>
+                        </div>
+                      </div>
+                      </div>
+                  <div class="upload-file-verifcaction">
+                    <div class="brose-file">
+                      <h3><img alt="" src="assets/images/Featured icon.png"><strong><small> Click to upload</small> or
+                          drag and drop SVG, PNG or JPG</strong></h3><input  #fileInput1 type="file" (click)="fileInput1.value = null" value=""  (change)="uploadDocument($event,'1')"
+                        accept="image/png, image/jpeg, image/jpg, .pdf, .doc" type="file">
+                    </div>
+                    <!-- <div class="flexspace">
+                      <p class="docimg"> document-1697010719316.jpg</p>
+                      <div class="docimg">
+                        <img alt="clear" src="assets/images/close_gray.svg">
+                      </div>
+                    </div> -->
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </form>
+          </div>
+        </div>
+
+      </div>
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+<div class="modal overviewTbl fade what-doc" id="cityModal3" data-backdrop="static" data-keyboard="false"
+  style="z-index: 1050;">
+  <div class="modal-dialog" role="document" style="max-width: 750px;">
+    <div class="modal-content text-addpopup">
+      <div class="modal-header border-0 ">
+
+        <button type="button" class="close border-0" data-dismiss="modal" aria-label="Close" id="cBtn-modal">
+          <span aria-hidden="true"><img src="assets/images/close-circle.png" alt=""></span>
+        </button>
+      </div>
+
+      <div class="row  will-neddd p-4 pt-0" style="    padding-top: 0 !important;">
+        <div class="col-12 clickDag-drop">
+          <div class="property mt-0">
+            <form [formGroup]="permitForm" autocomplete="off">
+
+            <div class="form-group">
+              <div class="row">
+                <div class="col-12">
+                  <div class="row">
+
+                    <div class="col-6">
+                      <div class="bdp_email loction-adInput">
+                        <label>TradeWaste Permit Number</label>
+                        <div class="form-group">
+                          <input type="text" id="Email-app"  formControlName="tradewaste_permit"
+                          placeholder="Alarm Permit Number">                    </div>
+                      </div>
+                      </div>
+
+                      <div class="col-6">
+                        <div class="bdp_email loction-adInput position-relative">
+                          <label>Tradewaste  Permit Expiration Date</label>
+                          <input type="text" id="tradewaste_expiration_date" style="background: none; border: 0.5px solid #282D5B66; padding-left: 20px; height: 60px; border-radius: 0; margin-top: 0px;" class="form-control"  bsDatepicker #dp="bsDatepicker"     readonly placeholder="mm-dd-yyyy" value="{{permitForm.controls['tradewaste_expiration_date'].value | date : 'MM-dd-yyyy'}}" [bsConfig]="{ dateInputFormat: 'MM-DD-YYYY' }"  formControlName="tradewaste_expiration_date">
+                                        <small style="top: 55px; pointer-events: none; position: absolute;" class="positionIconcalendar calender-icon" (click)="dp.show()" [attr.aria-expanded]="dp.isOpen">
+                                          <i class="fa fa-calendar" aria-hidden="true" ></i>
+                                        </small>
+                        </div>
+                      </div>
+                      </div>
+                  <div class="upload-file-verifcaction">
+                    <div class="brose-file">
+                      <h3><img alt="" src="assets/images/Featured icon.png"><strong><small> Click to upload</small> or
+                          drag and drop SVG, PNG or JPG</strong></h3><input #fileInput2 type="file" (click)="fileInput2.value = null" value="" (change)="uploadDocument($event,'2')"
+                        accept="image/png, image/jpeg, image/jpg, .pdf, .doc" type="file">
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+
+
+    </div>
+  </div>
+</div>
+
+<div class="modal overviewTbl fade what-doc" id="cityModal4" data-backdrop="static" data-keyboard="false"
+  style="z-index: 1050;">
+  <div class="modal-dialog" role="document" style="max-width: 750px;">
+    <div class="modal-content text-addpopup">
+      <div class="modal-header border-0 ">
+
+        <button type="button" class="close border-0" data-dismiss="modal" aria-label="Close" id="cBtn-modal">
+          <span aria-hidden="true"><img src="assets/images/close-circle.png" alt=""></span>
+        </button>
+      </div>
+
+      <div class="row  will-neddd p-4 pt-0" style="    padding-top: 0 !important;">
+        <div class="col-12 clickDag-drop">
+          <div class="property mt-0">
+            <form [formGroup]="permitForm" autocomplete="off">
+            <div class="form-group">
+              <div class="row">
+                <div class="col-12">
+                  <div class="row">
+
+                    <div class="col-6">
+                      <div class="bdp_email loction-adInput">
+                        <label>Health Permit Number</label>
+                        <div class="form-group">
+                          <input type="text" id="Email-app"  formControlName="health_permit"
+                          placeholder="Health Permit Number">                    </div>
+                      </div>
+                      </div>
+
+                      <div class="col-6">
+                        <div class="bdp_email loction-adInput position-relative">
+                          <label>Health Permit Expiration Date</label>
+                          <input type="text" id="health_expiration_date" style="background: none; border: 0.5px solid #282D5B66; padding-left: 20px; height: 60px; border-radius: 0; margin-top: 0px;" class="form-control"  bsDatepicker #dp="bsDatepicker"     readonly placeholder="mm-dd-yyyy" value="{{permitForm.controls['health_expiration_date'].value | date : 'MM-dd-yyyy'}}" [bsConfig]="{ dateInputFormat: 'MM-DD-YYYY' }"  formControlName="health_expiration_date">
+                                        <small style="top: 55px; pointer-events: none; position: absolute;" class="positionIconcalendar calender-icon" (click)="dp.show()" [attr.aria-expanded]="dp.isOpen">
+                                          <i class="fa fa-calendar" aria-hidden="true" ></i>
+                                        </small>
+                        </div>
+                      </div>
+                      </div>
+
+
+                  <div class="upload-file-verifcaction">
+                    <div class="brose-file">
+                      <h3><img alt="" src="assets/images/Featured icon.png"><strong><small> Click to upload</small> or
+                          drag and drop SVG, PNG or JPG</strong></h3><input #fileInput3 type="file" (click)="fileInput3.value = null" value="" (change)="uploadDocument($event,'3')"
+                        accept="image/png, image/jpeg, image/jpg, .pdf, .doc" type="file">
+                    </div>
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+
+
+
+    </div>
+  </div>
+</div>
+<div class="modal overviewTbl fade what-doc" id="cityModal5" data-backdrop="static" data-keyboard="false"
+  style="z-index: 1050;">
+  <div class="modal-dialog" role="document" style="max-width: 750px;">
+    <div class="modal-content text-addpopup">
+      <div class="modal-header border-0 ">
+
+        <button type="button" class="close border-0" data-dismiss="modal" aria-label="Close" id="cBtn-modal">
+          <span aria-hidden="true"><img src="assets/images/close-circle.png" alt=""></span>
+        </button>
+      </div>
+
+      <div class="row  will-neddd p-4 pt-0" style="    padding-top: 0 !important;">
+        <div class="col-12 clickDag-drop">
+          <div class="property mt-0">
+            <form [formGroup]="permitForm" autocomplete="off">
+
+            <div class="form-group">
+              <div class="row">
+                <div class="col-12">
+                  <div class="row">
+
+                  <div class="col-6">
+                    <div class="bdp_email loction-adInput">
+                      <label>Alarm Permit Number</label>
+                      <div class="form-group">
+                        <input type="text" id="Email-app"  formControlName="alarm_permit"
+                        placeholder="Alarm Permit Number">                    </div>
+                    </div>
+                    </div>
+
+                    <div class="col-6">
+                      <div class="bdp_email loction-adInput position-relative">
+                        <label>Alarm Permit Expiration Date</label>
+                        <input type="text" id="alaram_expiration_date" style="background: none; border: 0.5px solid #282D5B66; padding-left: 20px; height: 60px; border-radius: 0; margin-top: 0px;" class="form-control"  bsDatepicker #dp="bsDatepicker"     readonly placeholder="mm-dd-yyyy" value="{{permitForm.controls['alaram_expiration_date'].value | date : 'MM-dd-yyyy'}}" [bsConfig]="{ dateInputFormat: 'MM-DD-YYYY' }"  formControlName="alaram_expiration_date">
+                                      <small style="top: 55px; pointer-events: none; position: absolute;" class="positionIconcalendar calender-icon" (click)="dp.show()" [attr.aria-expanded]="dp.isOpen">
+                                        <i class="fa fa-calendar" aria-hidden="true" ></i>
+                                      </small>
+                      </div>
+                    </div>
+                    </div>
+
+
+                  <div class="upload-file-verifcaction">
+                    <div class="brose-file">
+                      <h3><img alt="" src="assets/images/Featured icon.png"><strong><small> Click to upload</small> or
+                          drag and drop SVG, PNG or JPG</strong></h3><input #fileInput4 type="file" (click)="fileInput4.value = null" value="" (change)="uploadDocument($event,'4')"
+                        accept="image/png, image/jpeg, image/jpg, .pdf, .doc" type="file">
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </form>
+
+          </div>
+        </div>
+
+      </div>
+
+
+
+    </div>
+  </div>
+</div>
+<!-- <div class="modal overviewTbl fade what-doc" id="cityModal6" data-backdrop="static" data-keyboard="false"
+  style="z-index: 1050;">
+  <div class="modal-dialog" role="document" style="max-width: 750px;">
+    <div class="modal-content text-addpopup">
+      <div class="modal-header border-0 ">
+
+        <button type="button" class="close border-0" data-dismiss="modal" aria-label="Close" id="cBtn-modal">
+          <span aria-hidden="true"><img src="assets/images/close-circle.png" alt=""></span>
+        </button>
+      </div>
+
+      <div class="row  will-neddd p-4 pt-0" style="    padding-top: 0 !important;">
+        <div class="col-12 clickDag-drop">
+          <div class="property mt-0">
+            <div class="form-group">
+              <div class="row">
+                <div class="col-12">
+                  <div class="bdp_email loction-adInput">
+                    <label>Cannabis Permit Number</label>
+                    <div class="form-group">
+                      <input type="text" id="Email-app" [(ngModel)]="cannabis_permit"
+                      placeholder="Cannabis Permit Number">                    </div>
+                  </div>
+                  <div class="upload-file-verifcaction">
+                    <div class="brose-file">
+                      <h3><img alt="" src="assets/images/Featured icon.png"><strong><small> Click to upload</small> or
+                          drag and drop SVG, PNG or JPG</strong></h3><input #fileInput5 type="file" (click)="fileInput5.value = null" value="" (change)="uploadDocument($event,'5')"
+                        accept="image/png, image/jpeg, image/jpg, .pdf, .doc" type="file">
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+
+    </div>
+  </div>
+</div> -->

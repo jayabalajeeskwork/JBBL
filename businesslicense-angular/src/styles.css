@@ -1,0 +1,57 @@
+@import '../node_modules/ngx-toastr/toastr.css';
+
+.form-group-error {
+  border: 1px solid red !important;
+}
+
+
+.input-icon-check {
+  height: 48px;
+  background-image: url(/assets/images/check-in.svg);
+  background-repeat: no-repeat;
+  background-position: right;
+  width: 100px;
+  position: absolute;
+  top: 26px;
+  right: 0px;
+}
+
+.form-error {
+  color: red !important;
+  font-family: 'Poppins-Regular' !important;
+  font-size: 13px !important;
+}
+
+.pointer-events-none {
+  pointer-events: none;
+}
+
+.not-allowed {
+  cursor: not-allowed;
+}
+.all_tabaadmin .tab-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.all_tabaadmin {
+  padding: 1rem 0rem;
+  margin-top: 2rem;
+}
+
+.all_tabaadmin .tab-filter>ul {
+  border-bottom: .1rem solid #dbdbdb !important;
+  padding: 0 !important;
+}
+
+.all_tabaadmin .tab-filter>ul>li {
+  padding: 10px 20px;
+  border: 0.1rem solid #36715b;
+  cursor: pointer;
+  border-right: 0px solid #fff !important;
+}
+
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

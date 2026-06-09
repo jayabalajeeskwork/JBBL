@@ -1,0 +1,465 @@
+<section class="bg-dashbord mt-5">
+    <div class="dash-back mt-4">
+        <div class="container p-0">
+            <div class="row">
+                <div class="col-12">
+                    <div class="back-txt m-0">
+                        <div class="row">
+                            <div class="col-12">
+                                <h3 (click)="navigateToCityAdmin()"><span><img src="assets/images/left-arrow.svg" alt=""></span> Back </h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="updateprofile pt-0">
+    <div class="box-engrining-2">
+
+        <div class="applicant-details">
+            <div class="job-location-Hd d-flex justify-content-between">
+            </div>
+            <div class="emailsnote mt-2">
+                <div>
+                    <div *ngIf="adminDetails && !addTypeAndFeeForCity">
+
+                        <div class="app-details">
+                            <div class="container p-0">
+
+                            </div>
+                        </div>
+                    </div>
+                    <!-- *ngIf="(!adminDetails) && addTypeAndFeeForCity" -->
+                    <div class="addType_tab">
+
+                        <ul class="nav nav-pills" id="pills-tab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pills-home" role="tab" aria-controls="pills-home" aria-selected="true" (click)="changeTab(1)">Type</a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#pills-profile" role="tab" aria-controls="pills-profile" aria-selected="false" (click)="changeTab(2)">Sub type</a>
+                            </li>
+
+                        </ul>
+                        <div class="tab-content" id="pills-tabContent">
+                            <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+
+                                <div class="expiration-date-box expiration-date-email">
+                                    <div style="display: flex!important;
+              justify-content: space-between;
+              align-items: center;
+">
+                                        <div class="col-5 filter-search pl-0">
+                                            <div class="header-input tbl-search-box">
+                                                <input type="text" placeholder="Search By Type" (input)="searchApplication()" [(ngModel)]="searchString" />
+                                                <span><i class="fa fa-search" aria-hidden="true"></i></span>
+                                            </div>
+                                        </div>
+                                        <div data-toggle="modal" data-target="#addTypeValue" class="btnType_tbl" style="color: #01893e;
+                                            border: 1px solid #01893e;
+                                            width: fit-content;
+                                            float: right;
+                                            font-size: 16px;
+                                            border-radius: 4px; padding: 10px 18px;
+                                            cursor: pointer;" id="addTypeBtn1" #addTypeBtn1 (click)="addTypeBtnClicked(1);">
+                                            Add Type
+                                        </div>
+                                    </div>
+                                    <div id="officerList-id2">
+                                    <div class="plan-examiner-box">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Id</th>
+                                                    <th>Type</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let license of typeList | paginate
+                                                : {
+                                                    itemsPerPage:
+                                                      pagination.limit,
+                                                    currentPage:
+                                                      pagination.page,
+                                                    totalItems:
+                                                      pagination.totalDocuments
+                                                  }">
+                                                    <td>{{license?.id}}</td>
+                                                    <td>{{license?.name}}</td>
+                                                    <!-- <td>{{license?.amount | currency : 'USD' : 'symbol'}}</td> -->
+                                                    <td>
+                                                        <div class="dropdown_act">
+                                                            <h6><i class="fa fa-angle-down" aria-hidden="true"></i></h6>
+                                                            <div class="dropdown-content-void" style="
+                                                            right: auto;
+                                                        ">
+                                                                <a class="cursor" data-toggle="modal" data-target="#addTypeValue" (click)="editTypeList(license)"> <span>
+                                      <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+                                    </span> Edit</a>
+                                                                <a class="cursor" (click)="deleteLicenseType(license)"> <span> <img src="assets/images/d3.svg"> </span> Delete</a>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+
+                                            </tbody>
+                                        </table>
+                                        <div class="col" style="text-align:right;">
+                                            <pagination-controls (pageChange)="paginate($event)"></pagination-controls>
+                                        </div>
+                                    </div>
+                                  </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">
+                                <div class="expiration-date-box expiration-date-email">
+                                    <div style="display: flex!important;
+                                    justify-content: space-between;
+                                    align-items: center;
+                                    ">
+                                        <div class="col-4 filter-search pl-0">
+                                            <div class="header-input tbl-search-box">
+                                                <input type="text" placeholder="Search By SubType" (input)="searchSubType()" [(ngModel)]="searchStringSub" />
+                                                <span><i class="fa fa-search" aria-hidden="true"></i></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class=" admin-add-insurance " style="margin-top: -26px;">
+                                                <div class="form-group">
+                                                    <label style="font-size: 14px;">Filter By Type</label>
+                                                    <select (change)="filterTypeList($event)">
+                                                                   <option value="" selected hidden >Select</option>
+                                                                    <option value=""  >All</option>
+                                                                    <ng-container *ngFor="let type of allTypeList; let i = index;">
+                                                                    <option [value]="type?.id" style="font-weight: 900;">{{type?.name}}</option>
+                                                                    </ng-container>
+                                                                </select>
+                                                    <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-4" data-toggle="modal" data-target="#addSubType" class="btnType_tbla" style="color: #01893e;
+                                            border: 1px solid #01893e;
+                                            width: fit-content;
+                                            float: right;
+                                            font-size: 16px;
+                                            border-radius: 4px; padding: 10px 18px;
+                                            cursor: pointer;" id="addTypeBtn1" #addTypeBtn1 (click)="addTypeBtnClicked(2);">
+                                            Add Sub Type
+                                        </div>
+                                    </div>
+
+                                    <div class="plan-examiner-box " id="padding-tbl">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Sub Type</th>
+                                                    <th>Type</th>
+                                                    <th>Fee Type</th>
+                                                    <th>Fee</th>
+                                                    <th>Unit</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let item of SubtypeList | paginate
+                                              : {
+                                                  itemsPerPage:
+                                                    pagination.limit,
+                                                  currentPage:
+                                                    pagination.page,
+                                                  totalItems:
+                                                    pagination.totalDocuments
+                                                }">
+                                                    <td>{{item?.name}}</td>
+                                                    <td>{{item?.admin_type?.name}}</td>
+                                                    <td>{{item?.fee_type == 1? 'Standard' : item?.fee_type == 2 ? 'Calculated':'_'}}</td>
+                                                    <td>{{item?.amount }}</td>
+                                                    <td>{{item?.unit == 1 ? 'Each Unit' : '_' }}</td>
+                                                    <td>
+                                                        <div class="dropdown_act">
+                                                            <h6><i class="fa fa-angle-down" aria-hidden="true"></i></h6>
+                                                            <div class="dropdown-content-void" style="right: 0px!important;;">
+                                                                <a class="cursor" data-toggle="modal" data-target="#addSubType" (click)="editLicenseType(item)"> <span>
+                                                            <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+                                                          </span> Edit</a>
+                                                                <a class="cursor" (click)="deleteLicenseSubType(item)"> <span> <img src="assets/images/d3.svg"> </span> Delete</a>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <!-- <tr *ngFor="let license of typeList">
+                                                    <td *ngIf="license?.bl_admin_sub_types?.length > 0">{{license?.name}}</td>
+                                                    <td>
+                                                        <table>
+                                                            <tr *ngFor="let item of license?.bl_admin_sub_types">
+                                                                <td>{{item?.name}}</td>
+                                                                <td>{{item?.amount }}</td>
+                                                                <td>
+                                                                    <div class="dropdown_act">
+                                                                        <h6><i class="fa fa-angle-down" aria-hidden="true"></i></h6>
+                                                                        <div class="dropdown-content-void1" style="right: 275px!important;;">
+                                                                            <a class="cursor" data-toggle="modal" data-target="#addSubType" (click)="editLicenseType(item)"> <span>
+                                          <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+                                        </span> Edit</a>
+
+                                                                            <a class="cursor" (click)="deleteLicenseType(license)"> <span> <img src="assets/images/d3.svg"> </span> Delete</a>
+
+                                                                        </div>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                    </td>
+                                                </tr> -->
+
+
+
+                                            </tbody>
+                                        </table>
+                                        <div class="col text-right">
+                                            <pagination-controls (pageChange)="paginateSub($event)"></pagination-controls>
+                                        </div>
+
+
+
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+
+                        </div>
+
+
+
+
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Modal -->
+<div class="modal fade" id="confirmpasswordmodaladd" aria-labelledby="staticBackdropLabel" aria-hidden="true" #addressupl>
+    <div class="modal-dialog modal-dialog-centered detailed-editadd">
+        <div class="modal-content border-0">
+            <div class="modal-header border-0">
+                <h5 class="modal-title txtepd">Upload</h5>
+            </div>
+            <div class="detail-txtareatwo">
+                <div class="bdp_email up-add">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="filedocumentBox">
+                                <h3><img src="assets/images/file-upload.svg"> </h3>
+                                <h4>Upload your license copy for verification</h4>
+                                <p class="text-center browseButton_file" style="color: #01893E;">
+                                    Browse
+                                </p>
+                                <input #fileInput13 type="file" (click)="fileInput13.value = null" value="" (change)="selectFile($event)" accept=".csv">
+                                <p class="text-center"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div *ngIf="imageName" class="imgboxSize">
+                    <span>{{imageName}}</span>
+                    <img src="assets/images/close_gray.svg" alt="clear" (click)="clear()">
+                </div>
+
+                <div class="modal-btn-decripatn">
+                    <button class="cancle_button " data-dismiss="modal" aria-label="close" id="cBtn-modal-close" (click)="clear()">Cancel</button>
+                    <button class="save_button" (click)="addressUpload()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="addTypeValue" #addType>
+    <div class="modal-dialog popup-dumpstar-2" role="document">
+        <div class="modal-content text-addpopup">
+            <div class="modal-header p-0 pb-2 ">
+                <h5>{{!isEdit ?'Add Type' : 'Update Type'}}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="container p-0">
+                <div class="col-12 p-0 yl-mtop">
+                    <div class="bdp_email up-add mt-0">
+                        <form [formGroup]="addTypeForm" autocomplete="off">
+                            <div class="row">
+                                <div class="col-12 ">
+                                    <div class="admin-add-insurance-input">
+                                        <div class="form-group">
+                                            <input type="text" id="exp01" class="form-control" required="" formControlName="name">
+                                            <label class="form-control-placeholder" for="exp01">Type</label>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="addTypeForm['controls'].name.dirty || addTypeForm['controls'].name.touched || (addTypeForm['controls'].name.invalid && isSubmitLicense)" class="form-error">
+                                        <span *ngIf="addTypeForm['controls'].name.errors?.required">
+                          Please enter Type
+                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+
+                        <div class="btn-pre pop-Btn">
+                            <button data-dismiss="modal" aria-label="Close" id="cBtn-modal-close">Cancel</button>
+                            <button class="continue mr-0" (click)="submitType()">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal subType-->
+<div class="modal fade" id="addSubType" #addTypsub>
+    <div class="modal-dialog popup-dumpstar-2" role="document">
+        <div class="modal-content text-addpopup">
+            <div class="modal-header p-0 pb-2 ">
+                <h5>{{!this.isEdit ? 'Add Sub Type' : 'Update Sub Type'}}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+            </div>
+            <div class="container p-0">
+                <div class="col-12 p-0 yl-mtop">
+                    <div class="bdp_email up-add mt-0">
+                        <form [formGroup]="addLicenseWithFeeForm" autocomplete="off">
+                            <div class="row">
+                                <div class="col-12 ">
+                                    <div class=" admin-add-insurance  mt-4">
+                                        <div class="form-group">
+                                            <label>Type</label>
+                                            <select formControlName="type_id">
+                                                        <option value="" selected hidden>Select</option>
+                                                        <ng-container *ngFor="let type of allTypeList; let i = index;">
+                                                        <option [value]="type?.id" style="font-weight: 900;">{{type?.name}}</option>
+                                                        </ng-container>
+                                                    </select>
+                                            <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="addLicenseWithFeeForm['controls'].type_id.dirty || addLicenseWithFeeForm['controls'].type_id.touched || (addLicenseWithFeeForm['controls'].type_id.invalid && isSubmitLicense)" class="form-error">
+                                        <span *ngIf="addLicenseWithFeeForm['controls'].type_id.errors?.required">
+                                        Please select type
+                                    </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 ">
+                                    <div class="admin-add-insurance-input">
+                                        <div class="form-group">
+                                            <input style="    font-weight: bold;
+                                            color: #282D5B99; font-size: 14px;" type="text" class="form-control" required="" formControlName="name" id="exp011">
+                                            <label class="form-control-placeholder" for="exp011">Sub Type</label>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="addLicenseWithFeeForm['controls'].name.dirty || addLicenseWithFeeForm['controls'].name.touched || (addLicenseWithFeeForm['controls'].name.invalid && isSubmitLicense)" class="form-error">
+                                        <span *ngIf="addLicenseWithFeeForm['controls'].name.errors?.required">
+                                            Please enter sub Type
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 ">
+                                    <div class=" admin-add-insurance mt-4">
+                                        <div class="form-group">
+                                            <label>Fee Type</label>
+                                            <select formControlName="fee_type" (change)="selectFeeType($event)">
+                                                        <option value="" selected hidden>Select</option>
+                                                        <ng-container *ngFor="let type of setConfig.addLicness.feeTypeList; let i = index;">
+                                                        <option [value]="type.value" style="font-weight: 900;">{{type?.key}}</option>
+                                                        </ng-container>
+                                                    </select>
+
+                                                    <!-- <select formControlName="type_id">
+                                                        <option value="" selected hidden>Select</option>
+                                                        <ng-container *ngFor="let type of allTypeList; let i = index;">
+                                                        <option [value]="type?.id" style="font-weight: 900;">{{type?.name}}</option>
+                                                        </ng-container>
+                                                    </select> -->
+                                            <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="addLicenseWithFeeForm['controls'].fee_type.dirty || addLicenseWithFeeForm['controls'].fee_type.touched || (addLicenseWithFeeForm['controls'].fee_type.invalid && isSubmitLicense)" class="form-error">
+                                        <span *ngIf="addLicenseWithFeeForm['controls'].fee_type.errors?.required">
+                                        Please select fee type
+                                    </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row" *ngIf="addLicenseWithFeeForm['controls'].fee_type.value == 2">
+                                <div class="col-12 mt-4">
+                                    <div class=" admin-add-insurance  m-0">
+                                        <div class="form-group">
+                                            <label>Unit</label>
+                                            <select formControlName="unit">
+                                                        <option value="" selected hidden>Select</option>
+                                                        <ng-container *ngFor="let type of setConfig.subUnitList.unit; let i = index;">
+                                                        <option [value]="type?.value" style="font-weight: 900;">{{type?.key}}</option>
+                                                        </ng-container>
+                                                    </select>
+                                            <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="addLicenseWithFeeForm['controls'].unit.dirty || addLicenseWithFeeForm['controls'].unit.touched || (addLicenseWithFeeForm['controls'].unit.invalid && isSubmitLicense)" class="form-error">
+                                        <span *ngIf="addLicenseWithFeeForm['controls'].unit.errors?.required">
+                                        Please select unit
+                                    </span>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" *ngIf="addLicenseWithFeeForm['controls'].fee_type.value == 1 || addLicenseWithFeeForm['controls'].fee_type.value == 2">
+                                <div class="col-12 ">
+                                    <div class="admin-add-insurance admin-add-insurance-input">
+                                        <div class="form-group">
+                                                       <label>Fee</label>
+                                            <input style="font-weight: bold;
+                                            color: #282D5B99;" type="text" id="exp02" placeholder="$" oninput="if(!this.value.match('^[1-9][0-9]*$'))this.value='';" class="form-control" required="" formControlName="amount" appOnlyNumber (focus)="addDollarSign()" (blur)="addDollarSign()">
+
+                                        </div>
+                                    </div>
+                                    <div *ngIf="addLicenseWithFeeForm['controls'].amount.dirty || addLicenseWithFeeForm['controls'].amount.touched || (addLicenseWithFeeForm['controls'].amount.invalid && isSubmitLicense)" class="form-error">
+                                        <span *ngIf="addLicenseWithFeeForm['controls'].amount.errors?.required">
+                                        Please enter fee
+                                    </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                        <div class="btn-pre pop-Btn">
+                            <button data-dismiss="modal" aria-label="Close" id="cBtn-modal-close">Cancel</button>
+                            <button class="continue mr-0" (click)="addLicenseWithFee()">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

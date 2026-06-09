@@ -1,0 +1,146 @@
+
+
+<div class="tab-pane fade show active" id="pills-What" role="tabpanel" aria-labelledby="pills-What-tab">
+  <div class="what-bg">
+      <div class="txt-whate">
+          <h3>Type</h3>
+      </div>
+      <form [formGroup]="whatForm" autocomplete="off">
+      <div class="location-type-tab">
+          <h3> Type</h3>
+      </div>
+      <div class="adrees-tab">
+          <nav>
+              <div class="nav" >
+                  <a class="nav-item" [ngClass]="{'active': applicationType == 1}" (click)="selectApplicationType('New')">New</a>
+                  <a class="nav-item" [ngClass]="{'active': applicationType == 2}" (click)="selectApplicationType('Renewal')">Renewal</a>
+              </div>
+            <span *ngIf="!applicationType && isSubmit" style="color:#ff0000bf;font-size: 13px;">Please select application type</span>
+          </nav>
+          <div class="tab-content">
+              <div class="tab-pane  active ">
+                  <div class="job-input">
+                      <div class="container p-0">
+                          <div *ngIf="applicationType == 2" class="unit-txt">
+                              <div class="row">
+                                  <div class="col-12">
+                                      <div class="know_us mt-0">
+                                                  <div class="form-group">
+                                                      <label >{{application_type == 2?'Fire Permit or Registration number':'Permit number'}}</label>
+                                                      <textarea placeholder="Type Number (if renewal)" formControlName="permitNumber"></textarea>
+                                                  </div>
+                                                  <div *ngIf="(applicationType == 2) && (whatForm.controls.permitNumber.touched || whatForm.controls.permitNumber.dirty || (whatForm.controls.permitNumber.invalid && isSubmit))" class="form-error">
+                                                    <span *ngIf="whatForm.controls.permitNumber.errors?.required">
+                                                      {{application_type == 2?'please enter fire Permit or registration number':'Please enter permit number'}}
+                                                    </span>
+                                                </div>
+                                              </div>
+                                      </div>
+                                  </div>
+                           </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <!-- <div class="property">
+            <div class="form-group">
+                <label>Do you have a business license?</label>
+                <select formControlName="is_business_license" (change)="setBusinessLicenseNumberValidations($event)">
+                    <option value="" selected hidden>Select</option>
+                    <option [value]="item?.value" *ngFor="let item of settingConfig?.what?.isBusinessLicense">{{item?.key}}
+                    </option>
+                </select>
+                <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+            </div>
+            <div *ngIf="whatForm.controls.is_business_license.dirty || whatForm.controls.is_business_license.touched || (whatForm.controls.is_business_license.invalid && isSubmit)" class="form-error">
+              <span *ngIf="whatForm.controls.is_business_license.errors?.required">
+                Please select an option
+          </span>
+          </div>
+    </div> -->
+
+    <div *ngIf="applicationType == 1" class="row mt-5">
+      <div class="col-12">
+          <div class="bdp_email loction-adInput">
+              <div class="row">
+                  <div class="col-12 ">
+                      <div class="form-group">
+                                         <div class="form-group">
+
+                                      <label style="font-size: 16px;
+                                      padding-bottom: 10px;
+                                      font-weight: 500;" class="date_of_birth" for="license_no">Date business was established</label>
+                                      <input type="text" id="license_no" style="background: none; border: 0.5px solid #282D5B66; padding-left: 20px; height: 60px; border-radius: 0; margin-top: 0px;" class="form-control"  bsDatepicker #dp="bsDatepicker"   [minDate]="
+                                      minDate
+                                    " [maxDate]="
+                                      maxDate
+                                    "  readonly placeholder="mm-dd-yyyy" value="{{whatForm.controls['license_no'].value | date : 'MM-dd-yyyy'}}" [bsConfig]="{ dateInputFormat: 'MM-DD-YYYY' }"  formControlName="license_no">
+                                      <small style="top: 22px;" class="positionIconcalendar" (click)="dp.show()" [attr.aria-expanded]="dp.isOpen">
+                                        <i class="fa fa-calendar" aria-hidden="true" style="margin-top:33px;"></i>
+                                      </small>
+                                  </div>
+                                  <div *ngIf="whatForm['controls'].license_no.dirty || whatForm['controls'].license_no.touched || (whatForm['controls'].license_no.invalid && isSubmit)" class="form-error">
+                                    <span *ngIf="whatForm['controls'].license_no.errors?.required">
+                                      Please select date  business was established
+                                    </span>
+
+                                  </div>
+                          <!-- <input type="text" id="license_no" class="form-control"
+                          formControlName="license_no">
+                          <label class="form-control-placeholder"
+                              for="license_no">Date you opend for business</label> -->
+                      </div>
+
+                  </div>
+              </div>
+              <div class="row mt-5">
+                <div class="col-6">
+                    <div class="form-group">
+                                       <div class="form-group">
+
+                                    <label style="font-size: 16px;
+                                    padding-bottom: 10px;
+                                    font-weight: 500;" class="date_of_birth" for="njbrc">NJBRC Number</label>
+                                    <input type="text" id="njbrc_number" style="background: none; border: 0.5px solid #282D5B66; padding-left: 20px; height: 60px; border-radius: 0; margin-top: 0px;" class="form-control"
+                                   formControlName="njbrc_number">
+                                </div>
+                                <div *ngIf="whatForm['controls'].njbrc_number.dirty || whatForm['controls'].njbrc_number.touched || (whatForm['controls'].njbrc_number.invalid && isSubmit)" class="form-error">
+                                  <span *ngIf="whatForm['controls'].njbrc_number.errors?.required">
+                                    Please enter NJBRC number
+                                  </span>
+                                </div>
+                    </div>
+
+                </div>
+                <div class="col-6">
+                  <div class="form-group">
+                    <div class="form-group">
+
+                 <label style="font-size: 16px;
+                 padding-bottom: 10px;
+                 font-weight: 500;" class="date_of_birth" for="njbrc">EIN Number</label>
+                 <input type="text" id="njbrc" style="background: none; border: 0.5px solid #282D5B66; padding-left: 20px; height: 60px; border-radius: 0; margin-top: 0px;" class="form-control"
+                formControlName="ein">
+             </div>
+             <div *ngIf="whatForm['controls'].ein.dirty || whatForm['controls'].ein.touched || (whatForm['controls'].ein.invalid && isSubmit)" class="form-error">
+               <span *ngIf="whatForm['controls'].ein.errors?.required">
+                 Please enter EIN number
+               </span>
+             </div>
+ </div>
+
+              </div>
+            </div>
+          </div>
+      </div>
+  </div>
+      <div class="btn-pre ">
+          <button (click)="goToPrevious()">Previous</button>
+          <button type="button" class="continue" (click)="createApplication(2);this.continueBtnClicked = true;" style="margin-right: 0px !important;">Continue</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+

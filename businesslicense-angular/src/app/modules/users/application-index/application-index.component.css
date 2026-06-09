@@ -1,0 +1,13 @@
+.drop-down-arrow {
+  position: absolute;
+  top: 17px;
+  right: 22px;
+}
+
+.dropdown-bg-color {
+  background-color: rgb(231, 217, 12) !important;
+}
+
+.not-paid-status{
+    background-color: rgb(231, 217, 12) !important;
+}

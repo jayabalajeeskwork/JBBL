@@ -1,0 +1,470 @@
+<section>
+    <div class="what-box">
+      <div class="tab-content">
+        <div class="what-bg">
+            <!-- [FormGroup]="businessApplication" -->
+            <form   [formGroup]="businessApplication" autocomplete="off">
+          <div class="txt-whate">
+            <h3 style="border-bottom: 0px !important;">Business Description</h3>
+            <!-- <div class="property">
+
+                <div class="form-group">
+                  <label>Do you have New Jersey Business Registration Certificate (NJBRC) ? </label>
+                  <select  formControlName="njbrc" (change)="selectNjbrc($event)">
+                    <option value='' selected hidden>Select</option>
+                    <option  *ngFor="let item of setting_Config.business.haveU" [value]="item?.value">{{item.key}} </option>
+                  </select>
+                  <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                </div>
+                <div *ngIf="businessApplication['controls'].njbrc.dirty || businessApplication['controls'].njbrc.touched || (businessApplication['controls'].njbrc.invalid && isSubmit)" class="form-error">
+                  <span *ngIf="businessApplication['controls'].njbrc.errors?.required">
+                    Please select njbrc
+                  </span>
+                  <span *ngIf="businessApplication['controls'].njbrc.errors?.minlength">
+                    Please enter 10 digit njbrc
+                  </span>
+                  <span *ngIf="businessApplication['controls'].njbrc.errors?.maxlength">
+                    Please enter 10 digit njbrc number
+                  </span>
+                </div>
+            </div> -->
+            <div class="app-details mt-3">
+              <div class="row">
+                <div class="col-6">
+                  <div class="bdp_email loction-adInput">
+                    <div class="row">
+                      <div class="col-12 ">
+
+                        <div class="form-group">
+                          <p class="pb-2txt">EIN number</p>
+                          <input type="text" id="Project" class="form-control" formControlName="ein" readonly>
+                          <!-- <label class="form-control-placeholder" for="Project">EIN</label> -->
+                        </div>
+                        <div *ngIf="businessApplication['controls'].ein.dirty || businessApplication['controls'].ein.touched || (businessApplication['controls'].ein.invalid && isSubmit)" class="form-error">
+                          <span *ngIf="businessApplication['controls'].ein.errors?.required">
+                            Please Enter ein
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="bdp_email loction-adInput">
+                    <div class="row">
+                      <div class="col-12 ">
+
+                        <div class="form-group">
+                          <p class="pb-2txt">NJBRC number</p>
+                          <input type="text" id="Email-app" class="form-control" formControlName="njbrc_number" readonly>
+
+                        </div>
+                        <div *ngIf="businessApplication['controls'].njbrc_number.dirty || businessApplication['controls'].njbrc_number.touched || (businessApplication['controls'].njbrc_number.invalid && isSubmit)" class="form-error">
+                          <span *ngIf="businessApplication['controls'].njbrc_number.errors?.required">
+                            Please Enter njbrc number
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="app-details mt-0">
+              <div class="row">
+  <!-- <div class="col-6">
+    <div class="Type">
+        <div class="form-group">
+          <label>Type</label>
+          <select formControlName="business">
+            <option value='' selected hidden>Select</option>
+            <option *ngFor="let item of setting_Config.business.type" [value]="item?.value">{{item?.key}}</option>
+          </select>
+          <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+        </div>
+        <div *ngIf="businessApplication['controls'].business.dirty || businessApplication['controls'].business.touched || (businessApplication['controls'].business.invalid && isSubmit)" class="form-error">
+          <span *ngIf="businessApplication['controls'].business.errors?.required">
+            Please select business
+          </span>
+        </div>
+    </div>
+  </div> -->
+  <!-- <div class="col-6">
+    <div class="Type">
+        <div class="form-group">
+          <label>Type of Business</label>
+          <select formControlName="business_type">
+            <option value='' selected hidden>Select</option>
+            <option *ngFor="let item of setting_Config.business.type_of_business" [value]="item?.value">{{item?.key}}</option>
+          </select>
+          <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+        </div>
+        <div *ngIf="businessApplication['controls'].business_type.dirty || businessApplication['controls'].business_type.touched || (businessApplication['controls'].business_type.invalid && isSubmit)" class="form-error">
+          <span *ngIf="businessApplication['controls'].business_type.errors?.required">
+            Please select type of business
+          </span>
+        </div>
+    </div>
+  </div> -->
+                </div>
+                </div>
+            <div class="app-details mt-5">
+              <div class="row">
+                <div class="col-6">
+                  <div class="bdp_email loction-adInput">
+                    <div class="row">
+                      <div class="col-12 ">
+                        <div class="form-group">
+                          <input type="text" id="Project" class="form-control" formControlName="business_name">
+                          <label class="form-control-placeholder" for="Project">Name of Business</label>
+                        </div>
+                        <div *ngIf="businessApplication['controls'].business_name.dirty || businessApplication['controls'].business_name.touched || (businessApplication['controls'].business_name.invalid && isSubmit)" class="form-error">
+                          <span *ngIf="businessApplication['controls'].business_name.errors?.required">
+                            Please enter name of business
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="bdp_email loction-adInput">
+                    <div class="row">
+                      <div class="col-12 ">
+                        <div class="form-group">
+                          <input type="text" id="Email-app" class="form-control" formControlName="business_as">
+                          <label class="form-control-placeholder" for="Email-app">Doing Business as</label>
+                        </div>
+                        <div *ngIf="businessApplication['controls'].business_as.dirty || businessApplication['controls'].business_as.touched || (businessApplication['controls'].business_as.invalid && isSubmit)" class="form-error">
+                          <span *ngIf="businessApplication['controls'].business_as.errors?.required">
+                            Please enter business as
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="app-details mt-5">
+              <div class="row">
+                <!-- <div class="col-6">
+                  <div class="bdp_email loction-adInput">
+                    <div class="row">
+                      <div class="col-12 ">
+                        <div class="form-group">
+                          <input type="text" id="Project" class="form-control" formControlName="business_address">
+                          <label class="form-control-placeholder" for="Project">Business Full Address</label>
+                        </div>
+                        <div *ngIf="businessApplication['controls'].business_address.dirty || businessApplication['controls'].business_address.touched || (businessApplication['controls'].business_address.invalid && isSubmit)" class="form-error">
+                          <span *ngIf="businessApplication['controls'].business_address.errors?.required">
+                            Please enter business full address
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div> -->
+                <div class="col-6">
+                  <div class="bdp_email loction-adInput">
+                    <div class="row">
+                      <div class="col-12 ">
+                        <div class="form-group">
+                          <input type="text"  class="form-control" formControlName="business_phone" appFormatPhoneNumber [preValue]="businessApplication.value.business_phone" maxlength="14" minlength="14">
+                          <label class="form-control-placeholder" >Business phone Number</label>
+                        </div>
+                        <div *ngIf="businessApplication['controls'].business_phone.dirty || businessApplication['controls'].business_phone.touched || (businessApplication['controls'].business_phone.invalid && isSubmit)" class="form-error">
+                          <span *ngIf="businessApplication['controls'].business_phone.errors?.required">
+                            Please enter business phone number
+                          </span>
+                          <span *ngIf="businessApplication['controls'].business_phone.errors?.minlength">
+                            Please enter 10 digit business phone number
+                          </span>
+                          <span *ngIf="businessApplication['controls'].business_phone.errors?.maxlength">
+                            Please enter 10 digit business phone number
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="bdp_email loction-adInput">
+                    <div class="row">
+                      <div class="col-12 ">
+                        <div class="form-group">
+                          <input type="text" id="Email-app" class="form-control" formControlName="business_website">
+                          <label class="form-control-placeholder" for="Email-app">Business Website</label>
+                        </div>
+                        <div *ngIf="businessApplication['controls'].business_website.dirty || businessApplication['controls'].business_website.touched || (businessApplication['controls'].business_website.invalid && isSubmit)" class="form-error">
+                          <span *ngIf="businessApplication['controls'].business_website.errors?.required">
+                            Please enter  business website
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+
+
+              </div>
+            </div>
+            <!-- <div class="app-details mt-5">
+              <div class="row">
+              <div class="col-6">
+                  <div class="bdp_email loction-adInput">
+                    <div class="row">
+                      <div class="col-12 ">
+                        <div class="form-group">
+                          <input type="text" id="Project" class="form-control" formControlName="business_email">
+                          <label class="form-control-placeholder" for="Project">Business Email</label>
+                        </div>
+                        <div *ngIf="businessApplication['controls'].business_email.dirty || businessApplication['controls'].business_email.touched || (businessApplication['controls'].business_email.invalid && isSubmit)" class="form-error">
+                          <span *ngIf="businessApplication['controls'].business_email.errors?.required">
+                            Please enter email
+                          </span>
+                          <span *ngIf="businessApplication['controls'].business_email.errors?.email">
+                            Please enter valid email
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              <div class="col-6">
+                  <div class="bdp_email loction-adInput">
+                    <div class="row">
+                      <div class="col-12 ">
+                        <div class="form-group">
+                          <input type="text" id="Email-app" class="form-control" formControlName="business_website">
+                          <label class="form-control-placeholder" for="Email-app">Business Website</label>
+                        </div>
+                        <div *ngIf="businessApplication['controls'].business_website.dirty || businessApplication['controls'].business_website.touched || (businessApplication['controls'].business_website.invalid && isSubmit)" class="form-error">
+                          <span *ngIf="businessApplication['controls'].business_website.errors?.required">
+                            Please enter  business website
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> -->
+
+            <div class="app-details mt-0">
+              <div class="row">
+  <div class="col-6">
+    <div class="Type">
+        <div class="form-group">
+          <label>Have you registered for payroll taxes </label>
+          <select formControlName="payroll_taxes">
+            <option value='' selected hidden>Select</option>
+            <option *ngFor="let item of setting_Config.business.haveU" [value]="item?.value">{{item?.key}}</option>
+          </select>
+          <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+        </div>
+        <div *ngIf="businessApplication['controls'].payroll_taxes.dirty || businessApplication['controls'].payroll_taxes.touched || (businessApplication['controls'].payroll_taxes.invalid && isSubmit)" class="form-error">
+          <span *ngIf="businessApplication['controls'].payroll_taxes.errors?.required">
+            Please select payroll taxes
+          </span>
+        </div>
+    </div>
+  </div>
+  <div class="col-6">
+    <div class="Type">
+        <div class="form-group">
+          <label>Business Cycle</label>
+          <select formControlName="business_cycle" >
+            <option value='' selected hidden>Select</option>
+            <option *ngFor="let item of setting_Config.business.Business_cycle" [value]="item?.value">{{item?.key}}</option>
+          </select>
+          <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+        </div>
+        <div *ngIf="businessApplication['controls'].business_cycle.dirty || businessApplication['controls'].business_cycle.touched || (businessApplication['controls'].business_cycle.invalid && isSubmit)" class="form-error">
+          <span *ngIf="businessApplication['controls'].business_cycle.errors?.required">
+            Please select business cycle
+          </span>
+        </div>
+    </div>
+  </div>
+                </div>
+                </div>
+                <div class="app-details mt-5">
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="bdp_email loction-adInput">
+                        <div class="row">
+                          <div class="col-12 ">
+                            <div class="form-group">
+                              <input type="text" id="Number" class="form-control"  formControlName="full_time_employee"   appOnlyNumber>
+                              <label class="form-control-placeholder" for="Number">Number of the full time employees</label>
+                            </div>
+                            <div *ngIf="businessApplication['controls'].full_time_employee.dirty || businessApplication['controls'].full_time_employee.touched || (businessApplication['controls'].full_time_employee.invalid && isSubmit)" class="form-error">
+                              <span *ngIf="businessApplication['controls'].full_time_employee.errors?.required">
+                                Please enter full time employee
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="bdp_email loction-adInput">
+                        <div class="row">
+                          <div class="col-12 ">
+                            <div class="form-group">
+                              <input type="text" id="part-time" class="form-control" formControlName="part_time_employee"   appOnlyNumber>
+                              <label class="form-control-placeholder" for="part-time">Number of the part time employees</label>
+                            </div>
+                            <div *ngIf="businessApplication['controls'].part_time_employee.dirty || businessApplication['controls'].part_time_employee.touched || (businessApplication['controls'].part_time_employee.invalid && isSubmit)" class="form-error">
+                              <span *ngIf="businessApplication['controls'].part_time_employee.errors?.required">
+                               Please enter part time employee
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="app-details textarea-design mt-5">
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="bdp_email loction-adInput">
+                        <div class="row">
+                          <div class="col-12 ">
+                            <div class="form-group">
+                             <textarea placeholder="Sumarry of the products or services" formControlName="summary_of_product"></textarea>
+                            </div>
+                            <div *ngIf="businessApplication['controls'].summary_of_product.dirty || businessApplication['controls'].summary_of_product.touched || (businessApplication['controls'].summary_of_product.invalid && isSubmit)" class="form-error">
+                              <span *ngIf="businessApplication['controls'].summary_of_product.errors?.required">
+                               Please enter summary of product
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+                    <div class="col-6">
+                      <div class="bdp_email loction-adInput">
+                        <div class="row">
+                            <div class="col-12">
+                            <div class="form-group d_dropdown">
+                              <label style="color: #282D5B; font-size: 16px; padding-bottom: 10px;" for="ans5 ">Days of operation</label>
+                                <ng-multiselect-dropdown
+                                    [placeholder]="'Select Days'"
+                                    [data]="setting_Config?.Days?.dropdownList"
+                                    formControlName="days_of_operation"
+                                    [settings]="dropdownSettings"
+                                    (onItemSelect)="onItemSelect($event)"
+                                    (onSelectAll)="onSelectAll($event)"
+                                    >
+                                  </ng-multiselect-dropdown>
+                              </div>
+                              <div *ngIf="businessApplication['controls'].days_of_operation.dirty || businessApplication['controls'].days_of_operation.touched || (businessApplication['controls'].days_of_operation.invalid && isSubmit)" class="form-error">
+                                <span *ngIf="businessApplication['controls'].days_of_operation.errors?.required">
+                                 Please select days of operation
+                                </span>
+                              </div>
+                            </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="app-details mt-0">
+                    <div class="row">
+                      <div class="col-6 p-Id" style="margin-top:30px">
+                        <p class="lease_c" style="margin-top: 10px;">Proof of EIN
+
+                          <span class="dropdownimg">
+                            <i class="fa fa-info-circle" aria-hidden="true"></i>
+                             <div class="dropdown-contentimg">
+                               <a  target="_blank"><img src="assets/images/irs.png" alt="" class="img-fluid"></a>
+                             </div>
+                            </span>
+
+
+
+
+                        </p>
+                        <ng-container *ngIf="isDoc1">
+                          <div class="upload-file-verifcaction mt-0">
+                              <div *ngIf="!businessApplication.controls.formation_document.value" class="brose-file">
+                              <h3 class="border-0">
+                                  <img src="assets/images/file-upload.svg" alt="" style="margin-top: 10px;">
+                                 <span> Upload your document</span>
+                              </h3>
+                                  <input class="cursor" #fileInput4 type="file" (click)="fileInput4.value = null" value="" (change)="uploadFiles($event, 2)" accept="image/png, image/jpeg, image/jpg, .pdf, .doc">
+                              </div>
+                            </div>
+                            <div *ngIf="businessApplication.controls.formation_document.value" class="imgboxSize">
+                              <span >{{businessApplication.controls.formation_document.value}}</span>
+                              <img src="assets/images/close_gray.svg" alt="clear" (click)="removeUploadedFile(2);">
+                            </div>
+                            <div *ngIf="isSubmit && (!businessApplication.controls.formation_document.value)" class="form-error">
+                              <span>Please upload Proof of EIN document</span>
+                            </div>
+                          </ng-container>
+                          <ng-container  *ngFor="let item of currentApplication?.response?.application_document">
+                            <div *ngIf="item?.document_type == 3" class="imgboxSize">
+                              <span>{{item?.document}}</span>
+                              <img src="assets/images/close_gray.svg" alt="clear" (click)="deleteDocument(item?.id,2);">
+                            </div>
+                          </ng-container>
+                            <!-- <div *ngIf="isSubmit && (!businessApplication.controls.formation_document.value)" class="form-error">
+                              <span>Please upload certificate of occupancy document</span>
+                            </div> -->
+                      </div>
+                      <ng-container *ngIf="businessApplication['controls'].njbrc.value == 1">
+                        <div class="col-6 p-Id" style="margin-top:40px">
+                          <p class="lease_c">NJBRC    <span class="dropdownimg">
+                            <i class="fa fa-info-circle" aria-hidden="true"></i>
+                             <div class="dropdown-contentimg" style=" min-width: 500px;">
+                               <a id="hoverstop"  target="_blank"><img src="assets/images/irs2.png" alt=""  class="img-fluid "></a>
+                             </div>
+                            </span></p>
+                          <ng-container *ngIf="isDoc">
+                            <div class="upload-file-verifcaction mt-0">
+                                <div *ngIf="!businessApplication.controls.njbrc_document.value" class="brose-file">
+                                <h3 class="border-0">
+                                    <img src="assets/images/file-upload.svg" alt="" style="margin-top: 10px;">
+                                   <span> Upload your document</span>
+                                </h3>
+                                    <input class="cursor" #fileInput2 type="file" (click)="fileInput2.value = null" value="" (change)="uploadFiles($event, 1)" accept="image/png, image/jpeg, image/jpg, .pdf, .doc">
+                                </div>
+                              </div>
+                              <div *ngIf="propertyLeaseDoc || businessApplication.controls.njbrc_document.value" class="imgboxSize">
+                                <span [ngClass]="{'cursor': currentApplication?.response?.cn_premises_detail?.njbrc_document && (currentApplication?.response?.cn_premises_detail?.njbrc_document == businessApplication.controls?.njbrc_document?.value)}" >{{propertyLeaseDoc?.name ? propertyLeaseDoc?.name : businessApplication.controls.njbrc_document.value}}</span>
+                                <img src="assets/images/close_gray.svg" alt="clear" (click)="removeUploadedFile(1);">
+                              </div>
+                              <!-- <div *ngIf="isSubmit && (!businessApplication.controls.njbrc_document.value)" class="form-error">
+                                <span>Please upload njbrc document</span>
+                              </div> -->
+                          </ng-container>
+                          <ng-container  *ngFor="let item of currentApplication?.response?.application_document">
+                            <div *ngIf="item?.document_type == 2" class="imgboxSize">
+                              <span>{{item?.document}}</span>
+                              <img src="assets/images/close_gray.svg" alt="clear" (click)="deleteDocument(item?.id,1);">
+                            </div>
+                          </ng-container>
+
+                        </div>
+                      </ng-container>
+
+
+                    </div>
+                </div>
+          </div>
+             </form>
+          <div class="btn-pre ">
+            <button (click)="goToPrevious()">Previous</button>
+            <button class="continue" (click)="onClickContinue(2)" style="margin-right: 0px !important;">Continue</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>

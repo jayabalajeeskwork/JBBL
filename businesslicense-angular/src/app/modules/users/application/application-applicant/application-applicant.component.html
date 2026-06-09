@@ -1,0 +1,373 @@
+<div class="tab-pane" id="pills-Applicant" role="tabpanel"
+                        aria-labelledby="pills-Applicant-tab">
+
+                        <div class="what-bg applicant-details">
+                            <div class="job-location-Hd">
+                                <h3>Applicant and point of contact</h3>
+                            </div>
+                            <div class="app-details mt-0">
+                                <div class="container p-0">
+                                  <form [formGroup]="applicantForm" autocomplete="off">
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <div class="bdp_email loction-adInput">
+                                                <div class="row">
+                                                    <div class="col-12 ">
+                                                        <div class="property lbl-txt m-0">
+
+                                                                <div class="form-group">
+                                                                    <label>Who is making this application </label>
+                                                                    <select (change)="selectApplicantType($event)">
+                                                                        <option *ngFor="let type of settingConfig?.applicant?.type" [value]="type?.value" [selected]="applicantType == type?.value">{{type?.key}}</option>
+                                                                    </select>
+                                                                    <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                                                                </div>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <ng-container>
+                                          <div class="col-6">
+                                            <div class="bdp_email loction-adInput">
+                                                <div class="row">
+                                                    <div class="col-12 ">
+                                                        <div class="property lbl-txt m-0">
+
+                                                                <div class="form-group">
+                                                                    <label>Legal Structure</label>
+                                                                    <select formControlName="legal_structure">
+                                                                      <option value='' selected hidden>Select</option>
+                                                                      <option *ngFor="let type of settingConfig?.applicant?.businessType" [value]="type?.value">{{type?.key}}</option>
+                                                                    </select>
+                                                                    <span><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                                                                </div>
+                                                                <div *ngIf="applicantForm['controls'].legal_structure.dirty || applicantForm['controls'].legal_structure.touched || (applicantForm['controls'].legal_structure.invalid && isSubmit)" class="form-error">
+                                                                  <span *ngIf="applicantForm['controls'].legal_structure.errors?.required">
+                                                                    Please select legal structure
+                                                                  </span>
+
+                                                                </div>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </ng-container>
+
+                                    </div>
+
+                                    <ng-container>
+                                    <div class="bussiness-input">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="bdp_email loction-adInput">
+                                                    <div class="row">
+                                                        <div class="col-12 ">
+                                                            <div class="form-group">
+                                                                <input type="text" id="name-busi" class="form-control"
+                                                                     formControlName="first_name">
+                                                                <label class="form-control-placeholder"
+                                                                    for="name-busi">First Name</label>
+                                                            </div>
+                                                            <div *ngIf="applicantForm['controls'].first_name.dirty || applicantForm['controls'].first_name.touched || (applicantForm['controls'].first_name.invalid && isSubmit)" class="form-error">
+                                                              <span *ngIf="applicantForm['controls'].first_name.errors?.required">
+                                                                Please enter first name
+                                                              </span>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="bdp_email loction-adInput">
+                                                    <div class="row">
+                                                        <div class="col-12 ">
+                                                            <div class="form-group">
+                                                                <input type="text" id="last_name" class="form-control"
+                                                                     formControlName="last_name">
+                                                                <label class="form-control-placeholder"
+                                                                    for="last_name">Last Name</label>
+                                                            </div>
+                                                            <div *ngIf="applicantForm['controls'].last_name.dirty || applicantForm['controls'].last_name.touched || (applicantForm['controls'].last_name.invalid && isSubmit)" class="form-error">
+                                                              <span *ngIf="applicantForm['controls'].last_name.errors?.required">
+                                                                Please enter last name
+                                                              </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="bussiness-input">
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="bdp_email loction-adInput">
+                                                    <div class="row">
+                                                        <div class="col-6">
+                                                <div class="bdp_email loction-adInput">
+                                                    <div class="row">
+                                                        <div class="col-12 ">
+                                                            <div class="form-group">
+                                                                <input type="text" id="ste-id" class="form-control"
+                                                                     formControlName="email">
+                                                                <label class="form-control-placeholder"
+                                                                    for="ste-id">Business Email</label>
+                                                            </div>
+                                                            <div *ngIf="applicantForm['controls'].email.dirty || applicantForm['controls'].email.touched || (applicantForm['controls'].email.invalid && isSubmit)" class="form-error">
+                                                              <span *ngIf="applicantForm['controls'].email.errors?.required">
+                                                                Please enter  email
+                                                              </span>
+                                                              <span *ngIf="applicantForm['controls'].email.errors?.email">
+                                                                Please enter valid  email
+                                                              </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                                        <div class="col-6 ">
+                                                            <div class="form-group">
+                                                                <input type="text" id="Phone-id" class="form-control"
+                                                                     formControlName="phone" appFormatPhoneNumber [preValue]="applicantForm.value.phone" maxlength="14" minlength="14">
+                                                                <label class="form-control-placeholder"
+                                                                    for="Phone-id">
+                                                                    Mobile
+                                                                </label>
+                                                            </div>
+                                                            <div *ngIf="applicantForm['controls'].phone.dirty || applicantForm['controls'].phone.touched || (applicantForm['controls'].phone.invalid && isSubmit)" class="form-error">
+                                                              <span *ngIf="applicantForm['controls'].phone.errors?.required">
+                                                                Please enter  mobile number
+                                                              </span>
+                                                              <span *ngIf="applicantForm['controls'].phone.errors?.minlength">
+                                                                Please enter 10 digit mobile number
+                                                              </span>
+                                                              <span *ngIf="applicantForm['controls'].phone.errors?.maxlength">
+                                                                Please enter 10 digit mobile number
+                                                              </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr style="margin-top: 50px;"> Primary point of contact
+                                    <div class="bussiness-input" >
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="bdp_email loction-adInput">
+                                                    <div class="row">
+                                                        <div class="col-12 ">
+                                                            <div class="form-group">
+                                                                <input type="text" id="ud5" class="form-control"  formControlName="primary_first_name">
+                                                                <label class="form-control-placeholder" for="ud5">First Name</label>
+                                                            </div>
+                                                            <div *ngIf="applicantForm['controls'].primary_first_name.dirty || applicantForm['controls'].primary_first_name.touched || (applicantForm['controls'].primary_first_name.invalid && isSubmit)" class="form-error">
+                                                              <span *ngIf="applicantForm['controls'].primary_first_name.errors?.required">
+                                                                Please enter first name
+                                                              </span>
+                                                              <span *ngIf="applicantForm['controls'].primary_first_name.errors?.minlength">
+                                                                Please enter at least 3 characters
+                                                              </span>
+                                                              <span *ngIf="applicantForm['controls'].primary_first_name.errors?.maxlength">
+                                                                Please enter at most 20 characters
+                                                              </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="bdp_email loction-adInput">
+                                                    <div class="row">
+                                                        <div class="col-12 ">
+                                                            <div class="form-group">
+                                                                <input type="text"  class="form-control"  formControlName="primary_last_name">
+                                                                <label class="form-control-placeholder" for="ud6">
+                                                                     Last Name</label>
+                                                            </div>
+                                                            <div *ngIf="applicantForm['controls'].primary_last_name.dirty || applicantForm['controls'].primary_last_name.touched || (applicantForm['controls'].primary_last_name.invalid && isSubmit)" class="form-error">
+                                                              <span *ngIf="applicantForm['controls'].primary_last_name.errors?.required">
+                                                                Please enter last name
+                                                              </span>
+                                                              <span *ngIf="applicantForm['controls'].primary_last_name.errors?.minlength">
+                                                                Please enter at least 3 characters
+                                                              </span>
+                                                              <span *ngIf="applicantForm['controls'].primary_last_name.errors?.maxlength">
+                                                                Please enter at most 20 characters
+                                                              </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    <div class="bussiness-input" >
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="bdp_email loction-adInput">
+                                                    <div class="row">
+                                                        <div class="col-12 ">
+                                                            <div class="form-group">
+                                                                <input type="text" id="ud51" class="form-control"  formControlName="primary_email">
+                                                                <label class="form-control-placeholder" for="ud51">Email</label>
+                                                            </div>
+                                                            <div *ngIf="applicantForm['controls'].primary_email.dirty || applicantForm['controls'].primary_email.touched || (applicantForm['controls'].primary_email.invalid && isSubmit)" class="form-error">
+                                                              <span *ngIf="applicantForm['controls'].primary_email.errors?.required">
+                                                                Please enter email
+                                                              </span>
+                                                              <span *ngIf="applicantForm['controls'].primary_email.errors?.email">
+                                                                Please enter valid email
+                                                              </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="bdp_email loction-adInput">
+                                                    <div class="row">
+                                                        <div class="col-12 ">
+                                                            <div class="form-group">
+                                                                <input type="text" class="form-control"  formControlName="primary_phone" appFormatPhoneNumber [preValue]="applicantForm.value.primary_phone" maxlength="14" minlength="14">
+                                                                <label class="form-control-placeholder" for="ud6">
+                                                                     Phone Number</label>
+                                                            </div>
+                                                            <div *ngIf="applicantForm['controls'].primary_phone.dirty || applicantForm['controls'].primary_phone.touched || (applicantForm['controls'].primary_phone.invalid && isSubmit)" class="form-error">
+                                                              <span *ngIf="applicantForm['controls'].primary_phone.errors?.required">
+                                                                Please enter phone number
+                                                              </span>
+                                                              <span *ngIf="applicantForm['controls'].primary_phone.errors?.minlength">
+                                                                Please enter 10 digit phone number
+                                                              </span>
+                                                              <span *ngIf="applicantForm['controls'].primary_phone.errors?.maxlength">
+                                                                Please enter 10 digit phone number
+                                                              </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <hr style="margin-top: 50px;"> Emergency point of contact
+                                    <div class="bussiness-input" >
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="bdp_email loction-adInput">
+                                                    <div class="row">
+                                                        <div class="col-12 ">
+                                                            <div class="form-group">
+                                                                <input type="text" id="ud5" class="form-control"  formControlName="emergency_first_name">
+                                                                <label class="form-control-placeholder" for="ud5">First Name</label>
+                                                            </div>
+                                                            <div *ngIf="applicantForm['controls'].emergency_first_name.dirty || applicantForm['controls'].emergency_first_name.touched || (applicantForm['controls'].emergency_first_name.invalid && isSubmit)" class="form-error">
+                                                              <span *ngIf="applicantForm['controls'].emergency_first_name.errors?.required">
+                                                                Please enter first name
+                                                              </span>
+                                                              <span *ngIf="applicantForm['controls'].emergency_first_name.errors?.minlength">
+                                                                Please enter at least 3 characters
+                                                              </span>
+                                                              <span *ngIf="applicantForm['controls'].emergency_first_name.errors?.maxlength">
+                                                                Please enter at most 20 characters
+                                                              </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="bdp_email loction-adInput">
+                                                    <div class="row">
+                                                        <div class="col-12 ">
+                                                            <div class="form-group">
+                                                                <input type="text"  class="form-control"  formControlName="emergency_last_name">
+                                                                <label class="form-control-placeholder" for="ud6">
+                                                                     Last Name</label>
+                                                            </div>
+                                                            <div *ngIf="applicantForm['controls'].emergency_last_name.dirty || applicantForm['controls'].emergency_last_name.touched || (applicantForm['controls'].emergency_last_name.invalid && isSubmit)" class="form-error">
+                                                              <span *ngIf="applicantForm['controls'].emergency_last_name.errors?.required">
+                                                                Please enter last name
+                                                              </span>
+                                                              <span *ngIf="applicantForm['controls'].emergency_last_name.errors?.minlength">
+                                                                Please enter at least 3 characters
+                                                              </span>
+                                                              <span *ngIf="applicantForm['controls'].emergency_last_name.errors?.maxlength">
+                                                                Please enter at most 20 characters
+                                                              </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="bussiness-input" >
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="bdp_email loction-adInput">
+                                                    <div class="row">
+                                                        <div class="col-12 ">
+                                                            <div class="form-group">
+                                                                <input type="text" id="ud51" class="form-control"  formControlName="emergency_email">
+                                                                <label class="form-control-placeholder" for="ud51">Email</label>
+                                                            </div>
+                                                            <div *ngIf="applicantForm['controls'].emergency_email.dirty || applicantForm['controls'].emergency_email.touched || (applicantForm['controls'].emergency_email.invalid && isSubmit)" class="form-error">
+                                                              <span *ngIf="applicantForm['controls'].emergency_email.errors?.required">
+                                                                Please enter email
+                                                              </span>
+                                                              <span *ngIf="applicantForm['controls'].emergency_email.errors?.email">
+                                                                Please enter valid email
+                                                              </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="bdp_email loction-adInput">
+                                                    <div class="row">
+                                                        <div class="col-12 ">
+                                                            <div class="form-group">
+                                                                <input type="text" class="form-control"  formControlName="emergency_phone" appFormatPhoneNumber [preValue]="applicantForm.value.emergency_phone" maxlength="14" minlength="14">
+                                                                <label class="form-control-placeholder" for="ud6">
+                                                                     Phone Number</label>
+                                                            </div>
+                                                            <div *ngIf="applicantForm['controls'].emergency_phone.dirty || applicantForm['controls'].emergency_phone.touched || (applicantForm['controls'].emergency_phone.invalid && isSubmit)" class="form-error">
+                                                              <span *ngIf="applicantForm['controls'].emergency_phone.errors?.required">
+                                                                Please enter phone number
+                                                              </span>
+                                                              <span *ngIf="applicantForm['controls'].emergency_phone.errors?.minlength">
+                                                                Please enter 10 digit phone number
+                                                              </span>
+                                                              <span *ngIf="applicantForm['controls'].emergency_phone.errors?.maxlength">
+                                                                Please enter 10 digit phone number
+                                                              </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                      <hr style="margin-top: 50px;">
+                                    </ng-container>
+                                  </form>
+                            </div>
+                            <div class="btn-pre">
+                              <button (click)="goToPrevious();">Previous</button>
+                              <button class="continue" style="margin-right: 0px !important;" (click)="onClickContinue(2);">Continue</button>
+                          </div>
+                        </div>
+                    </div>

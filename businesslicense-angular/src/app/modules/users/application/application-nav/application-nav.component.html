@@ -1,0 +1,37 @@
+
+    <div *ngIf="activeRoute != 'basic-details'" class="tab-sec">
+      <ul class="" id="pills-tab" role="tablist">
+
+          <li class="nav-item" (click)="goToGivenForm('user/application/type', 'type')">
+              <a [ngClass]="{'active': activeRoute == 'type'}">What </a>
+          </li>
+          <li class="nav-item" (click)="goToGivenForm('user/application/types', 'types')">
+            <a [ngClass]="{'active': activeRoute == 'types'}">Type </a>
+           </li>
+          <li class="nav-item" (click)="goToGivenForm('user/application/location', 'location')">
+              <a [ngClass]="{'active': activeRoute == 'location'}">Location </a>
+          </li>
+          <li class="nav-item" (click)="goToGivenForm('user/application/ein', 'ein')">
+            <a [ngClass]="{'active': activeRoute == 'ein'}">Permit </a>
+          </li>
+          <li class="nav-item" (click)="goToGivenForm('user/application/applicant', 'applicant')">
+            <a [ngClass]="{'active': activeRoute == 'applicant'}">Applicant </a>
+          </li>
+          <li class="nav-item" (click)="goToGivenForm('user/application/busniess', 'busniess')">
+            <a [ngClass]="{'active': activeRoute == 'busniess'}">Business Description </a>
+          </li>
+          <li class="nav-item" (click)="goToGivenForm('user/application/ownership', 'ownership')">
+            <a [ngClass]="{'active': activeRoute == 'ownership'}">Ownership </a>
+          </li>
+          <li class="nav-item" (click)="goToGivenForm('user/application/premises', 'premises')">
+            <a [ngClass]="{'active': activeRoute == 'premises'}">Premises</a>
+          </li>
+          <li class="nav-item" (click)="goToGivenForm('user/application/acknowledgement', 'acknowledgement')">
+            <a [ngClass]="{'active': activeRoute == 'acknowledgement'}">Acknowledgement</a>
+          </li>
+          <li class="nav-item" (click)="goToGivenForm('user/application/review', 'review')">
+            <a [ngClass]="{'active': activeRoute == 'review'}">Review</a>
+          </li>
+      </ul>
+    </div>
+

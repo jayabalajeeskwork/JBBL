@@ -1,0 +1,887 @@
+<div class="tab-pane" id="pills-Reviews" role="tabpanel" aria-labelledby="pills-Reviews-tab">
+
+  <div class="what-bg mb-njbrc" >
+
+      <div class="container p-0">
+          <div class="row">
+              <div class="col-12">
+                  <div class="review-form-box">
+                      <div class="r-hd">
+                          <h3>Review Form</h3>
+                      </div>
+                      <div class="box-acordine">
+                          <div class="accordion" id="accordionExample">
+                            <div class="card">
+                              <div class="card-header" id="headingOne">
+                                  <h2 class="mb-0">
+                                      <button class="what-btn" type="button">
+                                          What
+                                      </button>
+                                      <button class="edit-icon" (click)="goToGivenForm('user/application/type')"><img
+                                              src="assets/images/edit.svg" alt="">
+                                          Edit</button>
+                                      <span data-toggle="collapse" data-target="#collapseOne"
+                                          aria-expanded="true" aria-controls="collapseOne"><i
+                                              class="fa fa-angle-down"
+                                              aria-hidden="true"></i></span>
+                                  </h2>
+                              </div>
+
+                              <div id="collapseOne" class="collapse"
+                                  aria-labelledby="headingOne"
+                                  data-parent="#accordionExample">
+                                  <div class="card-body">
+                                      <div class="first-collepse-box">
+                                          <div class="role-txt-collepse">
+                                              <h2>Type</h2>
+                                              <p>{{currentApplication?.response?.bl_type?.name}} </p> 
+                                          </div>
+
+                                          <!-- <div class="role-txt-collepse-two">
+                                            <h2>Type of License</h2>
+                                            <p>{{licenseType}}</p>
+                                          </div> -->
+                                          <div class="role-txt-collepse">
+                                            <h2>Sub Type</h2>
+                                        </div>
+                                          <div style="margin-top:0px" *ngIf="currentApplication?.response?.bl_sub_type?.length > 0" class="role-txt-collepse-two d-flex">
+
+                                            <ng-container *ngFor="let item of currentApplication?.response?.bl_sub_type;let lastIndex = last;">
+                                              <p class="mr-4">  {{item?.sub_type?.name}}{{!lastIndex?',':'.'}} <span *ngIf="item?.calculated_unit">(Unit:{{item?.calculated_unit}})</span></p>
+                                            </ng-container>
+                                          </div>
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+                              <div class="card">
+                                  <div class="card-header" id="headingnine">
+                                      <h2 class="mb-0">
+                                          <button class="what-btn" type="button">
+                                              Type
+                                          </button>
+                                          <button class="edit-icon" (click)="goToGivenForm('user/application/types')"><img
+                                                  src="assets/images/edit.svg" alt="">
+                                              Edit</button>
+                                          <span data-toggle="collapse" data-target="#collapsenine"
+                                              aria-expanded="true" aria-controls="collapseOne"><i
+                                                  class="fa fa-angle-down"
+                                                  aria-hidden="true"></i></span>
+                                      </h2>
+                                  </div>
+
+                                  <div id="collapsenine" class="collapse"
+                                      aria-labelledby="headingnine"
+                                      data-parent="#accordionExample">
+                                      <div class="card-body">
+                                          <div class="first-collepse-box">
+                                              <div class="role-txt-collepse">
+                                                  <h2>Type</h2>
+                                                  <p>{{currentApplication?.response?.type == 1 ? 'New' : 'Renewal' }}</p>
+                                              </div>
+                                              <div class="role-txt-collepse-two" *ngIf="currentApplication?.response?.permit_number">
+                                                <h2>Permit Number</h2>
+                                                <p>{{currentApplication?.response?.permit_number}}</p>
+                                            </div>
+                                              <!-- <div class="role-txt-collepse-two" *ngIf="currentApplication?.response?.type == 1" >
+                                                <h2>Do you have a business license?</h2>
+                                                <p>{{settingConfig?.getKeysByName('what', 'isBusinessLicense', currentApplication?.response?.is_business_license)}}</p>
+                                            </div> -->
+                                              <!-- <div class="role-txt-collepse-two">
+                                                <h2>Business License Number?</h2>
+                                                <p>{{currentApplication?.response?.license_no }}</p>
+                                              </div> -->
+                                              <div class="role-txt-collepse-two" *ngIf="currentApplication?.response?.type == 1">
+                                                <h2>Date business was established</h2>
+                                                <p>{{currentApplication?.response?.license_no | date: 'MM-dd-yyyy'}}</p>
+                                              </div>
+                                          </div>
+                                      </div>
+                                  </div>
+                              </div>
+                              <div class="card">
+                                  <div class="card-header" id="headingTwo">
+                                      <h2 class="mb-0">
+                                          <button class="what-btn" type="button">
+                                              Location
+                                          </button>
+                                          <button class="edit-icon" (click)="goToGivenForm('user/application/location')"><img
+                                                  src="assets/images/edit.svg" alt="">
+                                              Edit</button>
+                                          <span data-toggle="collapse" data-target="#collapseTwo"
+                                              aria-expanded="true" aria-controls="collapseTwo"><i
+                                                  class="fa fa-angle-down"
+                                                  aria-hidden="true"></i></span>
+                                      </h2>
+                                  </div>
+                                  <div id="collapseTwo" class="collapse"
+                                      aria-labelledby="headingTwo"
+                                      data-parent="#accordionExample">
+                                      <div class="card-body">
+                                          <div class="first-collepse-box">
+                                              <div class="role-txt-collepse">
+                                                  <h2>Is the business located at the Airport</h2>
+                                                  <p>{{settingConfig?.getKeysByName('location', 'locationType', currentApplication?.response.location_type)}}</p>
+                                              </div>
+                                              <div class="role-txt-collepse-two" *ngIf="currentApplication?.response.business_zip_code && currentApplication?.response.location_type == 2">
+                                                <h2>ZipCode of Business</h2>
+                                                <p>{{currentApplication?.response?.business_zip_code}}</p>
+                                              </div>
+                                              <div *ngIf="currentApplication?.response?.address  && currentApplication?.response?.location_type == 2" class="role-txt-collepse-two">
+                                                  <h2>Address</h2>
+                                                  <p>{{currentApplication?.response.address}}</p>
+                                              </div>
+                                              <div *ngIf="currentApplication?.response?.google_address && currentApplication?.response?.location_type == 2" class="role-txt-collepse-two">
+                                                <h2>Google Address</h2>
+                                                <p>{{currentApplication?.response.google_address}}</p>
+                                              </div>
+                                              <div *ngIf="currentApplication?.response?.postal_address && currentApplication?.response?.location_type == 2" class="role-txt-collepse-two">
+                                                <h2>Postal Address</h2>
+                                                <p>{{currentApplication?.response.postal_address}}</p>
+                                              </div>
+                                              <div *ngIf="currentApplication?.response?.terminal && currentApplication?.response?.location_type == 1" class="role-txt-collepse-two">
+                                                <h2>If Airport replace Zipcode for</h2>
+                                                <p>{{settingConfig?.getKeysByName('location', 'terminal', currentApplication?.response?.terminal)}}</p>
+                                              </div>
+                                              <div *ngIf="currentApplication?.response.location_type == 1" class="role-txt-collepse-two" >
+                                                <h2>Gate</h2>
+                                                <p>{{currentApplication?.response?.gate}}</p>
+                                              </div>
+                                              <div *ngIf="currentApplication?.response.location_type == 1 && currentApplication?.response.airtport_address != 'null'" class="role-txt-collepse-two" >
+                                                <h2>Airport Address</h2>
+                                                <p>{{currentApplication?.response?.airtport_address}}</p>
+                                              </div>
+                                              <!-- <div  class="role-txt-collepse-two" *ngIf="currentApplication?.response?.location_type == 1">
+                                                <h2>Certificate Of Occupancy</h2>
+                                                <ng-container *ngFor="let item of currentApplication?.response?.application_document">
+                                                    <p class="doc-class-p doc-curser" *ngIf="item?.document_type == 1" (click)="openDocument(item?.document)">{{item?.document}}&nbsp;&nbsp;<a class="view1">View</a>
+                                                    </p>
+                                                </ng-container>
+
+                                              </div> -->
+                                          </div>
+                                      </div>
+                                  </div>
+                              </div>
+                              <div class="card">
+                                <div class="card-header" id="headingTwo">
+                                    <h2 class="mb-0">
+                                        <button class="what-btn" type="button">
+                                            Permit
+                                        </button>
+                                        <button class="edit-icon" (click)="goToGivenForm('user/application/ein')"><img
+                                                src="assets/images/edit.svg" alt="">
+                                            Edit</button>
+                                        <span data-toggle="collapse" data-target="#collapseTen"
+                                            aria-expanded="true" aria-controls="collapseTen"><i
+                                                class="fa fa-angle-down"
+                                                aria-hidden="true"></i></span>
+                                    </h2>
+                                </div>
+                                <div id="collapseTen" class="collapse"
+                                    aria-labelledby="headingTwo"
+                                    data-parent="#accordionExample">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <p class="mb-3">Associated Permit</p>
+                                              <div class="table-permit">
+                                                <ng-container
+                                                  *ngIf="einListap_permits?.length > 0 || einListtw_permits?.length > 0 || einListcn_permits?.length > 0 || einListap_fire_permits?.length > 0 || einListap_health_permits?.length > 0 ">
+                                                  <table class="table table-bordered ">
+                                                    <thead>
+                                                      <tr>
+                                                        <th>Permit type</th>
+                                                        <th>Permit number</th>
+                                                        <th>Status</th>
+                                                        <th>Expiration date</th>
+                                                      </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                      <tr *ngFor="let item of einListap_permits; let i = index" [ngClass]="{'highlight': item?.active}"
+                                                        [ngClass]="{'highlight': ap_selectedIndexs.indexOf(i) == i}">
+                                                        <td>Alarm Permit</td>
+                                                        <td>{{item?.permit_number}}</td>
+                                                        <td>{{item?.ap_associate_permit_data ?  settingConfig?.getKeysByName('alaramApplication', 'status', item?.ap_associate_permit_data?.status) : 'Pending'}}</td>
+                                                        <td>{{(item?.expiration_date | date : 'MM-dd-yyyy') || "_" }}</td>
+                                                      </tr>
+                                                      <tr *ngFor="let item of einListtw_permits; let i = index" [ngClass]="{'highlight': item?.active}"
+                                                        [ngClass]="{'highlight': tw_selectedIndexs.indexOf(i) == i}">
+                                                        <td>TradeWaste Permit</td>
+                                                        <td>{{item?.permit_number}}</td>
+                                                        <td> {{item?.tw_associate_permit_data && item?.permitStatus == null ?   settingConfig?.getKeysByName('twApplication', 'status', item?.tw_associate_permit_data?.status) : 'Pending'}}    </td>
+                                                        <td>{{(item?.expiration_date | date : 'MM-dd-yyyy') || "_"}}</td>
+                                                      </tr>
+                                                      <tr *ngFor="let item of einListcn_permits; let i = index" [ngClass]="{'highlight': item?.active}">
+                                                        <td *ngIf="item?.expiration_date">Cannabis License Permit</td>
+                                                        <td *ngIf="item?.expiration_date">{{item?.permit_number || '_'}}</td>
+                                                        <td> {{item?.cn_associate_permit_data ?  settingConfig?.getKeysByName('twApplication', 'status', item?.cn_associate_permit_data?.status) : 'Pending'}}    </td>
+                                                        <td *ngIf="item?.expiration_date">{{(item?.expiration_date | date : 'MM-dd-yyyy') || "_" }}</td>
+                                                      </tr>
+                                                      <tr *ngFor="let item of einListap_fire_permits; let i = index"
+                                                        [ngClass]="{'highlight': item?.active}"
+                                                        [ngClass]="{'highlight': tw_selectedIndexs.indexOf(i) == i}">
+                                                        <td>Fire Permit</td>
+                                                        <td>{{item?.permit_number || '_'}}</td>
+                                                        <td> {{item?.tw_associate_permit_data && item?.permitStatus == null  ?  settingConfig?.getKeysByName('twApplication', 'status', item?.tw_associate_permit_data?.status) : 'Pending'}}    </td>
+                                                          <td>{{(item?.expiration_date | date : 'MM-dd-yyyy') || '_' }}</td>
+                                                      </tr>
+                                                      <tr *ngFor="let item of einListap_health_permits; let i = index"
+                                                        [ngClass]="{'highlight': item?.active}"
+                                                        [ngClass]="{'highlight': tw_selectedIndexs.indexOf(i) == i}">
+                                                        <td *ngIf="item?.expiration_date">Health Permit</td>
+                                                        <td *ngIf="item?.expiration_date">{{item?.permit_number || '_'}}</td>
+                                                        <td> {{item?.tw_associate_permit_data && item?.permitStatus == null ?  settingConfig?.getKeysByName('twApplication', 'status', item?.tw_associate_permit_data?.status) : 'Pending'}}    </td>
+                                                        <td *ngIf="item?.expiration_date">{{(item?.expiration_date | date : 'MM-dd-yyyy') || "_" }}</td>
+                                                      </tr>
+                                                    </tbody>
+                                                  </table>
+                                                </ng-container>
+                                  
+                                  
+                                                <div class="actBtn">
+                                                  <div class="row">
+                                                    <div class="col-12">
+                                                        <p class="mb-3">Uploaded Permit</p>
+                                                      <div class="table-permit">
+                                                        <table class="table table-bordered">
+                                                          <thead>
+                                                            <tr>
+                                                              <th>Permit type</th>
+                                                              <th>Permit number</th>
+                                                              <th>Expiration date</th>
+                                                              <th>Action</th>
+                                                            </tr>
+                                                          </thead>
+                                                          <tbody>
+                                                            <tr *ngIf="firePermitNumber?.length > 0">
+                                                              <td >Fire Permit</td>
+                                                              <td >
+                                                                <span *ngFor="let item of firePermitNumber;let i = index;">
+                                                                 <span *ngIf="i == 0 && item.title && item.title != 'null'"> {{item.title}}
+                                                                </span><span *ngIf="i == 0 && ( item.title == 'null' || item.title == null)">N/A</span></span>
+                                                                <span *ngIf="firePermitNumber?.length == 0">N/A</span>
+                                                              </td>
+                                                                <td >
+                                                                  <span *ngFor="let item of firePermitNumber;let i = index;">
+                                                                   <span *ngIf="i == 0 && item.expiration_date"> {{item.expiration_date | date :'MM-dd-yyyy'}}
+                                                                   </span>
+                                                                   <span *ngIf="i == 0 && (item.expiration_date == 'null' || item.expiration_date == null)">N/A</span>
+                                                                  </span><span *ngIf="firePermitNumber?.length == 0 ">N/A</span>
+                                                                </td>
+                                                                <td class="deleteview" >
+                                                                  <ng-container *ngFor="let doc  of einDocumentLists;let i = index;">
+                                                                      <span class="viewClose" *ngIf="doc.type == 1">
+                                                                        <a>
+                                                                          <span (click)="openDocument(doc.document)" >View</span>
+                                                                        </a>
+                                                                      </span>
+                                                                  </ng-container>
+                                                                </td>
+                                                            </tr>
+                                                            <tr *ngIf="tradeWatePermitNumber?.length > 0">
+                                                              <td>TradeWaste Permit</td>
+                                                              <td >  <span *ngFor="let item of tradeWatePermitNumber;let i = index;">
+                                                                <span *ngIf="i == 0"> {{item.title}}</span>
+                                                                <span *ngIf="i == 0 && ( item.title == 'null' || item.title == null)">N/A</span>
+                                                               </span><span *ngIf="tradeWatePermitNumber?.length == 0">N/A</span></td>
+                                                               <td >
+                                                                <span *ngFor="let item of tradeWatePermitNumber;let i = index;">
+                                                                 <span *ngIf="i == 0 && item.expiration_date"> {{item.expiration_date | date :'MM-dd-yyyy'}}
+                                                                 </span>
+                                                                 <span *ngIf="i == 0 && (item.expiration_date == 'null' || item.expiration_date == null)">N/A</span>
+                                                                </span><span *ngIf="tradeWatePermitNumber?.length == 0 ">N/A</span>
+                                                              </td>
+                                                              <td class="deleteview" >
+                                                                <ng-container *ngFor="let doc  of einDocumentLists;let i = index;">
+                                                                    <span class="viewClose" *ngIf="doc.type == 2">
+                                                                      <a>
+                                                                        <span (click)="openDocument(doc.document)" >View</span>
+                                                                      </a>
+                                                                    </span>
+                                                                </ng-container>
+                                                              </td>
+                                                            </tr>
+                                                            <tr *ngIf="healthPermitNumber?.length > 0">
+                                                              <td>Health Permit</td>
+                                                              <td >  <span *ngFor="let item of healthPermitNumber;let i = index;">
+                                                                <span *ngIf="i == 0"> {{item.title}}
+                                                               </span>
+                                                               <span *ngIf="i == 0 && (item.title == 'null' || item.title == null)">N/A</span>
+                                                              </span><span *ngIf="healthPermitNumber?.length == 0">N/A</span></td>
+                                                               <td >
+                                                                <span *ngFor="let item of healthPermitNumber;let i = index;">
+                                                                 <span *ngIf="i == 0 && item.expiration_date"> {{item.expiration_date | date :'MM-dd-yyyy'}}
+                                                                 </span>
+                                                                 <span *ngIf="i == 0 && (item.expiration_date == 'null' || item.expiration_date == null)">N/A</span>
+                                                                </span><span *ngIf="healthPermitNumber?.length == 0 ">N/A</span>
+                                                              </td>
+                                                              <td class="deleteview" >
+                                                                <ng-container *ngFor="let doc  of einDocumentLists;let i = index;">
+                                                                    <span class="viewClose" *ngIf="doc.type == 3">
+                                                                      <a>
+                                                                        <span (click)="openDocument(doc.document)" >View</span>
+                                                                      </a>
+                                                                    </span>
+                                                                </ng-container>
+                                                              </td>
+                                                            </tr>
+                                                            <tr *ngIf="alaramPermitNumber?.length > 0">
+                                                              <td>Alarm Permit</td>
+                                                              <td > <span *ngFor="let item of alaramPermitNumber;let i = index;">
+                                                                <span *ngIf="i == 0"> {{item.title}}</span>
+                                                                <span *ngIf="i == 0 && (item.expiration_date == 'null' || item.expiration_date == null)">N/A</span>
+                                                               </span><span *ngIf="alaramPermitNumber?.length == 0">N/A</span></td>
+                                                               <td >
+                                                                <span *ngFor="let item of alaramPermitNumber;let i = index;">
+                                                                 <span *ngIf="i == 0 && item.expiration_date"> {{item.expiration_date | date :'MM-dd-yyyy'}}
+                                                                 </span>
+                                                                 <span *ngIf="i == 0 && (item.expiration_date == 'null' || item.expiration_date == null)">N/A</span>
+                                                                </span><span *ngIf="alaramPermitNumber?.length == 0 ">N/A</span>
+                                                              </td>
+                                                              <td class="deleteview" >
+                                                                <ng-container *ngFor="let doc  of einDocumentLists;let i = index;">
+                                                                    <span class="viewClose" *ngIf="doc.type == 4">
+                                                                      <a>
+                                                                        <span (click)="openDocument(doc.document)" >View</span>
+                                                                      </a>
+                                                                    </span>
+                                                                </ng-container>
+                                                              </td>
+                                                            </tr>
+                                                          </tbody>
+                                                        </table>
+                                                      </div>
+                                                    </div>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                           <div class="card">
+                                  <div class="card-header" id="headingThree">
+                                      <h2 class="mb-0">
+                                          <button class="what-btn" type="button">
+                                              Applicant
+                                          </button>
+                                          <button class="edit-icon" (click)="goToGivenForm('user/application/applicant')"><img
+                                                  src="assets/images/edit.svg" alt="">
+                                              Edit</button>
+                                          <span data-toggle="collapse"
+                                              data-target="#collapseThree" aria-expanded="true"
+                                              aria-controls="collapseThree"><i
+                                                  class="fa fa-angle-down"
+                                                  aria-hidden="true"></i></span>
+                                      </h2>
+                                  </div>
+                                  <div id="collapseThree" class="collapse"
+                                  aria-labelledby="headingfive"
+                                  data-parent="#accordionExample">
+                                  <div class="card-body">
+                                      <div class="container">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="first-collepse-box">
+                                                    <h2>Who is making this application</h2>
+                                                    <p>{{settingConfig?.getKeysByName('applicant', 'type', currentApplication?.response?.bl_applicant_data?.who_is)}}</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="first-collepse-box">
+                                                    <h2>Legal Structure</h2>
+                                                    <p>{{settingConfig?.getKeysByName('applicant', 'businessType', currentApplication?.response?.bl_applicant_data?.legal_structure)}}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="first-collepse-box">
+                                                    <h2>First Name</h2>
+                                                    <p>{{currentApplication?.response?.bl_applicant_data?.first_name}}</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="first-collepse-box">
+                                                    <h2>Last Name</h2>
+                                                    <p>{{currentApplication?.response?.bl_applicant_data?.last_name}}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="first-collepse-box">
+                                                    <h2>Business Email</h2>
+                                                    <p>{{currentApplication?.response?.bl_applicant_data?.email}}</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="first-collepse-box">
+                                                    <h2>Mobile</h2>
+                                                    <p>{{currentApplication?.response?.bl_applicant_data?.phone}}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                      </div>
+                                      <div class="container">
+                                        <div class="headingContact">Primary point of contact</div>
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="first-collepse-box">
+                                                    <h2>First Name</h2>
+                                                    <p>{{currentApplication?.response?.bl_applicant_data?.primary_first_name}}</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="first-collepse-box">
+                                                    <h2>Last Name</h2>
+                                                    <p>{{currentApplication?.response?.bl_applicant_data?.primary_last_name}}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="first-collepse-box">
+                                                    <h2>Email</h2>
+                                                    <p>{{currentApplication?.response?.bl_applicant_data?.primary_email}}</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="first-collepse-box">
+                                                    <h2>Phone Number</h2>
+                                                    <p>{{currentApplication?.response?.bl_applicant_data?.primary_phone}}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                      </div>
+                                      <div class="container" >
+                                        <div class="headingContact">Emergency point of contact</div>
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="first-collepse-box">
+                                                    <h2>First Name</h2>
+                                                    <p>{{currentApplication?.response?.bl_applicant_data?.emergency_first_name || '_'}}</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="first-collepse-box">
+                                                    <h2>Last Name</h2>
+                                                    <p>{{currentApplication?.response?.bl_applicant_data?.emergency_last_name || '_'}}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="first-collepse-box">
+                                                    <h2>Email</h2>
+                                                    <p>{{currentApplication?.response?.bl_applicant_data?.emergency_email || '_'}}</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="first-collepse-box">
+                                                    <h2>Phone Number</h2>
+                                                    <p>{{currentApplication?.response?.bl_applicant_data?.emergency_phone || '_'}}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                      </div>
+                                  </div>
+                              </div>
+                              </div>
+
+                              <div class="card">
+                                <div class="card-header" id="headingfive">
+                                    <h2 class="mb-0">
+                                        <button class="what-btn" type="button">
+                                          Business Description
+                                        </button>
+                                        <button class="edit-icon" (click)="goToGivenForm('user/application/busniess')"><img
+                                                src="assets/images/edit.svg" alt="">
+                                            Edit</button>
+                                        <span data-toggle="collapse" data-target="#collapsefive"
+                                            aria-expanded="true" aria-controls="collapsefive"><i
+                                                class="fa fa-angle-down"
+                                                aria-hidden="true"></i></span>
+                                    </h2>
+                                </div>
+                                <div id="collapsefive" class="collapse"
+                                    aria-labelledby="headingfive"
+                                    data-parent="#accordionExample">
+                                    <div class="card-body">
+
+                                        <div class="container">
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <div class="first-collepse-box">
+                                                        <h2>Do you have New Jersey Business Registration Certificate (NJBRC) ? </h2>
+                                                        <p>{{settingConfig?.getKeysByName('business', 'haveU', currentApplication?.response?.bl_business_description?.njbrc)}}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="first-collepse-box">
+                                                        <h2>EIN</h2>
+                                                        <p>{{currentApplication?.response?.bl_business_description?.ein}}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="first-collepse-box">
+                                                        <h2>NJBRC number</h2>
+                                                        <p>{{currentApplication?.response?.bl_business_description?.njbrc_number}}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- <div class="row">
+                                                <div class="col-6">
+                                                    <div class="first-collepse-box">
+                                                        <h2>Type</h2>
+                                                        <p>{{settingConfig?.getKeysByName('business', 'type', currentApplication?.response?.bl_business_description?.business)}}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="first-collepse-box">
+                                                        <h2>Type of Business</h2>
+                                                        <p>{{settingConfig?.getKeysByName('business', 'type_of_business', currentApplication?.response?.bl_business_description?.business_type)}}</p>
+                                                    </div>
+                                                </div>
+                                            </div> -->
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="first-collepse-box">
+                                                        <h2>Name of Business</h2>
+                                                        <p>{{currentApplication?.response?.bl_business_description?.business_name}}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="first-collepse-box">
+                                                        <h2>Doing Business as</h2>
+                                                        <p>{{currentApplication?.response?.bl_business_description?.business_as}}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <!-- <div class="col-6">
+                                                    <div class="first-collepse-box">
+                                                        <h2>Business Full Address</h2>
+                                                        <p>{{currentApplication?.response?.bl_business_description?.business_address}}</p>
+                                                    </div>
+                                                </div> -->
+                                                <div class="col-6">
+                                                    <div class="first-collepse-box">
+                                                        <h2>Business phone Number</h2>
+                                                        <p>{{currentApplication?.response?.bl_business_description?.business_phone
+                                                        }}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                  <div class="first-collepse-box">
+                                                      <h2>Business Website</h2>
+                                                      <p>{{currentApplication?.response?.bl_business_description?.business_website}}</p>
+                                                  </div>
+                                              </div>
+                                            </div>
+                                            <div class="row">
+                                                <!-- <div class="col-6">
+                                                    <div class="first-collepse-box">
+                                                        <h2>Business Email</h2>
+                                                        <p>{{currentApplication?.response?.bl_business_description?.business_email}}</p>
+                                                    </div>
+                                                </div> -->
+
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="first-collepse-box">
+                                                        <h2>Have you registered for payroll taxes</h2>
+                                                        <p>{{settingConfig?.getKeysByName('business', 'haveU', currentApplication?.response?.bl_business_description?.payroll_taxes                                                            )}}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="first-collepse-box">
+                                                        <h2>Business Cycle </h2>
+                                                        <p>{{settingConfig?.getKeysByName('business', 'Business_cycle', currentApplication?.response?.bl_business_description?.business_cycle)}}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="first-collepse-box">
+                                                        <h2>Number of the full time employees</h2>
+                                                        <p>{{currentApplication?.response?.bl_business_description?.full_time_employee}}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="first-collepse-box">
+                                                        <h2>Number of the part time employees</h2>
+                                                        <p>{{currentApplication?.response?.bl_business_description?.part_time_employee}}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="first-collepse-box">
+                                                        <h2>Sumarry of the products or services </h2>
+                                                        <p>{{currentApplication?.response?.bl_business_description?.summary_of_product}}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="first-collepse-box">
+                                                        <h2>Days of operation</h2>
+                                                        <div class="flex-adys">
+                                                        <p *ngFor="let item of days_of_operation">{{item.key}},</p>
+                                                      </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                          </div>
+                                        <div class="mt-4 mb-3">
+                                            <div class="container">
+                                                <div class="row">
+                                                    <div class="col-12">
+                                                        <h2 class="doc-class">NJBRC</h2>
+                                                        <ng-container *ngFor="let item of currentApplication?.response?.application_document">
+                                                            <p class="doc-class-p doc-curser" *ngIf="item?.document_type == 2" (click)="openDocument(item?.document)">{{item?.document}}&nbsp;&nbsp;<a class="view1">View</a></p>
+                                                        </ng-container>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="container">
+                                                <div class="row">
+                                                    <div class="col-12">
+                                                        <h2 class="doc-class">Proof of EIN document</h2>
+                                                        <ng-container *ngFor="let item of currentApplication?.response?.application_document">
+                                                          <p class="doc-class-p doc-curser" *ngIf="item?.document_type == 3" (click)="openDocument(item?.document)">{{item?.document}}&nbsp;&nbsp;<a class="view1">View</a></p>
+                                                      </ng-container>
+                                                    </div>
+                                               </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                              <div class="card">
+                                  <div class="card-header" id="headingfour">
+                                      <h2 class="mb-0">
+                                          <button class="what-btn" type="button">
+
+                                              Ownership
+                                          </button>
+                                          <button class="edit-icon" (click)="goToGivenForm('user/application/ownership')"><img
+                                                  src="assets/images/edit.svg" alt="">
+                                              Edit</button>
+                                          <span data-toggle="collapse" data-target="#collapsefour"
+                                              aria-expanded="true" aria-controls="collapsefour"><i
+                                                  class="fa fa-angle-down"
+                                                  aria-hidden="true"></i></span>
+                                      </h2>
+                                  </div>
+                                  <div id="collapsefour" class="collapse"
+                                      aria-labelledby="headingfour"
+                                      data-parent="#accordionExample">
+                                      <div class="card-body">
+                                          Owners
+                                        <div class="ld-details table-responsive" >
+                                          <table class="table">
+                                            <thead>
+                                              <tr>
+                                                  <th>Name</th>
+                                                  <th>Role</th>
+                                                  <th>SSN</th>
+                                                  <th>Email</th>
+                                                  <th   style="white-space: nowrap;">Date of birth</th>
+                                                  <th   style="white-space: nowrap;">Photo ID</th>
+                                              </tr>
+                                            </thead>
+                                            <tbody>
+                                              <tr *ngFor="let ownerOfficer of currentApplication?.response?.bl_owner">
+                                                <td *ngIf="ownerOfficer?.owner_type == null || ownerOfficer?.owner_type == 1"  style="white-space: nowrap;">{{ownerOfficer?.first_name}} {{ownerOfficer?.last_name}}</td>
+                                                <td *ngIf="ownerOfficer?.owner_type == null || ownerOfficer?.owner_type == 1">{{settingConfig.getKeysByName('ownership', 'role', ownerOfficer['role'])}}</td>
+                                                <td *ngIf="ownerOfficer?.owner_type == null || ownerOfficer?.owner_type == 1">{{ownerOfficer?.sbi_cn}}</td>
+                                                <td *ngIf="ownerOfficer?.owner_type == null || ownerOfficer?.owner_type == 1">{{ownerOfficer?.email}}</td>
+                                                <td *ngIf="ownerOfficer?.owner_type == null || ownerOfficer?.owner_type == 1"  style="white-space: nowrap;">{{ownerOfficer?.date_of_birth | date :'MM-dd-yyyy'}}</td>
+                                                <td *ngIf="ownerOfficer?.owner_type == null || ownerOfficer?.owner_type == 1" class="view-Btn">
+                                                    <button *ngIf="ownerOfficer?.document?.document" (click)="openDocument(ownerOfficer?.document?.document)"> <span><i class="fa fa-eye"
+                                                  aria-hidden="true"></i></span>
+                                                  View</button>
+                                                  <span *ngIf="!ownerOfficer?.document?.document">_</span>
+                                                </td>
+                                              </tr>
+                                            </tbody>
+                                          </table>
+                                        </div>
+
+                                        Licensed staff
+                                        <div class="ld-details table-responsive" >
+                                            <table class="table">
+                                              <thead>
+                                                <tr>
+                                                    <th>Name</th>
+                                                    <th>Phone Number</th>
+                                                    <th>License Type</th>
+                                                    <th>License Number</th>
+                                                    <th   style="white-space: nowrap;">Address</th>
+                                                    <th   style="white-space: nowrap;">Photo ID</th>
+                                                </tr>
+                                              </thead>
+                                              <tbody>
+                                                <tr *ngFor="let ownerOfficer of currentApplication?.response?.bl_owner">
+                                                  <td *ngIf="ownerOfficer?.owner_type == 2"  style="white-space: nowrap;">{{ownerOfficer?.first_name || '_'}}</td>
+                                                  <td *ngIf="ownerOfficer?.owner_type == 2">{{ownerOfficer?.phone || '_'}}</td>
+                                                  <td *ngIf="ownerOfficer?.owner_type == 2">{{settingConfig.getKeysByName('licensedStaff', 'licensedStaffList', ownerOfficer?.license_type) || '_'}}</td>
+                                                  <td *ngIf="ownerOfficer?.owner_type == 2">{{ownerOfficer?.license_number || '_'}}</td>
+                                                  <td *ngIf="ownerOfficer?.owner_type == 2"  style="white-space: nowrap;">{{ownerOfficer?.license_address || '_'}}</td>
+                                                  <td *ngIf="ownerOfficer?.owner_type == 2" class="view-Btn">
+                                                    <button *ngIf="ownerOfficer?.document?.document" (click)="openDocument(ownerOfficer?.document?.document)"> <span><i class="fa fa-eye"
+                                                    aria-hidden="true"></i></span>
+                                                    View</button>
+                                                    <span *ngIf="!ownerOfficer?.document?.document">_</span>
+                                                  </td>
+                                                </tr>
+                                              </tbody>
+                                            </table>
+                                          </div>
+                                      </div>
+                                  </div>
+                              </div>
+
+
+                              <div class="card">
+                                  <div class="card-header" id="headingseven">
+                                      <h2 class="mb-0">
+                                          <button class="what-btn" type="button">
+                                              Premises
+                                          </button>
+                                          <button class="edit-icon" (click)="goToGivenForm('user/application/premises')"><img
+                                                  src="assets/images/edit.svg" alt="">
+                                              Edit</button>
+                                          <span data-toggle="collapse" data-target="#collapseseven"
+                                              aria-expanded="true" aria-controls="collapseseven"><i
+                                                  class="fa fa-angle-down"
+                                                  aria-hidden="true"></i></span>
+                                      </h2>
+                                  </div>
+                                  <div id="collapseseven" class="collapse"
+                                      aria-labelledby="headingseven"
+                                      data-parent="#accordionExample">
+                                      <div class="card-body">
+                                        <div class="container">
+                                            <!-- <span class="heading">Primary point of contact</span> -->
+                                            <!-- <div class="row">
+                                                <div class="col-12">
+                                                    <div class="first-collepse-box">
+                                                        <h2>Is the applicant the same as the property owner?</h2>
+                                                        <p>{{settingConfig?.getKeysByName('premises', 'samePropertyOwner', currentApplication?.response?.bl_premises_data?.is_property_owner)}}</p>
+                                                    </div>
+                                                </div>
+
+                                            </div> -->
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="first-collepse-box">
+                                                        <h2>Property Owner</h2>
+                                                        <p>{{currentApplication?.response?.bl_premises_data?.property_owner}}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="first-collepse-box">
+                                                        <h2>Full Address</h2>
+                                                        <p>{{currentApplication?.response?.bl_premises_data?.full_address}}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="first-collepse-box">
+                                                        <h2>Email</h2>
+                                                        <p>{{currentApplication?.response?.bl_premises_data?.email}}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="first-collepse-box">
+                                                        <h2>Phone Number</h2>
+                                                        <p>{{currentApplication?.response?.bl_premises_data?.phone}}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <div class="first-collepse-box">
+                                                        <h2 class="doc-class">Lease/Property Deed                                                        </h2>
+                                                        <ng-container *ngFor="let item of currentApplication?.response?.application_document">
+                                                            <p class="doc-class-p doc-curser" *ngIf="item?.document_type == 5" (click)="openDocument(item?.document)">{{item?.document}}&nbsp;&nbsp;<a class="view1">View</a></p>
+                                                        </ng-container>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <div class="first-collepse-box">
+                                                        <h2 class="doc-class">Certificate Of Occupancy                                                        </h2>
+                                                        <ng-container *ngFor="let item of currentApplication?.response?.application_document">
+                                                            <p class="doc-class-p doc-curser" *ngIf="item?.document_type == 6" (click)="openDocument(item?.document)">{{item?.document}}&nbsp;&nbsp;<a class="view1">View</a></p>
+                                                        </ng-container>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                          </div>
+                                      </div>
+                                  </div>
+                              </div>
+                              <div class="card">
+                                  <div class="card-header" id="headingsix">
+                                      <h2 class="mb-0">
+                                          <button class="what-btn" type="button">
+                                              Acknowledgement
+                                          </button>
+                                          <button class="edit-icon" (click)="goToGivenForm('user/application/acknowledgement')"><img
+                                                  src="assets/images/edit.svg" alt="">
+                                              Edit</button>
+                                          <span data-toggle="collapse" data-target="#collapsesix"
+                                              aria-expanded="true" aria-controls="collapsesix"><i
+                                                  class="fa fa-angle-down"
+                                                  aria-hidden="true"></i></span>
+                                      </h2>
+                                  </div>
+                                  <div id="collapsesix" class="collapse"
+                                      aria-labelledby="headingsix"
+                                      data-parent="#accordionExample">
+                                      <div class="card-body">
+                                        <div class="app-details" *ngFor="let item of settingConfig?.acknowledgement?.acknowledgementRules; let i=index;" style="margin-top: 10px;">
+                                          <div class="container p-0">
+                                              <div class="row">
+                                                  <div class="col-12">
+                                                      <div class="acknowledgementInspactionTxt">
+                                                          <div class="add_more-spacial">
+                                                            <p *ngIf="i==0 || i==4" class="checkbox_main_content">{{item?.main_content}}</p>
+                                                              <label class="container-curb mt-2">  {{item?.key}}
+                                                                <input type="checkbox" checked disabled>
+                                                                <span class="checkmark-replacement"></span>
+                                                              </label>
+                                                            </div>
+                                                      </div>
+                                                  </div>
+                                              </div>
+                                          </div>
+                                      </div>
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
